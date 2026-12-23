@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bảng Điều Khiển Học Viên — MelodEdu 2099</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body hidden>
+  <div id="app-shell">
+    <div class="page-header">
+      <div>
+        <div class="eyebrow">⚡ STUDENT COMMAND DECK // DASHBOARD</div>
+        <h1 class="page-title" id="welcomeTitle">Xin chào Học viên!</h1>
+        <p class="page-subtitle">Theo dõi chỉ số cảm thụ cao độ, độ vững nhịp BPM, bài giảng nhạc lý mới và phản hồi từ giảng viên.</p>
+      </div>
+      <div class="flex-gap">
+        <a href="student-note-piano.html" class="btn btn-cyber">🎹 Luyện Đàn Canvas</a>
+        <a href="student-listening-test.html" class="btn btn-magenta">🎯 Làm Bài Tập Nghe</a>
+      </div>
+    </div>
+
+    <div class="grid-4 mb-4">
+      <div class="hud-card stat-card">
+        <div class="stat-label">Điểm Kinh Nghiệm (XP)</div>
+        <div class="stat-value" id="stXp">2,840</div>
+        <div class="stat-meta">+10 XP mỗi phiên tập đã lưu</div>
+      </div>
+      <div class="hud-card stat-card">
+        <div class="stat-label">Độ Chính Xác Cao Độ</div>
+        <div class="stat-value" style="color:var(--neon-lime)" id="stPitch">91%</div>
+        <div class="stat-meta">Khả năng nhận diện nốt</div>
+      </div>
+      <div class="hud-card stat-card">
+        <div class="stat-label">Độ Ổn Định Gõ Nhịp</div>
+        <div class="stat-value" style="color:var(--neon-magenta)" id="stRhythm">88%</div>
+        <div class="stat-meta">Độ khớp tốc độ mẫu</div>
+      </div>
+      <div class="hud-card stat-card">
+        <div class="stat-label">Bài Tập Nghe Đã Nộp</div>
+        <div class="stat-value" style="color:var(--neon-amber)" id="stSubCount">--</div>
+        <div class="stat-meta">Bao gồm cả bài chờ chấm</div>
+      </div>
+    </div>
+
+    <div class="grid-sidebar-right">
+      <section>
+        <div class="flex-between mb-3">
+          <h3>🎼 Bài giảng nhạc lý</h3>
+          <a href="student-song-library.html" style="font-size:0.85rem;">Mở Thư viện Bài hát →</a>
+        </div>
+        <div id="dashLessonsBox"></div>
+      </section>
+
+      <aside>
+        <h3 class="mb-3">✅ Kết Quả & Nhận Xét Của Giáo Viên</h3>
+        <div id="dashSubsBox"></div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="../js/api.js?v=access2"></script>
+  <script src="../js/audio.js"></script>
+  <script src="../js/main.js?v=access3"></script>
+  <script>
+    (function () {
+      async function initStudentDash() {
+        const u = MelodAPI.getCurrentUser();
+        document.getElementById('welcomeTitle').textContent = `Chào ${u.fullName}!`;
+
+        document.getElementById('stXp').textContent = (u.xp ?? 0).toLocaleString('vi-VN');
+        document.getElementById('stPitch').textContent = (u.pitchAccuracy ?? 0) + '%';
+        document.getElementById('stRhythm').textContent = (u.rhythmAccuracy ?? 0) + '%';
+        const lBox = document.getElementById('dashLessonsBox');
+        const sBox = document.getElementById('dashSubsBox');
+        MelodUI.renderLoading(lBox, 2);
+        MelodUI.renderLoading(sBox, 2);
+
+        try {
+          const [lessons, subs] = await Promise.all([
+            MelodAPI.getAll('lessons'),
+            MelodAPI.getAll('submissions')
+          ]);
+
+          document.getElementById('stSubCount').textContent = String(subs.length).padStart(2, '0');
+
+          const activeLessons = lessons.filter((l) => l.status === 'active');
+          if (!activeLessons.length) {
+            MelodUI.renderEmpty(lBox, 'Chưa có bài giảng mới', 'Giáo viên đang cập nhật học liệu nhạc lý.');
+          } else {
+            lBox.innerHTML = activeLessons.map((l) => `
+              <article class="hud-card mb-3 hud-card-hover">
+                <div class="flex-between mb-2">
+                  <span class="badge badge-cyan">${MelodUI.escapeHTML(l.category)} · ${l.level}</span>
+                  <span class="font-mono" style="font-size:0.75rem;color:var(--text-muted);">${l.bpm} BPM · ${MelodUI.escapeHTML(l.duration)}</span>
+                </div>
+                <h4 class="mb-2">${MelodUI.escapeHTML(l.title)}</h4>
+                <p style="color:var(--text-secondary);font-size:0.86rem;margin-bottom:12px;">${MelodUI.escapeHTML(l.summary)}</p>
+                <div class="flex-between">
+                  <button class="btn btn-sm btn-outline play-les-btn" data-notes="${(l.demoNotes || []).join(',')}" data-bpm="${l.bpm}">🔊 Nghe chuỗi nốt</button>
+                  <a href="student-note-piano.html?lessonId=${l.id}" class="btn btn-sm btn-cyber">Thực hành trên Đàn →</a>
+                </div>
+              </article>
+            `).join('');
+
+            lBox.querySelectorAll('.play-les-btn').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                const notes = btn.getAttribute('data-notes').split(',').filter(Boolean);
+                CyberAudio.playSequence(notes, parseInt(btn.getAttribute('data-bpm'), 10) || 105);
+              });
+            });
+          }
+
+          if (!subs.length) {
+            MelodUI.renderEmpty(sBox, 'Chưa có bài nộp nào', 'Hãy làm bài luyện nghe đầu tiên để nhận phản hồi từ giáo viên.');
+          } else {
+            sBox.innerHTML = subs.slice(0, 4).map((s) => `
+              <div class="hud-card mb-3">
+                <div class="flex-between mb-2">
+                  <span class="badge ${s.status === 'completed' ? 'badge-lime' : s.status === 'rejected' ? 'badge-danger' : 'badge-amber'}">
+                    ${s.status === 'completed' ? 'Đã chấm: ' + s.totalScore + '/10' : s.status === 'rejected' ? 'Cần làm lại' : 'Đang chờ chấm'}
+                  </span>
+                  <span class="font-mono" style="font-size:0.72rem;color:var(--text-muted);">${s.submittedAt}</span>
+                </div>
+                <h4 style="font-size:0.95rem;margin-bottom:4px;">${MelodUI.escapeHTML(s.examTitle)}</h4>
+                <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:8px;">Cao độ: ${s.pitchScore}/10 · Nhịp: ${s.rhythmScore}/10</div>
+                ${s.teacherFeedback ? `<div style="font-size:0.82rem;padding:8px 10px;background:var(--neon-cyan-dim);border-radius:6px;color:var(--text-primary);">💬 GV: "${MelodUI.escapeHTML(s.teacherFeedback)}"</div>` : `<div style="font-size:0.8rem;color:var(--text-muted);">Giáo viên sẽ phản hồi sớm.</div>`}
+                ${s.status === 'rejected' ? '<a class="btn btn-outline btn-sm mt-2" href="student-listening-test.html?examId=' + encodeURIComponent(s.examId) + '">Làm lại</a>' : ''}
+              </div>
+            `).join('');
+          }
+        } catch (err) {
+          MelodUI.renderError(lBox, err.message, initStudentDash);
+          sBox.innerHTML = '';
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', initStudentDash);
+    })();
+  </script>
+</body>
+</html>

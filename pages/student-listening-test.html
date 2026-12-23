@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luyện nghe và gõ nhịp — MelodEdu</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body hidden>
+  <div id="app-shell" class="ear-lab">
+    <div class="page-header">
+      <div>
+        <div class="eyebrow">HỌC SINH · BÀI TẬP</div>
+        <h1 class="page-title">Luyện nghe và gõ nhịp</h1>
+        <p class="page-subtitle">Nghe từng câu, chọn đáp án rồi gõ ít nhất 4 phách theo tốc độ mẫu.</p>
+      </div>
+      <div>
+        <select id="examSelector" class="form-control" aria-label="Đề luyện nghe"></select>
+      </div>
+    </div>
+
+    <div class="grid-2 mb-4">
+      <!-- CÁCH 2: Trắc nghiệm luyện nghe cao độ có phản hồi & giải thích -->
+      <section class="hud-card">
+        <div class="flex-between mb-3">
+          <div>
+            <div class="eyebrow" style="margin-bottom:2px;">PHẦN 1 · CAO ĐỘ</div>
+            <h3>Nghe nốt và nhận biết quãng</h3>
+          </div>
+          <span class="badge badge-cyan" id="pitchScoreBadge">Điểm nghe: — / 10</span>
+        </div>
+
+        <div id="quizQuestionsContainer"></div>
+      </section>
+
+      <!-- CÁCH 5: Timer gõ nhịp trực quan -->
+      <section class="hud-card">
+        <div class="flex-between mb-3">
+          <div>
+            <div class="eyebrow" style="margin-bottom:2px;">PHẦN 2 · NHỊP ĐIỆU</div>
+            <h3>Giữ nhịp theo mẫu</h3>
+          </div>
+          <span class="badge badge-magenta" id="rhythmScoreBadge">Điểm nhịp: — / 10</span>
+        </div>
+
+        <div class="metronome-orb" id="metroOrb">
+          <div class="font-display" style="font-size:2rem;font-weight:700;color:var(--neon-cyan);" id="targetBpmDisplay">—</div>
+          <div class="font-mono" style="font-size:0.72rem;color:var(--text-secondary);">BPM MẪU</div>
+        </div>
+
+        <div class="beat-indicators" id="beatLeds">
+          <span class="beat-led"></span>
+          <span class="beat-led"></span>
+          <span class="beat-led"></span>
+          <span class="beat-led"></span>
+        </div>
+
+        <div class="flex-gap mt-4" style="justify-content:center;">
+          <select id="timeSigSelect" aria-label="Loại nhịp" class="form-control" style="width:auto;">
+            <option value="4">Nhịp 4/4 (EDM Chuẩn)</option>
+            <option value="3">Nhịp 3/4 (Waltz Synth)</option>
+            <option value="2">Nhịp 2/4 (Dân ca hành khúc)</option>
+          </select>
+          <button type="button" class="btn btn-cyber" id="toggleMetroBtn">▶ Bật nhịp mẫu</button>
+          <button type="button" class="btn btn-magenta" id="tapBeatBtn" aria-keyshortcuts="Space">Gõ phách</button>
+        </div>
+
+        <div class="mt-4" style="background:var(--bg-input);padding:14px;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);text-align:center;">
+          <div class="font-mono" style="font-size:0.8rem;color:var(--text-secondary);">
+            Bạn gõ: <strong id="tappedBpmText" style="color:var(--neon-lime);">—</strong> ·
+            Khớp tốc độ: <strong id="tapAccuracyText" aria-live="polite" style="color:var(--neon-cyan);">Gõ ít nhất 4 lần liên tiếp</strong>
+          </div>
+        </div>
+
+        <p class="form-tip">Có thể gõ bằng phím cách khi con trỏ ở ngoài ô nhập. Bật nhịp mẫu để nghe, sau đó bấm Gõ phách theo tiếng nhịp.</p>
+        <button type="button" class="btn btn-sm btn-outline mt-2" id="retryRhythm">Gõ lại từ đầu</button>
+        <div class="ai-panel mt-4">
+          <div class="flex-between mb-2">
+            <span class="eyebrow" style="margin:0;color:#c4b5fd;">TỰ ĐÁNH GIÁ · AI MÔ PHỎNG</span>
+            <div class="flex-gap">
+              <button type="button" class="btn btn-sm btn-outline" id="runAiCoachBtn">Phân tích AI</button>
+              <button type="button" class="btn btn-sm btn-ghost" id="simAiUncertainBtn" title="Test trải nghiệm khi AI thiếu dữ liệu">Mô phỏng thiếu dữ liệu</button>
+            </div>
+          </div>
+          <div id="aiCoachOutput" style="font-size:0.84rem;color:var(--text-secondary);">
+            Nhấn "Phân tích AI" để hệ thống đối chiếu điểm cao độ & sai số BPM trước khi nộp bài.
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Form nộp bài tập nghe (Create Submission) -->
+    <section class="hud-card mb-4">
+      <h3 class="mb-3">Nộp bài cho giáo viên</h3>
+      <form id="submitListeningForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="studentNotesInput">Ghi chú tự đánh giá cao độ / nhịp điệu của học viên *</label>
+          <textarea id="studentNotesInput" rows="2" class="form-control" placeholder="Nhập ít nhất 10 ký tự về cảm nhận quãng hoặc tốc độ nhịp vừa thực hành..."></textarea>
+          <div class="form-error" id="errSubNotes" role="alert"></div>
+        </div>
+        <button type="submit" class="btn btn-cyber">🚀 Nộp bài</button>
+      </form>
+    </section>
+
+    <!-- Danh sách bài đã nộp (Read + Update khi đang chờ) -->
+    <section>
+      <h3 class="mb-3">Lịch sử bài nộp</h3>
+      <div id="mySubmissionsList"></div>
+    </section>
+  </div>
+
+  <script src="../js/api.js?v=access2"></script>
+  <script src="../js/audio.js"></script>
+  <script src="../js/main.js?v=access3"></script>
+  <script>
+    (function () {
+      let examsList = [];
+      let currentExam = null;
+      let answersMap = {};
+      let currentPitchScore = 0;
+      let currentRhythmScore = null;
+      let tappedBpmVal = null;
+
+      // Metronome state
+      let metroTimer = null;
+      let beatCount = 0;
+      let tapTimestamps = [];
+
+      function stopMetro() {
+        clearInterval(metroTimer);
+        metroTimer = null;
+        beatCount = 0;
+        document.getElementById('metroOrb').className = 'metronome-orb';
+        document.getElementById('toggleMetroBtn').textContent = '▶ Bật nhịp mẫu';
+        document.querySelectorAll('.beat-led').forEach((led) => led.className = 'beat-led');
+      }
+      function missingPractice() {
+        if (!currentExam) return 'Chưa có đề luyện nghe. Hãy chọn đề trước khi bắt đầu.';
+        const left = currentExam.questions.length - Object.keys(answersMap).length;
+        if (left) return 'Hãy trả lời thêm ' + left + ' câu nghe trước khi nộp bài.';
+        if (currentRhythmScore === null) return 'Hãy gõ phách ít nhất 4 lần liên tiếp để đo tốc độ.';
+        return '';
+      }
+      function clearAnalysis() {
+        document.getElementById('aiCoachOutput').textContent = 'Hoàn thành cả hai phần rồi chọn Phân tích AI để nhận gợi ý.';
+        document.getElementById('errSubNotes').textContent = '';
+      }
+      async function loadExamsAndSubs() {
+        const qBox = document.getElementById('quizQuestionsContainer');
+        const subBox = document.getElementById('mySubmissionsList');
+        MelodUI.renderLoading(qBox, 2);
+        MelodUI.renderLoading(subBox, 2);
+
+        try {
+          const [exams, subs] = await Promise.all([
+            MelodAPI.getAll('listeningExams'),
+            MelodAPI.getAll('submissions')
+          ]);
+          examsList = exams;
+          const sel = document.getElementById('examSelector');
+
+          if (!examsList.length) {
+            sel.innerHTML = `<option>Chưa có đề nghe</option>`;
+            MelodUI.renderEmpty(qBox, 'Chưa có bài tập nghe', 'Giáo viên chưa phát hành đề luyện nghe mới.');
+          } else {
+            sel.innerHTML = examsList.map((ex) => `<option value="${ex.id}">${MelodUI.escapeHTML(ex.title)} (${ex.targetBpm} BPM)</option>`).join('');
+            const requested = currentExam?.id || new URLSearchParams(location.search).get('examId');
+            sel.value = examsList.find((exam) => exam.id === requested)?.id || examsList[0].id;
+            selectExam(sel.value);
+            sel.onchange = () => selectExam(sel.value);
+          }
+
+          renderSubmissions(subs);
+        } catch (err) {
+          MelodUI.renderError(qBox, err.message, loadExamsAndSubs);
+          subBox.innerHTML = '';
+        }
+      }
+
+      function selectExam(examId) {
+        currentExam = examsList.find((x) => x.id === examId) || examsList[0];
+        if (!currentExam) return;
+        answersMap = {};
+        currentPitchScore = 0;
+        document.getElementById('pitchScoreBadge').textContent = 'Điểm nghe: — / 10';
+        document.getElementById('targetBpmDisplay').textContent = currentExam.targetBpm;
+        stopMetro();
+        resetRhythm();
+        document.getElementById('studentNotesInput').value = '';
+        document.getElementById('studentNotesInput').classList.remove('is-invalid');
+        const signature = document.getElementById('timeSigSelect');
+        signature.value = currentExam.timeSignature.split('/')[0];
+        signature.dispatchEvent(new Event('change'));
+
+        const qBox = document.getElementById('quizQuestionsContainer');
+        qBox.innerHTML = currentExam.questions.map((q, qIdx) => `
+          <div class="mb-4" style="padding:14px;background:var(--bg-input);border-radius:var(--radius-sm);border:1px solid var(--border-subtle);">
+            <div class="flex-between mb-2">
+              <strong>Câu ${qIdx + 1}: ${q.prompt}</strong>
+              <button type="button" class="btn btn-sm btn-outline play-q-btn" data-qidx="${qIdx}">🔊 Phát âm mẫu</button>
+            </div>
+            <div class="grid-2 mt-2" style="gap:8px;">
+              ${q.options.map((opt, optIdx) => `
+                <button type="button" class="btn btn-sm btn-ghost quiz-opt-btn" data-qidx="${qIdx}" data-opt="${optIdx}" style="justify-content:flex-start;text-align:left;white-space:normal;">
+                  ${String.fromCharCode(65 + optIdx)}. ${opt}
+                </button>
+              `).join('')}
+            </div>
+            <div id="qExplain-${qIdx}" class="mt-2" style="display:none;font-size:0.82rem;padding:8px 10px;border-radius:6px;"></div>
+          </div>
+        `).join('');
+
+        qBox.querySelectorAll('.play-q-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const q = currentExam.questions[parseInt(btn.getAttribute('data-qidx'), 10)];
+            CyberAudio.playSequence(q.notes, 95);
+          });
+        });
+
+        qBox.querySelectorAll('.quiz-opt-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const qIdx = parseInt(btn.getAttribute('data-qidx'), 10);
+            const optIdx = parseInt(btn.getAttribute('data-opt'), 10);
+            const q = currentExam.questions[qIdx];
+            answersMap[qIdx] = optIdx;
+
+            // Tô màu lựa chọn
+            qBox.querySelectorAll(`.quiz-opt-btn[data-qidx="${qIdx}"]`).forEach((b) => {
+              b.className = 'btn btn-sm btn-ghost quiz-opt-btn';
+            });
+            const isCorrect = optIdx === q.correctIndex;
+            btn.className = `btn btn-sm ${isCorrect ? 'btn-cyber' : 'btn-danger'} quiz-opt-btn`;
+
+            // Hiện giải thích nhạc lý (Cách truyền đạt 2)
+            const expEl = document.getElementById(`qExplain-${qIdx}`);
+            expEl.style.display = 'block';
+            expEl.style.background = isCorrect ? 'var(--neon-lime-dim)' : 'rgba(255,51,102,0.14)';
+            expEl.innerHTML = `${isCorrect ? '✅ <strong>Chính xác!</strong>' : '❌ <strong>Chưa đúng!</strong>'} ${q.explanation}`;
+
+            CyberAudio.playNote(isCorrect ? 'C5' : 'A3', 0.25);
+            recalcPitchScore();
+          });
+        });
+      }
+
+      function recalcPitchScore() {
+        if (!currentExam) return;
+        clearAnalysis();
+        let right = 0;
+        currentExam.questions.forEach((q, idx) => {
+          if (answersMap[idx] === q.correctIndex) right++;
+        });
+        currentPitchScore = Number(((right / currentExam.questions.length) * 10).toFixed(1));
+        document.getElementById('pitchScoreBadge').textContent = `Điểm nghe: ${currentPitchScore} / 10`;
+      }
+
+      function resetRhythm() {
+        clearAnalysis();
+        tapTimestamps = [];
+        currentRhythmScore = null;
+        tappedBpmVal = null;
+        document.getElementById('tappedBpmText').textContent = '—';
+        document.getElementById('tapAccuracyText').textContent = 'Gõ ít nhất 4 lần liên tiếp';
+        document.getElementById('rhythmScoreBadge').textContent = 'Điểm nhịp: — / 10';
+      }
+
+      function setupMetronome() {
+        document.getElementById('retryRhythm').onclick = resetRhythm;
+        const tap = document.getElementById('tapBeatBtn');
+        document.addEventListener('keydown', (event) => {
+          if (event.code !== 'Space' || event.altKey || event.ctrlKey || event.metaKey) return;
+          if (event.target.closest('input, textarea, select, a, [contenteditable], button') && event.target !== tap) return;
+          event.preventDefault();
+          if (!event.repeat) tap.click();
+        });
+        const orb = document.getElementById('metroOrb');
+        const toggleBtn = document.getElementById('toggleMetroBtn');
+        const sigSelect = document.getElementById('timeSigSelect');
+        const ledsBox = document.getElementById('beatLeds');
+
+        function rebuildLeds() {
+          const beats = parseInt(sigSelect.value, 10);
+          ledsBox.innerHTML = Array.from({ length: beats }, () => `<span class="beat-led"></span>`).join('');
+        }
+
+        sigSelect.addEventListener('change', () => {
+          beatCount = 0;
+          rebuildLeds();
+        });
+
+        toggleBtn.addEventListener('click', () => {
+          if (!currentExam) return MelodUI.toast(missingPractice(), 'error');
+          if (metroTimer) return stopMetro();
+          const targetBpm = currentExam.targetBpm;
+          const intervalMs = (60 / targetBpm) * 1000;
+          toggleBtn.textContent = '⏹ Dừng nhịp mẫu';
+          tap.focus({ preventScroll: true });
+          beatCount = 0;
+
+          const tick = () => {
+            const beatsPerBar = parseInt(sigSelect.value, 10);
+            const curBeat = beatCount % beatsPerBar;
+            const isAccent = curBeat === 0;
+            CyberAudio.playMetronomeClick(isAccent);
+
+            orb.className = isAccent ? 'metronome-orb beat-accent' : 'metronome-orb beat-active';
+            setTimeout(() => { orb.className = 'metronome-orb'; }, 130);
+
+            const leds = ledsBox.querySelectorAll('.beat-led');
+            leds.forEach((led, idx) => {
+              led.className = idx === curBeat ? (isAccent ? 'beat-led accent' : 'beat-led on') : 'beat-led';
+            });
+            beatCount++;
+          };
+
+          tick();
+          metroTimer = setInterval(tick, intervalMs);
+        });
+
+        document.getElementById('tapBeatBtn').addEventListener('click', () => {
+          if (!currentExam) return MelodUI.toast(missingPractice(), 'error');
+          const now = performance.now();
+          if (tapTimestamps.length && now - tapTimestamps.at(-1) > 2000) resetRhythm();
+          if (tapTimestamps.length && now - tapTimestamps.at(-1) < 100) return;
+          clearAnalysis();
+          CyberAudio.playMetronomeClick(false);
+          tapTimestamps.push(now);
+          if (tapTimestamps.length > 6) tapTimestamps.shift();
+
+          if (tapTimestamps.length < 4) {
+            document.getElementById('tapAccuracyText').textContent = 'Đã gõ ' + tapTimestamps.length + '/4 lần';
+          } else {
+            let sumDiff = 0;
+            for (let i = 1; i < tapTimestamps.length; i++) {
+              sumDiff += tapTimestamps[i] - tapTimestamps[i - 1];
+            }
+            const avgMs = sumDiff / (tapTimestamps.length - 1);
+            const bpm = Math.round(60000 / avgMs);
+            tappedBpmVal = bpm;
+            const target = currentExam.targetBpm;
+            const diff = Math.abs(bpm - target);
+            const acc = Math.max(0, 100 - diff * 2);
+            currentRhythmScore = Number((acc / 10).toFixed(1));
+
+            document.getElementById('tappedBpmText').textContent = bpm + ' BPM';
+            document.getElementById('tapAccuracyText').textContent = `${acc}% (Lệch ${diff} BPM)`;
+            document.getElementById('rhythmScoreBadge').textContent = `Điểm nhịp: ${currentRhythmScore} / 10`;
+          }
+        });
+      }
+
+      function setupAiCoach() {
+        const out = document.getElementById('aiCoachOutput');
+        document.getElementById('runAiCoachBtn').addEventListener('click', () => {
+          const missing = missingPractice();
+          if (missing) {
+            document.getElementById('simAiUncertainBtn').click();
+            out.querySelector('p').textContent = missing;
+            return;
+          }
+          stopMetro();
+          const diff = tappedBpmVal - currentExam.targetBpm;
+          const tip = Math.abs(diff) <= 5 ? 'Tôi sẽ giữ tốc độ này và luyện thêm một lượt.' :
+            (diff > 0 ? 'Tôi sẽ gõ chậm lại theo tiếng phách.' : 'Tôi sẽ tăng tốc dần theo tiếng phách.');
+          const suggestion = `Tôi đạt ${currentPitchScore}/10 điểm nghe, ${currentRhythmScore}/10 điểm nhịp và gõ ${tappedBpmVal} BPM. ${tip}`;
+            out.innerHTML = `
+              <div style="color:var(--neon-lime);font-weight:600;margin-bottom:4px;">Kết quả · Lệch ${Math.abs(diff)} BPM so với tốc độ mẫu</div>
+              <p class="mb-2">${suggestion}</p>
+              <div class="flex-gap">
+                <button type="button" class="btn btn-sm btn-cyber" id="acceptAiNoteBtn">Chèn vào Ghi chú nộp bài</button>
+                <button type="button" class="btn btn-sm btn-ghost" id="ignoreAiNoteBtn">Bỏ qua</button>
+              </div>
+            `;
+            document.getElementById('acceptAiNoteBtn').onclick = () => {
+              const field = document.getElementById('studentNotesInput');
+              field.value = [field.value.trim(), suggestion].filter(Boolean).join(' ');
+              field.dispatchEvent(new Event('input'));
+              field.focus();
+              MelodUI.toast('Đã chèn nhận xét tự đánh giá của AI — bạn có thể chỉnh sửa thêm!', 'success');
+            };
+            document.getElementById('ignoreAiNoteBtn').onclick = () => {
+              out.textContent = 'Đã bỏ qua gợi ý AI. Hãy tự nhập ghi chú thủ công bên dưới.';
+            };
+        });
+
+        // Trải nghiệm bắt buộc khi AI thất bại / không đủ dữ liệu (Mục 06)
+        document.getElementById('simAiUncertainBtn').addEventListener('click', () => {
+          out.innerHTML = `
+            <div style="color:var(--neon-amber);font-weight:600;margin-bottom:4px;">⚠️ Chưa đủ dữ liệu để nhận xét</div>
+            <p class="mb-2">Số lần gõ phách TAP dưới ngưỡng tối thiểu hoặc chưa hoàn thành đủ câu hỏi trắc nghiệm cao độ.</p>
+            <div class="flex-gap">
+              <button type="button" class="btn btn-sm btn-outline" onclick="document.getElementById('runAiCoachBtn').click()">🔄 Thử lại</button>
+              <button type="button" class="btn btn-sm btn-ghost" onclick="document.getElementById('studentNotesInput').focus()">✍️ Dùng thủ công</button>
+            </div>
+          `;
+        });
+      }
+
+      function renderSubmissions(subs) {
+        const box = document.getElementById('mySubmissionsList');
+        if (!subs.length) {
+          MelodUI.renderEmpty(box, 'Chưa có bài nộp luyện nghe', 'Hoàn thành trắc nghiệm và gõ nhịp phía trên rồi nhấn Nộp bài.');
+          return;
+        }
+        box.innerHTML = subs.map((s) => `
+          <div class="hud-card mb-3">
+            <div class="flex-between mb-2">
+              <div>
+                <span class="badge ${s.status === 'completed' ? 'badge-lime' : s.status === 'rejected' ? 'badge-danger' : 'badge-amber'}">
+                  ${s.status === 'completed' ? 'Hoàn thành (' + s.totalScore + 'đ)' : s.status === 'rejected' ? 'Yêu cầu làm lại' : 'Đang chờ chấm'}
+                </span>
+                <span class="font-mono" style="font-size:0.75rem;color:var(--text-muted);margin-left:8px;">${s.id} · ${s.submittedAt}</span>
+              </div>
+              ${s.status === 'pending' ? `<button class="btn btn-sm btn-outline edit-sub-btn" data-id="${s.id}">✏️ Sửa ghi chú</button>` : ''}
+            </div>
+            <h4 class="mb-2">${MelodUI.escapeHTML(s.examTitle)}</h4>
+            <div style="font-size:0.82rem;color:var(--neon-cyan);margin-bottom:6px;">
+              Học viên: ${MelodUI.escapeHTML(s.studentName)} · Cao độ: ${s.pitchScore}/10 · Nhịp: ${s.rhythmScore}/10 (Gõ ${s.tappedBpm}/${s.targetBpm} BPM)
+            </div>
+            <p style="font-size:0.85rem;color:var(--text-secondary);">📝 Ghi chú nộp: "${MelodUI.escapeHTML(s.studentNotes)}"</p>
+            ${s.teacherFeedback ? `<div class="mt-2" style="padding:8px 12px;background:var(--neon-cyan-dim);border-radius:6px;font-size:0.84rem;">👨‍🏫 Phản hồi GV: ${MelodUI.escapeHTML(s.teacherFeedback)}</div>` : ''}
+          </div>
+        `).join('');
+
+        box.querySelectorAll('.edit-sub-btn').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const id = btn.getAttribute('data-id');
+            const oldNote = subs.find((item) => item.id === id).studentNotes;
+            const editor = document.createElement('form');
+            editor.className = 'mt-2';
+            editor.innerHTML = '<textarea aria-label="Ghi chú mới" class="form-control" minlength="10" required></textarea><div class="flex-gap mt-2"><button class="btn btn-sm btn-cyber">Lưu ghi chú</button><button type="button" class="btn btn-sm btn-ghost">Hủy</button></div>';
+            btn.closest('.hud-card').append(editor);
+            btn.hidden = true;
+            const field = editor.querySelector('textarea');
+            field.value = oldNote;
+            field.focus();
+            editor.querySelector('[type=button]').onclick = () => {
+              editor.remove();
+              btn.hidden = false;
+            };
+            editor.onsubmit = MelodUI.action(async () => {
+              if (field.value.trim().length < 10) throw new Error('Ghi chú cần ít nhất 10 ký tự.');
+              await MelodAPI.update('submissions', id, { studentNotes: field.value.trim() });
+              renderSubmissions(await MelodAPI.getAll('submissions'));
+              MelodUI.toast('Đã cập nhật bài nộp ' + id, 'success');
+            });
+          });
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        loadExamsAndSubs();
+        setupMetronome();
+        window.addEventListener('pagehide', stopMetro);
+        setupAiCoach();
+        document.getElementById('studentNotesInput').oninput = (event) => {
+          document.getElementById('errSubNotes').textContent = '';
+          event.target.classList.remove('is-invalid');
+        };
+
+        document.getElementById('submitListeningForm').addEventListener('submit', MelodUI.action(async () => {
+          const noteInput = document.getElementById('studentNotesInput');
+          const errEl = document.getElementById('errSubNotes');
+          if (missingPractice()) {
+            errEl.textContent = missingPractice();
+            return;
+          }
+          if (noteInput.value.trim().length < 10) {
+            errEl.textContent = 'Vui lòng nhập ghi chú tự đánh giá tối thiểu 10 ký tự trước khi nộp.';
+            noteInput.classList.add('is-invalid');
+            return;
+          }
+          errEl.textContent = '';
+          noteInput.classList.remove('is-invalid');
+
+          stopMetro();
+          const u = MelodAPI.getCurrentUser();
+          try {
+            await MelodAPI.create('submissions', {
+              examId: currentExam.id,
+              examTitle: currentExam.title,
+              studentId: u.id,
+              studentName: u.fullName,
+              classCode: u.classCode || 'CSE122-SYNTH01',
+              pitchScore: currentPitchScore,
+              rhythmScore: currentRhythmScore,
+              totalScore: null,
+              tappedBpm: tappedBpmVal,
+              targetBpm: currentExam.targetBpm,
+              answers: currentExam.questions.map((question, index) => answersMap[index]),
+              studentNotes: noteInput.value.trim(),
+              teacherFeedback: '',
+              status: 'pending',
+              submittedAt: new Date().toLocaleString('vi-VN')
+            }, 'SUB');
+
+            CyberAudio.playSequence(['C4', 'E4', 'G4', 'C5'], 150);
+            MelodUI.toast('Đã nộp bài tập nghe thành công! Trạng thái: Đang chờ giáo viên chấm.', 'success');
+            noteInput.value = '';
+            selectExam(currentExam.id);
+            renderSubmissions(await MelodAPI.getAll('submissions'));
+          } catch (err) {
+            MelodUI.toast(err.message, 'error');
+          }
+        }));
+      });
+    })();
+  </script>
+</body>
+</html>

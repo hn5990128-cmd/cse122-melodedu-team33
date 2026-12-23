@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phòng đàn — MelodEdu</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body hidden>
+  <div id="app-shell" class="studio">
+    <div class="page-header">
+      <div>
+        <div class="eyebrow">HỌC SINH · PHÒNG ĐÀN</div>
+        <h1 class="page-title">Đàn piano và khuông nhạc</h1>
+        <p class="page-subtitle">Chạm phím đàn hoặc gõ A S D F G H J K để chơi từ Đô đến Đô cao.</p>
+      </div>
+      <div class="flex-gap">
+        <select id="pianoPresetSelect" aria-label="Âm sắc" class="form-control" style="width:auto;">
+          <option value="cyber-lead">🎛️ Âm sắc: Cyber Supersaw Lead</option>
+          <option value="space-pad">🌌 Âm sắc: Ambient Space Pad</option>
+          <option value="electro-pluck">⚡ Âm sắc: Electro Square Pluck</option>
+          <option value="pure-sine">〰️ Âm sắc: Pure Sine</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Telemetry Readout -->
+    <div class="grid-3 mb-4 studio-stats">
+      <div class="hud-card stat-card">
+        <div class="stat-label">Nốt vừa chơi</div>
+        <div class="stat-value" id="hudNoteName">—</div>
+        <div class="stat-meta">Khuông khóa Sol</div>
+      </div>
+      <div class="hud-card stat-card">
+        <div class="stat-label">Tần số</div>
+        <div class="stat-value" style="color:var(--neon-magenta)" id="hudNoteFreq">—</div>
+        <div class="stat-meta">La chuẩn A4 = 440 Hz</div>
+      </div>
+      <div class="hud-card stat-card">
+        <div class="stat-label">Nốt đã đàn</div>
+        <div class="stat-value" style="color:var(--neon-lime)" id="hudNoteCount">0</div>
+        <div class="stat-meta">Tự đàn 3 nốt để lưu phiên</div>
+      </div>
+    </div>
+
+    <!-- CÁCH 3: Khuông nhạc hiện nốt theo từng bước -->
+    <section class="hud-card mb-4">
+      <div class="flex-between mb-3">
+        <div>
+          <div class="eyebrow" style="margin-bottom:2px;">NGHE MẪU</div>
+          <h3>Khuông nhạc từng bước</h3>
+        </div>
+        <div class="flex-gap">
+          <select id="sheetSelect" aria-label="Bản nhạc" class="form-control" style="width:auto;max-width:100%;">
+            <option>Đang tải bản nhạc…</option>
+          </select>
+          <div class="flex-gap" style="background:var(--bg-input);padding:6px 12px;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);">
+            <span class="font-mono" id="seqBpmLabel" style="font-size:0.78rem;color:var(--neon-cyan);">110 BPM</span>
+            <input type="range" id="seqBpmRange" aria-label="Tốc độ phát" min="50" max="200" value="110" />
+          </div>
+          <button class="btn btn-sm btn-cyber" id="playStepMelodyBtn">▶ Phát từng nốt</button>
+          <button class="btn btn-sm btn-danger" id="stopStepMelodyBtn">⏹ Dừng</button>
+        </div>
+      </div>
+
+      <div class="canvas-stage" tabindex="0" aria-label="Cuộn ngang để xem thêm nốt">
+        <canvas id="staffCanvas" aria-label="Khuông nhạc khóa Sol" width="980" height="206"></canvas>
+      </div>
+    </section>
+
+    <!-- CÁCH 1: Bàn phím nốt nhạc Canvas -->
+    <section class="hud-card mb-4">
+      <div class="flex-between mb-3">
+        <div>
+          <div class="eyebrow" style="margin-bottom:2px;">THỰC HÀNH</div>
+          <h3>Bàn phím Synth</h3>
+        </div>
+        <span class="badge badge-lime">Phím đen: W E T Y U O P</span>
+      </div>
+
+      <div class="canvas-stage mb-3" tabindex="0" aria-label="Cuộn ngang để xem thêm phím">
+        <canvas id="pianoCanvas" aria-label="Đàn C4 đến E5. Dùng phím A, S, D, F, G, H, J, K, L và chấm phẩy." width="980" height="195"></canvas>
+      </div>
+
+      <form id="saveSessionForm" class="flex-between" style="background:var(--bg-input);padding:14px;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);" novalidate>
+        <div style="flex:1;min-width:0;">
+          <div class="font-mono" style="font-size:0.73rem;color:var(--text-muted);">CHUỖI NỐT VỪA ĐÀN: <span id="sessionNotesReadout" style="color:var(--neon-cyan);">Hãy nhấn phím đàn để bắt đầu...</span></div>
+          <div class="mt-2 flex-gap">
+            <input type="text" id="sessionTitleInput" aria-label="Tên phiên luyện tập" maxlength="120" class="form-control" style="max-width:340px;" placeholder="Nhập tên phiên tập (VD: Luyện gam Đô trưởng)..." />
+            <button type="submit" class="btn btn-cyber btn-sm">💾 Lưu phiên tập</button>
+          </div>
+          <div class="form-error" id="errSessionTitle" role="alert"></div>
+        </div>
+      </form>
+    </section>
+
+    <!-- AI-2 + CÁCH 4: Flashcards Nhạc Lý 3D -->
+    <div class="grid-2 mb-4">
+      <section class="hud-card">
+        <div class="flex-between mb-3">
+          <div>
+            <div class="eyebrow" style="margin-bottom:2px;">ÔN TẬP</div>
+            <h3>Thẻ nhạc lý · Chạm để lật</h3>
+          </div>
+          <button class="btn btn-sm btn-outline" id="hearFlashBtn">🔊 Nghe âm thẻ</button>
+        </div>
+
+        <div class="flashcard-scene mb-3" id="flashcardScene" role="button" tabindex="0" aria-label="Lật thẻ nhạc lý" aria-pressed="false">
+          <div class="flashcard-inner">
+            <div class="flashcard-face flashcard-front">
+              <span class="badge badge-cyan" id="fcTag">1/5 · NỐT CHUẨN</span>
+              <div>
+                <h3 class="mb-2" id="fcTitle">Nốt A4</h3>
+                <p style="color:var(--text-secondary);font-size:0.9rem;" id="fcQuestion">Câu hỏi...</p>
+              </div>
+              <div class="font-mono" style="font-size:0.74rem;color:var(--neon-cyan);">↻ CLICK VÀO THẺ ĐỂ LẬT XEM ĐÁP ÁN</div>
+            </div>
+            <div class="flashcard-face flashcard-back">
+              <span class="badge badge-magenta">ĐÁP ÁN & MẸO GHI NHỚ</span>
+              <div>
+                <h4 class="mb-2" style="color:var(--neon-lime);" id="fcAnswer">Đáp án...</h4>
+                <p style="font-size:0.85rem;color:var(--text-primary);" id="fcTip">Giải thích...</p>
+              </div>
+              <div class="font-mono" style="font-size:0.74rem;color:var(--text-secondary);">↻ CLICK ĐỂ ÚP LẠI THẺ</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex-between">
+          <button class="btn btn-sm btn-ghost" id="prevFlashBtn">← Thẻ trước</button>
+          <button class="btn btn-sm btn-outline" id="nextFlashBtn">Thẻ tiếp theo →</button>
+        </div>
+      </section>
+
+      <section class="ai-panel">
+        <div class="eyebrow" style="color:#c4b5fd;">AI MÔ PHỎNG</div>
+        <h3 class="mb-2">Tạo bài tập xướng âm</h3>
+        <p style="color:var(--text-secondary);font-size:0.86rem;margin-bottom:14px;">Chọn màu sắc thang âm, AI sẽ tự động biên soạn bài đọc nốt 8 phách kèm giải thích lý thuyết. Bạn có toàn quyền Chấp nhận hoặc Từ chối.</p>
+
+        <div class="flex-gap mb-3">
+          <select id="aiScaleSelect" aria-label="Thang âm" class="form-control" style="flex:1;">
+            <option value="major">Thang Đô Trưởng (Synthwave Tươi Sáng)</option>
+            <option value="minor">Thang La Thứ (Cyberpunk Sâu Lắng)</option>
+            <option value="pentatonic">Thang Ngũ Cung (Dân Ca Điện Tử Viettronica)</option>
+          </select>
+          <button type="button" class="btn btn-magenta" id="aiGenBtn">✨ Tạo 8 nốt</button>
+        </div>
+
+        <div id="aiGenResultBox" style="display:none;padding:14px;background:var(--bg-panel-solid);border-radius:var(--radius-sm);border:1px solid var(--border-hud);"></div>
+      </section>
+    </div>
+
+    <section>
+      <h3 class="mb-3">📜 Nhật ký luyện đàn</h3>
+      <div id="practiceHistoryBox"></div>
+    </section>
+  </div>
+
+  <script src="../js/api.js?v=access2"></script>
+  <script src="../js/audio.js"></script>
+  <script src="../js/main.js?v=access3"></script>
+  <script src="../js/modules/piano-canvas.js?v=2"></script>
+</body>
+</html>

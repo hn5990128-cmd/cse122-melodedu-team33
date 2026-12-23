@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thư Viện Bài Hát & Bản Nhạc Số — MelodEdu</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body hidden>
+  <div id="app-shell">
+    <div class="page-header">
+      <div>
+        <div class="eyebrow">💿 STUDENT ARCHIVE // SONG LIBRARY (R)</div>
+        <h1 class="page-title">Thư Viện Bài Hát & Bản Nhạc Số Synthesizer</h1>
+        <p class="page-subtitle">Tra cứu bài hát theo thể loại nhạc điện tử, lọc theo độ khó, nghe thử ngay hoặc nạp thẳng sang Khuông Nhạc Canvas.</p>
+      </div>
+      <button class="btn btn-danger btn-sm" onclick="CyberAudio.stopSequence()">⏹ Tắt âm đang phát</button>
+    </div>
+
+    <div class="toolbar-bar">
+      <div class="search-box">
+        <input type="text" id="songSearchInput" class="form-control" placeholder="🔍 Tìm theo tên bài hát, tác giả, giọng (VD: Trống Cơm, Beethoven, A Minor)..." />
+      </div>
+      <div class="flex-gap">
+        <select id="songGenreFilter" class="form-control" style="width:auto;">
+          <option value="ALL">Tất cả thể loại</option>
+        </select>
+        <select id="songDiffFilter" class="form-control" style="width:auto;">
+          <option value="ALL">Mọi độ khó</option>
+          <option value="Cơ bản">Cơ bản</option>
+          <option value="Trung bình">Trung bình</option>
+          <option value="Nâng cao">Nâng cao</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="songLibraryGrid" class="grid-3"></div>
+  </div>
+
+  <script src="../js/api.js?v=access2"></script>
+  <script src="../js/audio.js"></script>
+  <script src="../js/main.js?v=access3"></script>
+  <script>
+    (function () {
+      let songsCache = [];
+
+      async function loadLibrary() {
+        const grid = document.getElementById('songLibraryGrid');
+        MelodUI.renderLoading(grid, 3);
+        try {
+          const [songs, genres] = await Promise.all([
+            MelodAPI.getAll('songs'),
+            MelodAPI.getAll('genres')
+          ]);
+          songsCache = songs.filter((s) => s.status === 'active');
+
+          const gSel = document.getElementById('songGenreFilter');
+          gSel.innerHTML = `<option value="ALL">Tất cả thể loại</option>` +
+            genres.filter((genre) => genre.status === 'active').map((g) => `<option value="${MelodUI.escapeHTML(g.name)}">${MelodUI.escapeHTML(g.name)}</option>`).join('');
+
+          renderSongs();
+        } catch (err) {
+          MelodUI.renderError(grid, err.message, loadLibrary);
+        }
+      }
+
+      function renderSongs() {
+        const grid = document.getElementById('songLibraryGrid');
+        const kw = document.getElementById('songSearchInput').value.trim().toLowerCase();
+        const gf = document.getElementById('songGenreFilter').value;
+        const df = document.getElementById('songDiffFilter').value;
+
+        const filtered = songsCache.filter((s) => {
+          const matchKw = s.title.toLowerCase().includes(kw) || s.artist.toLowerCase().includes(kw) || (s.keySignature || '').toLowerCase().includes(kw);
+          const matchG = gf === 'ALL' || s.genreName === gf;
+          const matchD = df === 'ALL' || s.difficulty === df;
+          return matchKw && matchG && matchD;
+        });
+
+        if (!filtered.length) {
+          MelodUI.renderEmpty(
+            grid,
+            'Không tìm thấy bản nhạc phù hợp',
+            'Thử xóa từ khóa tìm kiếm hoặc đặt lại bộ lọc Thể loại / Độ khó.',
+            `<button class="btn btn-outline btn-sm" id="clearSongFiltersBtn">Đặt lại bộ lọc</button>`
+          );
+          const clr = document.getElementById('clearSongFiltersBtn');
+          if (clr) {
+            clr.addEventListener('click', () => {
+              document.getElementById('songSearchInput').value = '';
+              document.getElementById('songGenreFilter').value = 'ALL';
+              document.getElementById('songDiffFilter').value = 'ALL';
+              renderSongs();
+            });
+          }
+          return;
+        }
+
+        grid.innerHTML = filtered.map((s) => `
+          <article class="hud-card hud-card-hover">
+            <div class="flex-between mb-2">
+              <span class="badge badge-cyan">${MelodUI.escapeHTML(s.genreName)}</span>
+              <span class="badge ${s.difficulty === 'Nâng cao' ? 'badge-magenta' : s.difficulty === 'Trung bình' ? 'badge-amber' : 'badge-lime'}">${s.difficulty}</span>
+            </div>
+            <h3 class="mb-2">${MelodUI.escapeHTML(s.title)}</h3>
+            <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:10px;">
+              👤 ${MelodUI.escapeHTML(s.artist)} · 🎼 Nhịp ${MelodUI.escapeHTML(s.timeSignature)} · ${s.bpm} BPM · ${MelodUI.escapeHTML(s.keySignature)}
+            </div>
+            <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:12px;">${MelodUI.escapeHTML(s.description)}</p>
+            <div class="font-mono mb-3" style="font-size:0.75rem;padding:8px;background:var(--bg-input);border-radius:6px;color:var(--neon-cyan);">
+              Nốt: ${(s.notes || []).join(' → ')}
+            </div>
+            <div class="flex-between">
+              <button class="btn btn-sm btn-outline quick-listen-btn" data-id="${s.id}">🔊 Nghe nhanh</button>
+              <a href="student-note-piano.html?songId=${s.id}" class="btn btn-sm btn-cyber">🎹 Tập trên Khuông →</a>
+            </div>
+          </article>
+        `).join('');
+
+        grid.querySelectorAll('.quick-listen-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const s = songsCache.find((x) => x.id === btn.getAttribute('data-id'));
+            if (!s) return;
+            CyberAudio.playSong(s);
+            MelodUI.toast(`Đang phát "${s.title}" (${s.bpm} BPM)`, 'info');
+          });
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        loadLibrary();
+        document.getElementById('songSearchInput').addEventListener('input', renderSongs);
+        document.getElementById('songGenreFilter').addEventListener('change', renderSongs);
+        document.getElementById('songDiffFilter').addEventListener('change', renderSongs);
+      });
+    })();
+  </script>
+</body>
+</html>
