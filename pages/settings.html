@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cấu Hình Synth Engine & Hệ Thống — MelodEdu</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body hidden>
+  <div id="app-shell">
+    <div class="page-header">
+      <div>
+        <div class="eyebrow">🔧 SYSTEM & AUDIO ENGINE // SETTINGS</div>
+        <h1 class="page-title">Cấu Hình Bộ Tổng Hợp Âm Thanh & Giao Diện</h1>
+        <p class="page-subtitle">Tùy chỉnh âm sắc Web Audio Synthesizer mặc định, âm lượng đầu ra và quản trị bộ nhớ Mock API.</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <section class="hud-card">
+        <h3 class="mb-3">🎛️ Tùy Chỉnh Web Audio Synth Engine</h3>
+        <div class="form-group">
+          <label class="form-label" for="presetSelect">Âm sắc nhạc cụ điện tử mặc định</label>
+          <select id="presetSelect" class="form-control">
+            <option value="cyber-lead">Cyber Supersaw Lead (Synthwave / EDM)</option>
+            <option value="space-pad">Ambient Space Pad (Êm dịu / Vũ trụ)</option>
+            <option value="electro-pluck">Electro Square Pluck (Chiptune / Tiết tấu)</option>
+            <option value="pure-sine">Pure Reference Sine (Chuẩn sóng sin 440Hz)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="volRange">Âm lượng tổng (Master Gain): <span id="volLabel" class="font-mono">70%</span></label>
+          <input type="range" id="volRange" min="0.1" max="1" step="0.05" value="0.7" style="width:100%;" />
+        </div>
+
+        <button class="btn btn-cyber" id="testSoundBtn">🔊 Phát Thử Hợp Âm Synth (C - E - G - C5)</button>
+      </section>
+
+      <section class="hud-card">
+        <h3 class="mb-3">🛸 Giao Diện & Cơ Sở Dữ Liệu Giả Lập</h3>
+        <p style="color:var(--text-secondary);font-size:0.86rem;margin-bottom:16px;">Chuyển đổi giữa chế độ Cyber Dark HUD và Hologram Daylight, và điều chỉnh âm thanh trên trình duyệt này.</p>
+        <div class="flex-gap mb-4">
+          <button class="btn btn-outline" onclick="MelodUI.toggleTheme()">🌓 Đổi Chế Độ Tối / Sáng</button>
+          <button class="btn btn-danger" id="resetAllDbBtn">♻️ Reset Mock API về db.json gốc</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="../js/api.js?v=access2"></script>
+  <script src="../js/audio.js"></script>
+  <script src="../js/main.js?v=access3"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const presetEl = document.getElementById('presetSelect');
+      const volEl = document.getElementById('volRange');
+      const volLbl = document.getElementById('volLabel');
+
+      presetEl.value = CyberAudio.getPreset();
+      volEl.value = CyberAudio.getVolume();
+      volLbl.textContent = Math.round(CyberAudio.getVolume() * 100) + '%';
+
+      presetEl.addEventListener('change', () => {
+        CyberAudio.setPreset(presetEl.value);
+        CyberAudio.playNote('A4', 0.45);
+        MelodUI.toast('Đã chuyển âm sắc sang ' + presetEl.value, 'success');
+      });
+
+      volEl.addEventListener('input', () => {
+        CyberAudio.setVolume(volEl.value);
+        volLbl.textContent = Math.round(volEl.value * 100) + '%';
+      });
+
+      document.getElementById('testSoundBtn').addEventListener('click', () => {
+        CyberAudio.playSequence(['C4', 'E4', 'G4', 'C5'], 135);
+      });
+
+      document.getElementById('resetAllDbBtn').addEventListener('click', MelodUI.resetDemo);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng nhập — MelodEdu</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="auth-wrapper">
+    <div class="hud-card auth-card">
+      <div class="flex-between mb-3">
+        <a href="../index.html" class="wordmark"><img src="../assets/mark.svg" width="34" height="34" alt=""><span>Melod<b>Edu</b></span></a>
+        <a href="../index.html" class="btn btn-sm btn-ghost">← Trang chủ</a>
+      </div>
+
+      <h2 class="mb-2">Đăng nhập MelodEdu</h2>
+      <p style="color:var(--text-secondary);font-size:0.86rem;margin-bottom:18px;">Đăng nhập bằng tài khoản đã tạo hoặc tiếp tục với tư cách khách.</p>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="loginEmail">Email tài khoản *</label>
+          <input type="email" id="loginEmail" autocomplete="username" class="form-control" placeholder="email@melodedu.vn" />
+          <div class="form-error" id="errLoginEmail"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="loginPass">Mật khẩu *</label>
+          <input type="password" id="loginPass" autocomplete="current-password" class="form-control" placeholder="Tối thiểu 6 ký tự" />
+          <div class="form-error" id="errLoginPass"></div>
+        </div>
+
+        <div class="flex-between mb-3" style="font-size:0.83rem;">
+          <a href="forgot-password.html">Quên mật khẩu?</a>
+          <a href="register.html">Chưa có tài khoản? Đăng ký</a>
+        </div>
+
+        <div role="alert" id="authError" style="color:var(--neon-danger);font-size:.9rem;margin-bottom:10px"></div>
+        <button type="submit" class="btn btn-cyber" style="width:100%;">Đăng nhập</button>
+      </form>
+      <button type="button" class="btn btn-outline mt-3" id="enterGuest" style="width:100%">Tiếp tục với tư cách khách</button>
+    </div>
+  </div>
+
+  <script src="../js/api.js?v=access2"></script>
+  <script src="../js/audio.js"></script>
+  <script src="../js/main.js?v=access3"></script>
+  <script>
+    const next = new URLSearchParams(location.search).get('next') || '';
+    const required = { student:'học sinh', teacher:'giáo viên', admin:'quản trị viên' }[next.split('-')[0]];
+    if (required) document.querySelector('.auth-card p').textContent = 'Trang này cần tài khoản ' + required + '.';
+    if (MelodAPI.sessionUser()) document.getElementById('enterGuest').textContent = 'Quay lại chọn vai trò';
+    document.getElementById('enterGuest').onclick = () => {
+      MelodAPI.enterGuest();
+      location.href = /^visitor-[a-z-]+[.]html$/.test(next) ? next : 'roles.html';
+    };
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errorBox = document.getElementById('authError');
+      errorBox.textContent = '';
+      const submit = e.currentTarget.querySelector('[type=submit]');
+      if (submit.disabled) return;
+      const email = document.getElementById('loginEmail').value.trim();
+      const pass = document.getElementById('loginPass').value;
+      let ok = true;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        document.getElementById('errLoginEmail').textContent = 'Vui lòng nhập email hợp lệ.';
+        ok = false;
+      } else document.getElementById('errLoginEmail').textContent = '';
+
+      if (pass.length < 6) {
+        document.getElementById('errLoginPass').textContent = 'Mật khẩu phải có từ 6 ký tự trở lên.';
+        ok = false;
+      } else document.getElementById('errLoginPass').textContent = '';
+
+      if (!ok) return;
+
+      submit.disabled = true;
+      try {
+        const user = await MelodAPI.login(email, pass);
+        const sameRole = /^[a-z-]+[.]html$/.test(next) && next.startsWith(user.role + '-');
+        location.replace(sameRole ? next : required ? '403.html' : 'roles.html');
+      } catch (error) {
+        errorBox.textContent = error.message;
+        submit.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

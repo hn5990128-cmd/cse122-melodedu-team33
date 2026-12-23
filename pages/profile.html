@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hồ Sơ Neural ID — MelodEdu 2099</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body hidden>
+  <div id="app-shell">
+    <div class="page-header">
+      <div>
+        <div class="eyebrow">🪪 NEURAL IDENTITY // PROFILE</div>
+        <h1 class="page-title">Hồ Sơ Cá Nhân & Chỉ Số Thẩm Âm</h1>
+        <p class="page-subtitle">Quản lý thông tin định danh học thuật và theo dõi huy hiệu thành tích âm nhạc điện tử.</p>
+      </div>
+    </div>
+
+    <div class="grid-sidebar-right">
+      <section class="hud-card">
+        <h3 class="mb-3">Cập Nhật Thông Tin Tài Khoản</h3>
+        <form id="profileForm" novalidate>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="pfName">Họ và tên *</label>
+              <input type="text" id="pfName" class="form-control" />
+              <div class="form-error" id="errPfName"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pfEmail">Email định danh *</label>
+              <input type="email" id="pfEmail" class="form-control" />
+              <div class="form-error" id="errPfEmail"></div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="pfClass">Mã lớp / Đơn vị</label>
+              <input type="text" id="pfClass" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pfRole">Vai trò hiện tại</label>
+              <input type="text" id="pfRole" class="form-control" disabled />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-cyber">💾 Lưu Hồ Sơ Neural ID</button>
+        </form>
+      </section>
+
+      <aside class="hud-card">
+        <div style="text-align:center;margin-bottom:18px;">
+          <div class="avatar-circle" id="pfAvatar" style="width:72px;height:72px;font-size:1.5rem;margin:0 auto 12px;">PH</div>
+          <h3 id="pfCardName">Phạm Huy Hoàng</h3>
+          <span class="badge badge-cyan mt-2" id="pfCardBadge">STUDENT · CSE122-SYNTH01</span>
+        </div>
+        <div class="mb-3">
+          <div class="flex-between mb-2" style="font-size:0.84rem;">
+            <span>Độ chuẩn Cao độ (Pitch Sync)</span>
+            <strong id="pfPitch" style="color:var(--neon-cyan);"></strong>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="pfPitchBar"></div></div>
+        </div>
+        <div class="mb-3">
+          <div class="flex-between mb-2" style="font-size:0.84rem;">
+            <span>Độ vững Nhịp điệu (BPM Lock)</span>
+            <strong id="pfRhythm" style="color:var(--neon-magenta);"></strong>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="pfRhythmBar"></div></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="../js/api.js?v=access2"></script>
+  <script src="../js/audio.js"></script>
+  <script src="../js/main.js?v=access3"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const u = MelodAPI.getCurrentUser();
+      if (u.role === 'visitor') {
+        document.getElementById('profileForm').innerHTML = '<p>Khách chưa có hồ sơ cá nhân.</p><a class="btn btn-cyber mt-3" href="login.html">Đăng nhập</a>';
+        document.querySelector('aside.hud-card').hidden = true;
+        return;
+      }
+      for (const [key, score] of [['pfPitch', u.pitchAccuracy], ['pfRhythm', u.rhythmAccuracy]]) {
+        document.getElementById(key).textContent = (score ?? 0) + '%';
+        document.getElementById(key + 'Bar').style.width = (score ?? 0) + '%';
+        document.getElementById(key).parentElement.parentElement.hidden = u.role !== 'student';
+      }
+      document.getElementById('pfName').value = u.fullName || '';
+      document.getElementById('pfEmail').value = u.email || '';
+      document.getElementById('pfClass').value = u.classCode || '';
+      document.getElementById('pfRole').value = (u.role || 'student').toUpperCase();
+      document.getElementById('pfAvatar').textContent = u.avatar || 'ME';
+      document.getElementById('pfCardName').textContent = u.fullName;
+      document.getElementById('pfCardBadge').textContent = `${(u.role || 'student').toUpperCase()} · ${u.classCode || 'SYNTH'}`;
+
+      document.getElementById('profileForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('pfName').value.trim();
+        const email = document.getElementById('pfEmail').value.trim();
+        if (name.length < 2) {
+          document.getElementById('errPfName').textContent = 'Họ tên không được để trống.';
+          return;
+        }
+        document.getElementById('errPfName').textContent = '';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          document.getElementById('errPfEmail').textContent = 'Email không hợp lệ.';
+          return;
+        }
+        document.getElementById('errPfEmail').textContent = '';
+
+        const classCode = document.getElementById('pfClass').value.trim();
+        if (classCode.length < 3) {
+          MelodUI.toast('Mã lớp cần ít nhất 3 ký tự.', 'error');
+          return;
+        }
+        const avatar = name.split(/\s+/).slice(-2).map((part) => part[0]).join('').toUpperCase();
+        await MelodAPI.update('users', u.id, { fullName:name, email, classCode, avatar });
+
+        MelodUI.toast('Đã cập nhật hồ sơ!', 'success');
+        setTimeout(() => location.reload(), 500);
+      });
+    });
+  </script>
+</body>
+</html>

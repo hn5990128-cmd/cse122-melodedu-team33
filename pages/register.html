@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng ký — MelodEdu</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="auth-wrapper">
+    <div class="hud-card auth-card">
+      <div class="flex-between mb-3">
+        <a href="../index.html" class="wordmark"><img src="../assets/mark.svg" width="34" height="34" alt=""><span>Melod<b>Edu</b></span></a>
+        <a href="login.html" class="btn btn-sm btn-ghost">Đăng nhập</a>
+      </div>
+      <h2 class="mb-2">Đăng ký tài khoản học sinh</h2>
+      <p style="color:var(--text-secondary);font-size:0.86rem;margin-bottom:18px;">Tài khoản lưu trên trình duyệt này. Quyền giáo viên do quản trị viên cấp. Hãy dùng thông tin thử.</p>
+
+      <form id="regForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="regName">Họ và tên *</label>
+          <input type="text" id="regName" autocomplete="name" class="form-control" placeholder="VD: Lê Hoàng Minh" />
+          <div class="form-error" id="errRegName"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="regEmail">Email trường / cá nhân *</label>
+          <input type="email" id="regEmail" autocomplete="username" class="form-control" placeholder="minh@e.tlu.edu.vn" />
+          <div class="form-error" id="errRegEmail"></div>
+        </div>
+        <div>
+          <div class="form-group">
+            <label class="form-label" for="regClass">Mã lớp học phần *</label>
+            <input type="text" id="regClass" class="form-control" value="CSE122-SYNTH01" />
+            <div class="form-error" id="errRegClass"></div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="regPass">Mật khẩu *</label>
+            <input type="password" autocomplete="new-password" id="regPass" class="form-control" placeholder="Từ 6 ký tự" />
+            <div class="form-error" id="errRegPass"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regConfirm">Nhập lại mật khẩu *</label>
+            <input type="password" autocomplete="new-password" id="regConfirm" class="form-control" placeholder="Khớp mật khẩu" />
+            <div class="form-error" id="errRegConfirm"></div>
+          </div>
+        </div>
+        <div role="alert" id="authError" style="color:var(--neon-danger);font-size:.9rem;margin-bottom:10px"></div>
+        <button type="submit" class="btn btn-cyber" style="width:100%;">Đăng ký</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/api.js?v=access2"></script>
+  <script src="../js/audio.js"></script>
+  <script src="../js/main.js?v=access3"></script>
+  <script>
+    document.getElementById('regForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errorBox = document.getElementById('authError');
+      errorBox.textContent = '';
+      const submit = e.currentTarget.querySelector('[type=submit]');
+      if (submit.disabled) return;
+      const name = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+
+      const cls = document.getElementById('regClass').value.trim();
+      const pass = document.getElementById('regPass').value;
+      const conf = document.getElementById('regConfirm').value;
+
+      let ok = true;
+      const setE = (id, msg) => { document.getElementById(id).textContent = msg; if (msg) ok = false; };
+      setE('errRegName', name.length < 3 ? 'Họ tên cần tối thiểu 3 ký tự.' : '');
+      setE('errRegEmail', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? 'Email không hợp lệ.' : '');
+      setE('errRegClass', cls.length < 3 ? 'Nhập mã lớp.' : '');
+      setE('errRegPass', pass.length < 6 ? 'Tối thiểu 6 ký tự.' : '');
+      setE('errRegConfirm', conf !== pass || !conf ? 'Mật khẩu xác nhận chưa khớp.' : '');
+      if (!ok) return;
+
+      submit.disabled = true;
+      try {
+        const initials = name.split(' ').slice(-2).map((w) => w[0]).join('').toUpperCase();
+        await MelodAPI.register({
+          fullName: name,
+          email,
+
+          classCode: cls,
+          level: 'Beginner',
+          xp: 0,
+          pitchAccuracy: 0,
+          rhythmAccuracy: 0,
+          status: 'active',
+          avatar: initials || 'NV',
+          createdAt: new Date().toISOString().slice(0, 10)
+        }, pass);
+  
+
+        MelodUI.toast('Đăng ký thành công!', 'success');
+        setTimeout(() => {
+          window.location.href = 'roles.html';
+        }, 600);
+      } catch (error) {
+        errorBox.textContent = error.message;
+        submit.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chọn vai trò · MelodEdu</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/portal.css">
+</head>
+<body class="portal" hidden>
+  <header class="site-header">
+    <div class="portal-wrap site-nav">
+      <a class="wordmark" href="../index.html"><img src="../assets/mark.svg" width="34" height="34" alt=""><span>Melod<b>Edu</b></span></a>
+      <div class="site-actions">
+        <a href="login.html" class="entry-link" id="switchAccount">Đăng nhập</a>
+        <a href="../index.html" class="entry-link" id="signOut">Đăng xuất</a>
+      </div>
+    </div>
+  </header>
+  <main class="portal-wrap">
+      <section id="roles" aria-labelledby="roleTitle">
+        <div class="section-kicker"><span id="sessionName"></span></div>
+        <h2 id="roleTitle">Chọn vai trò để bắt đầu</h2>
+        <p class="mb-4" style="color:var(--text-secondary)">Bạn có thể khám phá với tư cách khách hoặc vào khu vực được cấp cho tài khoản của mình.</p>
+        <div class="role-cards">
+          <a href="visitor-music-overview.html" class="role-space" style="--hue:176">
+            <span data-icon="compass"></span><strong>Khách</strong><p>Khám phá bài học, nghe nhạc mẫu và đề xuất bài hát.</p><span data-icon="arrow"></span>
+          </a>
+          <a href="student-dashboard.html" class="role-space" style="--hue:207">
+            <span data-icon="headphones"></span><strong>Học sinh</strong><p>Luyện đàn, làm bài nghe và theo dõi tiến bộ của bạn.</p><span data-icon="arrow"></span>
+          </a>
+          <a href="teacher-dashboard.html" class="role-space" style="--hue:268">
+            <span data-icon="book"></span><strong>Giáo viên</strong><p>Soạn bài, chấm điểm và phân tích kết quả của lớp.</p><span data-icon="arrow"></span>
+          </a>
+          <a href="admin-dashboard.html" class="role-space" style="--hue:329">
+            <span data-icon="shield"></span><strong>Quản trị viên</strong><p>Quản lý tài khoản, lớp học và danh mục nhạc.</p><span data-icon="arrow"></span>
+          </a>
+        </div>
+      </section>
+  </main>
+  <script src="../js/api.js?v=access2"></script>
+  <script src="../js/main.js?v=access3"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trung Tâm Thông Báo Tín Hiệu — MelodEdu</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body hidden>
+  <div id="app-shell">
+    <div class="page-header">
+      <div>
+        <div class="eyebrow">🔔 SIGNAL STREAM // NOTIFICATIONS</div>
+        <h1 class="page-title">Trung Tâm Thông Báo Hệ Thống</h1>
+        <p class="page-subtitle">Cập nhật kết quả chấm điểm bài tập nghe, bài giảng mới và nâng cấp âm thanh Synthesizer.</p>
+      </div>
+      <button class="btn btn-outline btn-sm" id="markAllReadBtn">✓ Đánh dấu tất cả đã đọc</button>
+    </div>
+
+    <div id="notifContainer"></div>
+  </div>
+
+  <script src="../js/api.js?v=access2"></script>
+  <script src="../js/audio.js"></script>
+  <script src="../js/main.js?v=access3"></script>
+  <script>
+    (function () {
+      async function loadNotifs() {
+        const box = document.getElementById('notifContainer');
+        MelodUI.renderLoading(box, 3);
+        try {
+          const list = await MelodAPI.getAll('notifications');
+          if (!list.length) {
+            MelodUI.renderEmpty(box, 'Không có thông báo mới', 'Mọi tín hiệu học tập của bạn đều đã được xử lý.');
+            return;
+          }
+          box.innerHTML = list.map((n) => `
+            <div class="hud-card mb-3 flex-between" style="border-left:4px solid ${n.read ? 'var(--text-muted)' : 'var(--neon-cyan)'};">
+              <div>
+                <div class="flex-gap mb-2">
+                  <span class="badge ${n.read ? 'badge-muted' : 'badge-cyan'}">${n.read ? 'Đã đọc' : 'Mới'}</span>
+                  <span class="font-mono" style="font-size:0.74rem;color:var(--text-muted);">${n.time}</span>
+                </div>
+                <h4>${MelodUI.escapeHTML(n.title)}</h4>
+                <p style="color:var(--text-secondary);font-size:0.87rem;margin-top:4px;">${MelodUI.escapeHTML(n.content)}</p>
+              </div>
+              ${!n.read ? `<button class="btn btn-sm btn-ghost read-one-btn" data-id="${n.id}">Đã xem</button>` : ''}
+            </div>
+          `).join('');
+
+          box.querySelectorAll('.read-one-btn').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+              await MelodAPI.update('notifications', btn.getAttribute('data-id'), { read: true });
+              loadNotifs();
+            });
+          });
+        } catch (err) {
+          MelodUI.renderError(box, err.message, loadNotifs);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        loadNotifs();
+        document.getElementById('markAllReadBtn').addEventListener('click', async () => {
+          const list = await MelodAPI.getAll('notifications');
+          for (const item of list) {
+            if (!item.read) await MelodAPI.update('notifications', item.id, { read: true });
+          }
+          MelodUI.toast('Đã đánh dấu toàn bộ thông báo là đã đọc.', 'success');
+          loadNotifs();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
