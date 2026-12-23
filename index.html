@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Chơi đàn Synth, luyện nghe và gõ nhịp theo các bài học âm nhạc tương tác trên MelodEdu.">
+  <title>MelodEdu — Học nhạc tương tác</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" as="image" href="assets/horizon.webp">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/portal.css?v=2">
+</head>
+<body class="portal">
+  <a class="skip-link" href="#main">Đến nội dung chính</a>
+  <header class="site-header">
+    <div class="portal-wrap site-nav">
+      <a href="index.html" class="wordmark" aria-label="MelodEdu – Trang chủ">
+        <img src="assets/mark.svg" alt="" width="38" height="38">
+        <span>Melod<b>Edu</b></span>
+      </a>
+      <nav id="siteLinks" aria-label="Điều hướng chính">
+        <a href="index.html" aria-current="page">Trang chủ</a>
+        <a href="pages/visitor-music-overview.html">Khóa học</a>
+        <a href="pages/student-song-library.html">Thư viện nhạc</a>
+        <a href="pages/student-listening-test.html">Luyện nghe</a>
+        <a id="enterGuest" href="pages/login.html">Dùng tài khoản khách</a>
+      </nav>
+      <div class="site-actions">
+        <button class="icon-btn theme-switch" aria-label="Đổi giao diện" title="Đổi giao diện"></button>
+        <a class="entry-link" href="pages/login.html"><span data-icon="person"></span>Đăng nhập</a>
+        <a class="entry-link signup-link" href="pages/register.html">Đăng ký</a>
+        <button class="icon-btn nav-toggle" aria-label="Mở menu" aria-controls="siteLinks" aria-expanded="false"><span data-icon="menu"></span></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="headline">
+      <div class="portal-wrap hero-inner">
+        <div class="hero-copy">
+          <div class="hero-label"><span class="pulse-dot"></span> PHÒNG NHẠC TƯƠNG TÁC</div>
+          <h1 id="headline">Học nhạc theo<br><span>cách của bạn.</span></h1>
+          <p>Từ nốt nhạc đầu tiên đến giai điệu hoàn chỉnh. Chơi đàn, luyện tai nghe và giữ nhịp ngay trên trình duyệt.</p>
+          <div class="hero-actions">
+            <a href="pages/student-note-piano.html" class="hero-primary"><span data-icon="piano"></span> Vào phòng đàn</a>
+            <a href="pages/visitor-music-overview.html" class="hero-outline">Khám phá khóa học <span data-icon="arrow"></span></a>
+          </div>
+        </div>
+        <div class="track-player" id="player" aria-label="Nghe thử giai điệu" hidden>
+          <button id="playSong" aria-label="Phát nhạc mẫu" title="Phát nhạc mẫu"><span data-icon="play"></span></button>
+          <div class="track-info">
+            <strong id="trackName"></strong>
+            <span id="trackMeta"></span>
+          </div>
+          <div class="track-step">
+            <button id="prevSong" aria-label="Bài trước" title="Bài trước"><span data-icon="back"></span></button>
+            <button id="nextSong" aria-label="Bài tiếp" title="Bài tiếp"><span data-icon="next"></span></button>
+          </div>
+          <span id="playProgress"></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="portal-wrap">
+      <section class="instrument" aria-labelledby="padTitle">
+        <div class="rack">
+          <div class="instrument-title"><span data-icon="wave"></span><h2 id="padTitle">Chơi thử Synth</h2><span class="live-tag">LIVE</span></div>
+          <div class="instrument-tools">
+            <label class="preset">
+              <span data-icon="sliders"></span>
+              <select id="presetSelect" aria-label="Âm sắc">
+                <option value="cyber-lead">Cyber Lead</option>
+                <option value="space-pad">Space Pad</option>
+                <option value="electro-pluck">Electro Pluck</option>
+                <option value="pure-sine">Pure Sine</option>
+              </select>
+              <span data-icon="down"></span>
+            </label>
+            <div class="pad-volume">
+              <button id="toggleMute" aria-label="Tắt tiếng" title="Tắt tiếng"><span data-icon="volume"></span></button>
+              <input type="range" min="0" max="100" value="70" id="masterLevel" aria-label="Âm lượng">
+            </div>
+          </div>
+        </div>
+        <div class="synth-body">
+          <div class="pads" id="heroPadGrid" aria-label="Các phím đàn"></div>
+          <div class="synth-screen">
+            <div class="scope-meta"><span id="padNote">SÓNG ÂM</span><span id="padFreq">— Hz</span></div>
+            <canvas id="heroWaveCanvas" width="520" height="120" aria-label="Sóng âm đang phát"></canvas>
+          </div>
+        </div>
+        <div class="key-hint"><span data-icon="keyboard"></span> Nhấn các phím A S D F G H J K hoặc chạm vào nốt để chơi.</div>
+      </section>
+    </div>
+  </main>
+  <footer class="portal-wrap site-footer">
+    <span>MelodEdu 2099 · CSE122 · BTL-33</span>
+    <nav aria-label="Tiện ích">
+      <a href="pages/visitor-song-preview.html">Nghe thử</a>
+      <a href="pages/visitor-music-feedback.html">Góp ý</a>
+      <a href="pages/register.html">Đăng ký</a>
+      <a href="pages/settings.html">Cài đặt</a>
+    </nav>
+  </footer>
+  <script src="js/api.js?v=access2"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/main.js?v=access3"></script>
+  <script src="js/portal.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nghe Thử Thư Viện Nhạc Điện Tử — MelodEdu</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body hidden>
+  <div id="app-shell">
+    <div class="page-header">
+      <div>
+        <div class="eyebrow">🎧 VISITOR PORTAL // SONG PREVIEW DECK</div>
+        <h1 class="page-title">Trạm Nghe Thử Bản Nhạc Số Công Khai</h1>
+        <p class="page-subtitle">Nghe thử giai điệu Synthesizer thời gian thực kèm màn hình sóng âm Oscilloscope trước khi đăng ký khóa học.</p>
+      </div>
+      <a href="visitor-music-feedback.html" class="btn btn-magenta">📡 Đề xuất bài hát mới</a>
+    </div>
+
+    <div class="hud-card mb-4">
+      <div class="flex-between mb-3">
+        <div>
+          <div class="eyebrow" style="margin-bottom:2px;">OSCILLOSCOPE // TÍN HIỆU ĐANG PHÁT</div>
+          <h3 id="nowPlayingTitle">Chọn một bản nhạc bên dưới để kích hoạt Synth Deck</h3>
+        </div>
+        <div class="flex-gap">
+          <span class="badge badge-cyan" id="nowPlayingNote">NOTE: --</span>
+          <button class="btn btn-sm btn-danger" id="stopPreviewBtn">⏹ Dừng phát</button>
+        </div>
+      </div>
+      <div class="canvas-stage">
+        <canvas id="previewWaveCanvas" width="900" height="120"></canvas>
+      </div>
+    </div>
+
+    <div id="songsPreviewList" class="grid-3"></div>
+  </div>
+
+  <script src="../js/api.js?v=access2"></script>
+  <script src="../js/audio.js"></script>
+  <script src="../js/main.js?v=access3"></script>
+  <script>
+    (function () {
+      const canvas = document.getElementById('previewWaveCanvas');
+      const ctx = canvas.getContext('2d');
+      let idlePhase = 0;
+
+      function animateScope() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const data = CyberAudio.getWaveformData();
+        ctx.strokeStyle = '#ff00aa';
+        ctx.lineWidth = 2.4;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = '#ff00aa';
+        ctx.beginPath();
+
+        if (data) {
+          const step = canvas.width / data.length;
+          for (let i = 0; i < data.length; i++) {
+            const y = (data[i] / 128.0) * (canvas.height / 2);
+            if (i === 0) ctx.moveTo(0, y);
+            else ctx.lineTo(i * step, y);
+          }
+        } else {
+          for (let x = 0; x < canvas.width; x++) {
+            const y = canvas.height / 2 + Math.sin(x * 0.02 + idlePhase) * 9;
+            if (x === 0) ctx.moveTo(0, y);
+            else ctx.lineTo(x, y);
+          }
+          idlePhase += 0.04;
+        }
+        ctx.stroke();
+        requestAnimationFrame(animateScope);
+      }
+
+      async function loadSongs() {
+        const box = document.getElementById('songsPreviewList');
+        MelodUI.renderLoading(box, 3);
+        try {
+          const songs = (await MelodAPI.getAll('songs')).filter((s) => s.status === 'active');
+          if (!songs.length) {
+            MelodUI.renderEmpty(box, 'Thư viện nghe thử đang trống', 'Chưa có bài hát công khai nào được kích hoạt.');
+            return;
+          }
+          box.innerHTML = songs.map((s) => `
+            <article class="hud-card hud-card-hover">
+              <div class="flex-between mb-2">
+                <span class="badge badge-cyan">${MelodUI.escapeHTML(s.genreName)}</span>
+                <span class="badge badge-amber">${s.bpm} BPM</span>
+              </div>
+              <h3 class="mb-2">${MelodUI.escapeHTML(s.title)}</h3>
+              <div style="font-size:0.8rem;color:var(--neon-magenta);margin-bottom:8px;">Nghệ sĩ: ${MelodUI.escapeHTML(s.artist)} · Giọng ${MelodUI.escapeHTML(s.keySignature)}</div>
+              <p style="color:var(--text-secondary);font-size:0.85rem;margin-bottom:14px;">${MelodUI.escapeHTML(s.description)}</p>
+              <div class="font-mono mb-3" style="font-size:0.74rem;color:var(--text-muted);background:var(--bg-input);padding:8px;border-radius:6px;">
+                Chuỗi nốt: ${(s.notes || []).join(' · ')}
+              </div>
+              <div class="flex-between">
+                <span style="font-size:0.78rem;color:var(--text-muted);">${s.notes.length} nốt · ${MelodUI.escapeHTML(s.timeSignature)}</span>
+                <button class="btn btn-sm btn-cyber play-track-btn" data-id="${s.id}">▶ Nghe thử</button>
+              </div>
+            </article>
+          `).join('');
+
+          box.querySelectorAll('.play-track-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const song = songs.find((x) => x.id === btn.getAttribute('data-id'));
+              if (!song) return;
+              document.getElementById('nowPlayingTitle').textContent = `Đang phát: ${song.title} (${song.bpm} BPM)`;
+              CyberAudio.playSong(song,
+                (note, idx, _, info) => {
+                  document.getElementById('nowPlayingNote').textContent = `NỐT #${idx + 1}: ${note} (${info ? Math.round(info.freq) + 'Hz' : ''})`;
+                },
+                () => {
+                  document.getElementById('nowPlayingTitle').textContent = song.title;
+                  document.getElementById('nowPlayingNote').textContent = 'HOÀN TẤT';
+                }
+              );
+            });
+          });
+        } catch (err) {
+          MelodUI.renderError(box, err.message, loadSongs);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        animateScope();
+        loadSongs();
+        document.getElementById('stopPreviewBtn').addEventListener('click', () => {
+          CyberAudio.stopSequence();
+          document.getElementById('nowPlayingNote').textContent = 'ĐÃ DỪNG';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

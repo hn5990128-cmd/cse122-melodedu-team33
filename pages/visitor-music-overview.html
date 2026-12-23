@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khám Phá Khóa Học Âm Nhạc Tương Lai — MelodEdu</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body hidden>
+  <div id="app-shell">
+    <div class="page-header">
+      <div>
+        <div class="eyebrow">🌌 VISITOR PORTAL // MUSIC OVERVIEW</div>
+        <h1 class="page-title">Lộ Trình Học Nhạc Lý & Nhạc Điện Tử Tương Lai</h1>
+        <p class="page-subtitle">Khám phá các chuyên đề nhạc lý trực quan kết hợp âm sắc Synthesizer từ Cơ bản đến Nâng cao.</p>
+      </div>
+      <div class="flex-gap">
+        <a href="visitor-song-preview.html" class="btn btn-outline">🎧 Nghe thử Thư viện</a>
+        <a href="register.html" class="btn btn-cyber">⚡ Đăng ký Học viên</a>
+      </div>
+    </div>
+
+    <div class="grid-3 mb-4">
+      <div class="hud-card stat-card">
+        <div class="stat-label">Cấp độ đào tạo</div>
+        <div class="stat-value">03 CẤP</div>
+        <div class="stat-meta">Cơ bản · Trung bình · Nâng cao</div>
+      </div>
+      <div class="hud-card stat-card">
+        <div class="stat-label">Công nghệ tương tác</div>
+        <div class="stat-value" style="color:var(--neon-magenta)">CANVAS + SYNTH</div>
+        <div class="stat-meta">Web Audio API thời gian thực</div>
+      </div>
+      <div class="hud-card stat-card">
+        <div class="stat-label">Phương pháp trực quan</div>
+        <div class="stat-value" style="color:var(--neon-lime)">05 MÔ HÌNH</div>
+        <div class="stat-meta">Đọc nốt · Quãng · Khuông · Nhịp · Flashcard</div>
+      </div>
+    </div>
+
+    <div class="toolbar-bar">
+      <div class="search-box">
+        <input type="text" id="searchInput" class="form-control" placeholder="🔍 Tìm kiếm chuyên đề nhạc lý, thể loại synth..." />
+      </div>
+      <div class="flex-gap">
+        <select id="levelFilter" class="form-control" style="width:auto;">
+          <option value="ALL">Tất cả cấp độ</option>
+          <option value="Cơ bản">Cơ bản</option>
+          <option value="Trung bình">Trung bình</option>
+          <option value="Nâng cao">Nâng cao</option>
+        </select>
+      </div>
+    </div>
+
+    <h3 class="mb-3">1. Danh mục Thể loại Âm thanh Điện tử & Cảm thụ</h3>
+    <div id="genresContainer" class="grid-3 mb-4"></div>
+
+    <h3 class="mb-3">2. Các Học phần Nhạc lý Tiêu biểu (Nghe thử chuỗi nốt mẫu)</h3>
+    <div id="lessonsContainer" class="grid-2"></div>
+  </div>
+
+  <script src="../js/api.js?v=access2"></script>
+  <script src="../js/audio.js"></script>
+  <script src="../js/main.js?v=access3"></script>
+  <script>
+    (function () {
+      let allGenres = [];
+      let allLessons = [];
+
+      async function loadOverview() {
+        const gBox = document.getElementById('genresContainer');
+        const lBox = document.getElementById('lessonsContainer');
+        MelodUI.renderLoading(gBox, 2);
+        MelodUI.renderLoading(lBox, 2);
+
+        try {
+          const [genres, lessons] = await Promise.all([
+            MelodAPI.getAll('genres'),
+            MelodAPI.getAll('lessons')
+          ]);
+          allGenres = genres.filter((g) => g.status === 'active');
+          allLessons = lessons.filter((l) => l.status === 'active');
+          renderFiltered();
+        } catch (err) {
+          MelodUI.renderError(gBox, err.message, loadOverview);
+          lBox.innerHTML = '';
+        }
+      }
+
+      function renderFiltered() {
+        const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+        const lv = document.getElementById('levelFilter').value;
+
+        const gBox = document.getElementById('genresContainer');
+        const lBox = document.getElementById('lessonsContainer');
+
+        const fg = allGenres.filter((g) =>
+          (lv === 'ALL' || g.difficulty === lv) &&
+          (g.name.toLowerCase().includes(kw) || g.description.toLowerCase().includes(kw))
+        );
+
+        const fl = allLessons.filter((l) =>
+          (lv === 'ALL' || l.level === lv) &&
+          (l.title.toLowerCase().includes(kw) || l.summary.toLowerCase().includes(kw))
+        );
+
+        if (!fg.length) {
+          MelodUI.renderEmpty(gBox, 'Không có thể loại phù hợp', 'Hãy thử đổi bộ lọc cấp độ hoặc từ khóa tìm kiếm.');
+        } else {
+          gBox.innerHTML = fg.map((g) => `
+            <article class="hud-card hud-card-hover">
+              <div class="flex-between mb-3">
+                <span class="badge badge-cyan">${MelodUI.escapeHTML(g.code)}</span>
+                <span class="badge badge-magenta">${g.difficulty}</span>
+              </div>
+              <h4 class="mb-2" style="color:${g.color || 'var(--neon-cyan)'}">${MelodUI.escapeHTML(g.name)}</h4>
+              <p style="color:var(--text-secondary);font-size:0.86rem;margin-bottom:12px;">${MelodUI.escapeHTML(g.description)}</p>
+              <div class="font-mono" style="font-size:0.76rem;color:var(--text-muted);">TEMPO CHUẨN: ${MelodUI.escapeHTML(g.bpmRange)}</div>
+            </article>
+          `).join('');
+        }
+
+        if (!fl.length) {
+          MelodUI.renderEmpty(lBox, 'Chưa có bài giảng ở bộ lọc này', 'Thử chọn Tất cả cấp độ để xem toàn bộ giáo trình.');
+        } else {
+          lBox.innerHTML = fl.map((l) => `
+            <article class="hud-card hud-card-hover">
+              <div class="flex-between mb-2">
+                <span class="badge badge-lime">${MelodUI.escapeHTML(l.category)}</span>
+                <span class="font-mono" style="font-size:0.76rem;color:var(--text-muted);">⏱ ${MelodUI.escapeHTML(l.duration)} · ${l.level}</span>
+              </div>
+              <h4 class="mb-2">${MelodUI.escapeHTML(l.title)}</h4>
+              <p style="color:var(--text-secondary);font-size:0.86rem;margin-bottom:14px;">${MelodUI.escapeHTML(l.summary)}</p>
+              <div class="flex-between">
+                <span class="font-mono" style="font-size:0.75rem;color:var(--neon-cyan);">Nốt mẫu: ${(l.demoNotes || []).join(' → ')}</span>
+                <button class="btn btn-sm btn-outline play-demo-btn" data-notes="${(l.demoNotes || []).join(',')}" data-bpm="${l.bpm || 105}">▶ Nghe mẫu</button>
+              </div>
+            </article>
+          `).join('');
+
+          lBox.querySelectorAll('.play-demo-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const notes = btn.getAttribute('data-notes').split(',').filter(Boolean);
+              const bpm = parseInt(btn.getAttribute('data-bpm'), 10) || 105;
+              CyberAudio.playSequence(notes, bpm);
+              MelodUI.toast('Đang phát chuỗi nốt minh họa bài giảng (' + bpm + ' BPM)', 'info');
+            });
+          });
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        loadOverview();
+        document.getElementById('searchInput').addEventListener('input', renderFiltered);
+        document.getElementById('levelFilter').addEventListener('change', renderFiltered);
+      });
+    })();
+  </script>
+</body>
+</html>

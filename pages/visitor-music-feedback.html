@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đề Xuất & Góp Ý Bản Nhạc — MelodEdu</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body hidden>
+  <div id="app-shell">
+    <div class="page-header">
+      <div>
+        <div class="eyebrow">📡 VISITOR PORTAL // MUSIC FEEDBACK (C/R)</div>
+        <h1 class="page-title">Đề Xuất Bài Hát & Góp Ý Học Liệu</h1>
+        <p class="page-subtitle">Gửi yêu cầu chuyển soạn bài hát yêu thích của bạn sang bản nhạc số Synthesizer để luyện tập trên MelodEdu.</p>
+      </div>
+    </div>
+
+    <div class="grid-sidebar-right">
+      <section class="hud-card">
+        <h3 class="mb-3">Gửi Tín Hiệu Đề Xuất Mới</h3>
+        <form id="feedbackForm" novalidate>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="senderName">Họ và tên của bạn *</label>
+              <input type="text" id="senderName" class="form-control" placeholder="VD: Nguyễn Hải Đăng" />
+              <div class="form-error" id="errName"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="senderEmail">Email liên hệ *</label>
+              <input type="email" id="senderEmail" class="form-control" placeholder="email@domain.com" />
+              <div class="form-error" id="errEmail"></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="songSuggestion">Tên bài hát / bản nhạc đề xuất *</label>
+              <input type="text" id="songSuggestion" class="form-control" placeholder="VD: Lạc Trôi (Future Synth Remix)" />
+              <div class="form-error" id="errSong"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="genreSelect">Phong cách âm thanh mong muốn</label>
+              <select id="genreSelect" class="form-control"></select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="feedbackMsg">Chi tiết góp ý (cấp độ, tốc độ BPM, mục tiêu nhạc lý...) *</label>
+            <textarea id="feedbackMsg" rows="4" class="form-control" placeholder="Nhập ít nhất 15 ký tự mô tả mong muốn của bạn..."></textarea>
+            <div class="form-error" id="errMsg"></div>
+          </div>
+
+          <button type="submit" class="btn btn-cyber" id="submitFeedbackBtn">🚀 Phát Tín Hiệu Góp Ý</button>
+        </form>
+      </section>
+
+      <section>
+        <h3 class="mb-3">Danh Sách Đề Xuất Gần Đây</h3>
+        <div id="feedbackListContainer"></div>
+      </section>
+    </div>
+  </div>
+
+  <script src="../js/api.js?v=access2"></script>
+  <script src="../js/audio.js"></script>
+  <script src="../js/main.js?v=access3"></script>
+  <script>
+    (function () {
+      async function loadFeedbacks() {
+        const box = document.getElementById('feedbackListContainer');
+        MelodUI.renderLoading(box, 2);
+        try {
+          const [list, genres] = await Promise.all([MelodAPI.getAll('feedbacks'), MelodAPI.getAll('genres')]);
+          const selector = document.getElementById('genreSelect');
+          selector.replaceChildren(...genres.filter((genre) => genre.status === 'active').map((genre) => new Option(genre.name, genre.name)), new Option('Thể loại khác', 'Khác'));
+          if (!list.length) {
+            MelodUI.renderEmpty(box, 'Chưa có góp ý nào', 'Hãy là người đầu tiên gửi đề xuất bản nhạc mới!');
+            return;
+          }
+          box.innerHTML = list.map((f) => `
+            <article class="hud-card mb-3">
+              <div class="flex-between mb-2">
+                <span class="badge ${f.status === 'approved' ? 'badge-lime' : 'badge-amber'}">
+                  ${f.status === 'approved' ? 'Đã duyệt bổ sung' : 'Đang chờ xem xét'}
+                </span>
+                <span class="font-mono" style="font-size:0.72rem;color:var(--text-muted);">${f.createdAt}</span>
+              </div>
+              <h4 style="color:var(--neon-cyan);margin-bottom:4px;">🎵 ${MelodUI.escapeHTML(f.songSuggestion)}</h4>
+              <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:8px;">Từ: ${MelodUI.escapeHTML(f.senderName)} · Thể loại: ${MelodUI.escapeHTML(f.genre)}</div>
+              <p style="font-size:0.86rem;color:var(--text-secondary);">${MelodUI.escapeHTML(f.message)}</p>
+            </article>
+          `).join('');
+        } catch (err) {
+          MelodUI.renderError(box, err.message, loadFeedbacks);
+        }
+      }
+
+      function validateForm() {
+        let valid = true;
+        const nameEl = document.getElementById('senderName');
+        const emailEl = document.getElementById('senderEmail');
+        const songEl = document.getElementById('songSuggestion');
+        const msgEl = document.getElementById('feedbackMsg');
+
+        const setErr = (input, errId, msg) => {
+          document.getElementById(errId).textContent = msg;
+          input.classList.toggle('is-invalid', Boolean(msg));
+          if (msg) valid = false;
+        };
+
+        setErr(nameEl, 'errName', nameEl.value.trim().length < 2 ? 'Vui lòng nhập họ tên hợp lệ (tối thiểu 2 ký tự).' : '');
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        setErr(emailEl, 'errEmail', !emailRegex.test(emailEl.value.trim()) ? 'Email không đúng định dạng chuẩn.' : '');
+        setErr(songEl, 'errSong', songEl.value.trim().length < 3 ? 'Vui lòng nhập tên bài hát đề xuất.' : '');
+        setErr(msgEl, 'errMsg', msgEl.value.trim().length < 15 ? 'Nội dung góp ý cần tối thiểu 15 ký tự để giáo viên nắm rõ.' : '');
+        return valid;
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        loadFeedbacks();
+        document.getElementById('feedbackForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (!validateForm()) {
+            MelodUI.toast('Vui lòng kiểm tra lại các trường báo đỏ.', 'error');
+            return;
+          }
+          try {
+            await MelodAPI.create('feedbacks', {
+              senderName: document.getElementById('senderName').value.trim(),
+              email: document.getElementById('senderEmail').value.trim(),
+              songSuggestion: document.getElementById('songSuggestion').value.trim(),
+              genre: document.getElementById('genreSelect').value,
+              message: document.getElementById('feedbackMsg').value.trim(),
+              status: 'pending',
+              createdAt: new Date().toISOString().slice(0, 10)
+            }, 'FDB');
+            CyberAudio.playNote('C5', 0.35, 'space-pad');
+            MelodUI.toast('Đã gửi đề xuất bài hát thành công vào hệ thống!', 'success');
+            document.getElementById('feedbackForm').reset();
+            loadFeedbacks();
+          } catch (err) {
+            MelodUI.toast(err.message, 'error');
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
