@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="'Be Vietnam Pro','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="heroBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1226"/><stop offset="0.6" stop-color="#070a19"/><stop offset="1" stop-color="#12082a"/>
+    </linearGradient>
+    <linearGradient id="btnC" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#40ede9"/><stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="900" fill="url(#heroBg)"/>
+
+  <!-- ================= NAV ================= -->
+  <rect x="0" y="0" width="1440" height="80" fill="#070a19" fill-opacity="0.9"/>
+  <rect x="0" y="79" width="1440" height="1" fill="#1b2850"/>
+  <rect x="60" y="26" width="28" height="28" rx="7" fill="url(#btnC)"/>
+  <text x="100" y="48" font-family="'Chakra Petch',sans-serif" font-size="22" fill="#eef6ff">Melod<tspan fill="#40ede9">Edu</tspan></text>
+  <g font-size="15" fill="#bbc7e1">
+    <text x="470" y="48">Trang chủ</text><text x="580" y="48">Khóa học</text><text x="690" y="48">Thư viện nhạc</text><text x="838" y="48">Luyện nghe</text>
+  </g>
+  <rect x="470" y="60" width="72" height="3" rx="1.5" fill="#40ede9"/>
+  <rect x="1120" y="24" width="150" height="40" rx="8" fill="none" stroke="#2a3766"/>
+  <text x="1195" y="49" font-size="14" fill="#bbc7e1" text-anchor="middle">Khách</text>
+  <rect x="1286" y="24" width="106" height="40" rx="8" fill="url(#btnC)"/>
+  <text x="1339" y="49" font-size="14" font-weight="600" fill="#04121a" text-anchor="middle">Đăng ký</text>
+
+  <!-- ================= HERO ================= -->
+  <text x="60" y="150" font-family="'JetBrains Mono',monospace" font-size="13" letter-spacing="3" fill="#40ede9">CSE122 · BTL-33 · 42TAAM</text>
+  <text x="60" y="222" font-family="'Chakra Petch',sans-serif" font-size="64" font-weight="700" fill="#eef6ff">Học nhạc theo</text>
+  <text x="60" y="292" font-family="'Chakra Petch',sans-serif" font-size="64" font-weight="700" fill="#40ede9">cách của bạn.</text>
+  <text x="60" y="342" font-size="19" fill="#bbc7e1">Bốn vai trò dùng chung một cổng: Khách xem trước, Học sinh luyện,</text>
+  <text x="60" y="370" font-size="19" fill="#bbc7e1">Giáo viên chấm, Quản trị cấu hình. Không cần cài đặt — chạy trực tiếp trên trình duyệt.</text>
+  <rect x="60" y="406" width="210" height="52" rx="10" fill="url(#btnC)"/>
+  <text x="165" y="438" font-size="16" font-weight="600" fill="#04121a" text-anchor="middle">Khám phá khóa học</text>
+  <rect x="288" y="406" width="180" height="52" rx="10" fill="none" stroke="#40ede9"/>
+  <text x="378" y="438" font-size="16" fill="#40ede9" text-anchor="middle">Chơi thử piano</text>
+
+  <!-- ================= LIVE WAVE PANEL ================= -->
+  <rect x="960" y="140" width="420" height="330" rx="16" fill="#090e22" stroke="#1b2850"/>
+  <rect x="984" y="164" width="70" height="24" rx="12" fill="#ff7090" fill-opacity="0.18" stroke="#ff7090"/>
+  <circle cx="998" cy="176" r="4" fill="#ff7090"/>
+  <text x="1012" y="180" font-family="'JetBrains Mono',monospace" font-size="11" fill="#ff7090">LIVE</text>
+  <text x="1070" y="181" font-family="'JetBrains Mono',monospace" font-size="12" letter-spacing="2" fill="#93a4c5">SÓNG ÂM</text>
+  <text x="984" y="232" font-family="'JetBrains Mono',monospace" font-size="30" fill="#b4f971">440.00 <tspan font-size="16" fill="#93a4c5">Hz</tspan></text>
+  <g stroke="#40ede9" stroke-width="2" fill="none" opacity="0.9">
+    <path d="M984 320 Q1004 262 1024 320 T1064 320 T1104 320 T1144 320 T1184 320 T1224 320 T1264 320 T1304 320 T1344 320"/>
+  </g>
+  <g stroke="#ff71bc" stroke-width="1.6" fill="none" opacity="0.55">
+    <path d="M984 320 Q1014 288 1044 320 T1104 320 T1164 320 T1224 320 T1284 320 T1344 320"/>
+  </g>
+  <rect x="984" y="366" width="372" height="1" fill="#1b2850"/>
+  <g font-family="'JetBrains Mono',monospace" font-size="12" fill="#93a4c5">
+    <text x="984" y="396">Nốt: A4</text><text x="1096" y="396">Âm sắc: Cyber Lead</text><text x="1272" y="396">110 BPM</text>
+  </g>
+  <rect x="984" y="414" width="372" height="34" rx="8" fill="#0f1734"/>
+  <text x="1170" y="436" font-size="13" fill="#40ede9" text-anchor="middle">Giữ phím để ngân nốt →</text>
+
+  <!-- ================= 4 ROLE CARDS ================= -->
+  <text x="60" y="536" font-family="'Chakra Petch',sans-serif" font-size="26" font-weight="600" fill="#eef6ff">Chọn vai trò để bắt đầu</text>
+  <text x="60" y="562" font-size="15" fill="#93a4c5">Mỗi thẻ trỏ tới pages/roles.html và ghi rõ màn hình nào vai trò đó được xem.</text>
+  <g>
+    <rect x="60" y="588" width="310" height="188" rx="14" fill="#090e22" stroke="#1b2850"/>
+    <rect x="60" y="588" width="310" height="4" rx="2" fill="#40ede9"/>
+    <text x="84" y="632" font-family="'Chakra Petch',sans-serif" font-size="20" font-weight="600" fill="#eef6ff">Khách</text>
+    <text x="84" y="662" font-size="14" fill="#bbc7e1">Tổng quan âm nhạc</text>
+    <text x="84" y="684" font-size="14" fill="#bbc7e1">Nghe thử · Góp ý</text>
+    <text x="84" y="722" font-family="'JetBrains Mono',monospace" font-size="12" fill="#93a4c5">3 màn · không cần tài khoản</text>
+    <text x="84" y="750" font-size="14" fill="#40ede9">Xem trước →</text>
+
+    <rect x="396" y="588" width="310" height="188" rx="14" fill="#090e22" stroke="#1b2850"/>
+    <rect x="396" y="588" width="310" height="4" rx="2" fill="#b4f971"/>
+    <text x="420" y="632" font-family="'Chakra Petch',sans-serif" font-size="20" font-weight="600" fill="#eef6ff">Học sinh</text>
+    <text x="420" y="662" font-size="14" fill="#bbc7e1">Bảng theo dõi · Phòng đàn</text>
+    <text x="420" y="684" font-size="14" fill="#bbc7e1">Luyện nghe · Thư viện</text>
+    <text x="420" y="722" font-family="'JetBrains Mono',monospace" font-size="12" fill="#93a4c5">4 màn · nộp bài cho giáo viên</text>
+    <text x="420" y="750" font-size="14" fill="#b4f971">Vào luyện tập →</text>
+
+    <rect x="732" y="588" width="310" height="188" rx="14" fill="#090e22" stroke="#1b2850"/>
+    <rect x="732" y="588" width="310" height="4" rx="2" fill="#ff71bc"/>
+    <text x="756" y="632" font-family="'Chakra Petch',sans-serif" font-size="20" font-weight="600" fill="#eef6ff">Giáo viên</text>
+    <text x="756" y="662" font-size="14" fill="#bbc7e1">Quản lý bài · Chấm điểm</text>
+    <text x="756" y="684" font-size="14" fill="#bbc7e1">Phân tích lớp</text>
+    <text x="756" y="722" font-family="'JetBrains Mono',monospace" font-size="12" fill="#93a4c5">4 màn · quyền sửa nội dung</text>
+    <text x="756" y="750" font-size="14" fill="#ff71bc">Chấm bài →</text>
+
+    <rect x="1068" y="588" width="312" height="188" rx="14" fill="#090e22" stroke="#1b2850"/>
+    <rect x="1068" y="588" width="312" height="4" rx="2" fill="#8b5cf6"/>
+    <text x="1092" y="632" font-family="'Chakra Petch',sans-serif" font-size="20" font-weight="600" fill="#eef6ff">Quản trị</text>
+    <text x="1092" y="662" font-size="14" fill="#bbc7e1">Người dùng · Kho dữ liệu</text>
+    <text x="1092" y="684" font-size="14" fill="#bbc7e1">Cấu hình danh mục</text>
+    <text x="1092" y="722" font-family="'JetBrains Mono',monospace" font-size="12" fill="#93a4c5">3 màn · xoá &amp; khôi phục</text>
+    <text x="1092" y="750" font-size="14" fill="#8b5cf6">Mở bảng điều khiển →</text>
+  </g>
+
+  <rect x="0" y="826" width="1440" height="1" fill="#1b2850"/>
+  <text x="60" y="866" font-size="13" fill="#526886">MelodEdu 2099 · CSE122 · BTL-33 — footer chỉ có ở trang cổng; các trang vai trò dùng .sidebar-footer.</text>
+
+  <!-- ================= ANNOTATIONS ================= -->
+  <g stroke="#ffb800" fill="#ffb800" font-family="'JetBrains Mono',monospace" font-size="11">
+    <rect x="450" y="14" width="620" height="60" rx="6" fill="none" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="1082" y="34" fill="#ffb800">① nav ẩn trên mobile →</text>
+    <text x="1082" y="52" fill="#ffb800">nút hamburger + curtain</text>
+    <rect x="52" y="398" width="424" height="68" rx="6" fill="none" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="52" y="490" fill="#ffb800">② CTA chính dẫn sang login, CTA phụ vào phòng đàn không cần tài khoản</text>
+    <rect x="952" y="132" width="436" height="346" rx="6" fill="none" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="952" y="500" fill="#ffb800">③ Web Audio API thật · Hz cập nhật theo nốt đang ngân</text>
+    <rect x="52" y="580" width="1336" height="204" rx="6" fill="none" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="52" y="806" fill="#ffb800">④ 4 thẻ = ánh xạ trực tiếp xuống bảng kê màn hình (docs/screen-list.md) và ma trận phân quyền</text>
+  </g>
+  <text x="60" y="34" font-family="'JetBrains Mono',monospace" font-size="12" fill="#526886">WIREFRAME 01 · index.html · 1440</text>
+</svg>
