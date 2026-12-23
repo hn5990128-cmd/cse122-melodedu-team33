@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1020" viewBox="0 0 1600 1020" font-family="'Be Vietnam Pro','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#40ede9"/><stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1020" fill="#070a19"/>
+  <rect x="0" y="0" width="1600" height="6" fill="url(#gCyan)"/>
+
+  <text x="60" y="76" font-family="'Chakra Petch','Be Vietnam Pro',sans-serif" font-size="40" font-weight="700" fill="#eef6ff">MelodEdu 2099 — Design System</text>
+  <text x="60" y="110" font-size="16" fill="#93a4c5">Bảng mã màu · typography · thành phần dùng chung · trạng thái rỗng / tải / lỗi</text>
+  <text x="60" y="136" font-family="'JetBrains Mono',monospace" font-size="13" fill="#40ede9">source: css/style.css :root[data-theme="dark"] — SV1 · BTL-33 · 42TAAM</text>
+
+  <!-- ============ 1. COLOUR TOKENS ============ -->
+  <text x="60" y="200" font-family="'Chakra Petch',sans-serif" font-size="22" font-weight="600" fill="#eef6ff">01 · Nền tối (mặc định)</text>
+
+  <g font-family="'JetBrains Mono',monospace" font-size="12">
+    <rect x="60"  y="222" width="150" height="86" rx="10" fill="#070a19" stroke="#2a3766"/>
+    <rect x="222" y="222" width="150" height="86" rx="10" fill="#090e22" stroke="#2a3766"/>
+    <rect x="384" y="222" width="150" height="86" rx="10" fill="#0f1734" stroke="#2a3766"/>
+    <rect x="546" y="222" width="150" height="86" rx="10" fill="#f5f9ff" stroke="#2a3766"/>
+    <text x="72" y="292" fill="#93a4c5">#070a19</text><text x="72" y="252" fill="#eef6ff">--bg-void</text>
+    <text x="234" y="292" fill="#93a4c5">#090e22</text><text x="234" y="252" fill="#eef6ff">--bg-deep</text>
+    <text x="396" y="292" fill="#93a4c5">#0f1734</text><text x="396" y="252" fill="#eef6ff">--bg-panel</text>
+    <text x="558" y="292" fill="#526888">#f5f9ff</text><text x="558" y="252" fill="#0d1633">--bg-input</text>
+  </g>
+
+  <g font-family="'JetBrains Mono',monospace" font-size="12">
+    <rect x="760"  y="222" width="110" height="86" rx="10" fill="#40ede9"/>
+    <rect x="882"  y="222" width="110" height="86" rx="10" fill="#ff71bc"/>
+    <rect x="1004" y="222" width="110" height="86" rx="10" fill="#b4f971"/>
+    <rect x="1126" y="222" width="110" height="86" rx="10" fill="#8b5cf6"/>
+    <rect x="1248" y="222" width="110" height="86" rx="10" fill="#ffb800"/>
+    <rect x="1370" y="222" width="110" height="86" rx="10" fill="#ff7090"/>
+    <text x="772"  y="278" fill="#04121a">cyan</text><text x="772"  y="296" fill="#04121a">#40ede9</text>
+    <text x="894"  y="278" fill="#2a0016">magenta</text><text x="894"  y="296" fill="#2a0016">#ff71bc</text>
+    <text x="1016" y="278" fill="#0f2606">lime</text><text x="1016" y="296" fill="#0f2606">#b4f971</text>
+    <text x="1138" y="278" fill="#ffffff">violet</text><text x="1138" y="296" fill="#ffffff">#8b5cf6</text>
+    <text x="1260" y="278" fill="#2a1a00">amber</text><text x="1260" y="296" fill="#2a1a00">#ffb800</text>
+    <text x="1382" y="278" fill="#2a0008">danger</text><text x="1382" y="296" fill="#2a0008">#ff7090</text>
+  </g>
+
+  <text x="60" y="356" font-family="'Chakra Petch',sans-serif" font-size="22" font-weight="600" fill="#eef6ff">02 · Nền sáng</text>
+  <g font-family="'JetBrains Mono',monospace" font-size="12">
+    <rect x="60"  y="376" width="110" height="60" rx="8" fill="#eef4ff" stroke="#2a3766"/>
+    <rect x="182" y="376" width="110" height="60" rx="8" fill="#e2ecff" stroke="#2a3766"/>
+    <rect x="304" y="376" width="110" height="60" rx="8" fill="#ffffff" stroke="#2a3766"/>
+    <rect x="760"  y="376" width="110" height="60" rx="8" fill="#006e83"/>
+    <rect x="882"  y="376" width="110" height="60" rx="8" fill="#d6008f"/>
+    <rect x="1004" y="376" width="110" height="60" rx="8" fill="#327313"/>
+    <rect x="1126" y="376" width="110" height="60" rx="8" fill="#6d28d9"/>
+    <rect x="1248" y="376" width="110" height="60" rx="8" fill="#a25705"/>
+    <rect x="1370" y="376" width="110" height="60" rx="8" fill="#e11d48"/>
+    <text x="72"  y="422" fill="#526888">#eef4ff</text><text x="194" y="422" fill="#526888">#e2ecff</text><text x="316" y="422" fill="#526888">#ffffff</text>
+    <text x="772"  y="422" fill="#ffffff">#006e83</text><text x="894" y="422" fill="#ffffff">#d6008f</text><text x="1016" y="422" fill="#ffffff">#327313</text>
+    <text x="1138" y="422" fill="#ffffff">#6d28d9</text><text x="1260" y="422" fill="#ffffff">#a25705</text><text x="1382" y="422" fill="#ffffff">#e11d48</text>
+  </g>
+  <text x="460" y="404" font-size="13" fill="#93a4c5">Cùng tên biến, giá trị đổi theo</text>
+  <text x="460" y="424" font-family="'JetBrains Mono',monospace" font-size="13" fill="#b4f971">[data-theme="light"]</text>
+
+  <!-- ============ 3. TYPE ============ -->
+  <text x="60" y="500" font-family="'Chakra Petch',sans-serif" font-size="22" font-weight="600" fill="#eef6ff">03 · Chữ</text>
+  <rect x="60" y="518" width="700" height="230" rx="12" fill="#090e22" stroke="#1b2850"/>
+  <text x="86" y="562" font-family="'Chakra Petch',sans-serif" font-size="34" font-weight="700" fill="#eef6ff">Page title 34/700 — Chakra Petch</text>
+  <text x="86" y="596" font-size="18" fill="#bbc7e1">Page subtitle 18/400 — Be Vietnam Pro</text>
+  <text x="86" y="628" font-family="'JetBrains Mono',monospace" font-size="12" letter-spacing="2" fill="#40ede9">EYEBROW 12/500 · LETTER-SPACING · CYAN</text>
+  <text x="86" y="666" font-size="16" fill="#eef6ff">Body 16/400 — Văn bản tiếng Việt có dấu đầy đủ: “Hồ Trùng Dương, sóng âm, nốt La chuẩn”.</text>
+  <text x="86" y="702" font-family="'JetBrains Mono',monospace" font-size="14" fill="#b4f971">Readout 14/mono — 110 BPM · 440.00 Hz · A4</text>
+  <text x="86" y="732" font-size="13" fill="#526888">Cả 3 họ chữ đều hỗ trợ dấu tiếng Việt → không dùng ảnh chụp chữ.</text>
+
+  <!-- ============ 4. BUTTONS / BADGES ============ -->
+  <text x="820" y="500" font-family="'Chakra Petch',sans-serif" font-size="22" font-weight="600" fill="#eef6ff">04 · Nút &amp; nhãn</text>
+  <rect x="820" y="518" width="720" height="230" rx="12" fill="#090e22" stroke="#1b2850"/>
+  <rect x="846" y="546" width="150" height="42" rx="8" fill="url(#gCyan)"/>
+  <text x="921" y="572" font-size="14" font-weight="600" fill="#04121a" text-anchor="middle">btn-cyber</text>
+  <rect x="1016" y="546" width="150" height="42" rx="8" fill="none" stroke="#40ede9"/>
+  <text x="1091" y="572" font-size="14" fill="#40ede9" text-anchor="middle">btn-outline</text>
+  <rect x="1186" y="546" width="150" height="42" rx="8" fill="none" stroke="#2a3766"/>
+  <text x="1261" y="572" font-size="14" fill="#bbc7e1" text-anchor="middle">btn-ghost</text>
+  <rect x="846" y="606" width="150" height="42" rx="8" fill="#141d3f" stroke="#1b2850"/>
+  <text x="921" y="632" font-size="14" fill="#526888" text-anchor="middle">disabled</text>
+  <rect x="1016" y="606" width="150" height="42" rx="8" fill="#ff7090"/>
+  <text x="1091" y="632" font-size="14" font-weight="600" fill="#2a0008" text-anchor="middle">btn-danger</text>
+  <rect x="1186" y="612" width="112" height="30" rx="15" fill="#b4f971"/>
+  <text x="1242" y="632" font-size="12" font-weight="600" fill="#0f2606" text-anchor="middle">HOẠT ĐỘNG</text>
+  <rect x="1310" y="612" width="90" height="30" rx="15" fill="#ffb800"/>
+  <text x="1355" y="632" font-size="12" font-weight="600" fill="#2a1a00" text-anchor="middle">CHỜ</text>
+  <rect x="1412" y="612" width="104" height="30" rx="15" fill="#ff7090"/>
+  <text x="1464" y="632" font-size="12" font-weight="600" fill="#2a0008" text-anchor="middle">TẠM KHOÁ</text>
+  <text x="846" y="690" font-size="13" fill="#93a4c5">Quy tắc: 1 hành động chính / màn → btn-cyber.</text>
+  <text x="846" y="714" font-size="13" fill="#93a4c5">Hành động phụ → outline. huỷ / đóng → ghost.</text>
+  <text x="846" y="738" font-size="13" fill="#93a4c5">Màu trạng thái không đi một mình, luôn kèm chữ.</text>
+
+  <!-- ============ 5. STATES ============ -->
+  <text x="60" y="800" font-family="'Chakra Petch',sans-serif" font-size="22" font-weight="600" fill="#eef6ff">05 · Trạng thái bắt buộc cho mọi màn có dữ liệu</text>
+  <rect x="60" y="818" width="480" height="150" rx="12" fill="#090e22" stroke="#1b2850"/>
+  <text x="84" y="846" font-family="'JetBrains Mono',monospace" font-size="12" fill="#40ede9">A · ĐANG TẢI</text>
+  <rect x="84" y="862" width="420" height="14" rx="7" fill="#141d3f"/>
+  <rect x="84" y="886" width="330" height="14" rx="7" fill="#141d3f"/>
+  <rect x="84" y="910" width="380" height="14" rx="7" fill="#141d3f"/>
+  <text x="84" y="954" font-size="12" fill="#93a4c5">.skeleton-line — không dùng spinner che toàn màn</text>
+
+  <rect x="560" y="818" width="480" height="150" rx="12" fill="#090e22" stroke="#1b2850"/>
+  <text x="584" y="846" font-family="'JetBrains Mono',monospace" font-size="12" fill="#ffb800">B · TRỐNG</text>
+  <rect x="584" y="866" width="432" height="70" rx="8" fill="none" stroke="#2a3766" stroke-dasharray="6 5"/>
+  <text x="800" y="906" font-size="14" fill="#93a4c5" text-anchor="middle">Chưa có bài nộp nào</text>
+  <rect x="584" y="946" width="150" height="0" fill="none"/>
+  <text x="584" y="954" font-size="12" fill="#93a4c5">.state-box + nút dẫn sang hành động tạo</text>
+
+  <rect x="1060" y="818" width="480" height="150" rx="12" fill="#090e22" stroke="#ff7090" stroke-opacity="0.5"/>
+  <text x="1084" y="846" font-family="'JetBrains Mono',monospace" font-size="12" fill="#ff7090">C · LỖI</text>
+  <text x="1084" y="878" font-size="14" fill="#eef6ff">Không tải được danh sách bản nhạc.</text>
+  <rect x="1084" y="898" width="120" height="34" rx="8" fill="none" stroke="#ff7090"/>
+  <text x="1144" y="920" font-size="13" fill="#ff7090" text-anchor="middle">Thử lại</text>
+  <text x="1084" y="954" font-size="12" fill="#93a4c5">toast + giữ nguyên dữ liệu đã nhập</text>
+
+  <text x="60" y="1000" font-family="'JetBrains Mono',monospace" font-size="12" fill="#526886">design/mockups/00-he-thong-mau.svg · SV1 · cập nhật từ css/style.css ngày 24/12</text>
+</svg>
