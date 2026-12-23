@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản Lý Bài Giảng Nhạc Lý — MelodEdu Teacher</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body hidden>
+  <div id="app-shell">
+    <div class="page-header">
+      <div>
+        <div class="eyebrow">🎼 TEACHER CURRICULUM STUDIO // THEORY MANAGE (C/R/U/D - LƯU TRỮ)</div>
+        <h1 class="page-title">Xây Dựng & Quản Lý Bài Giảng Nhạc Lý</h1>
+        <p class="page-subtitle">Soạn bài giảng về Nốt, Quãng, Nhịp, Thang âm kèm chuỗi nốt phát âm trực tiếp qua Web Audio Synthesizer.</p>
+      </div>
+      <button class="btn btn-cyber" id="openNewLessonBtn">+ Tạo Bài Giảng Nhạc Lý</button>
+    </div>
+
+    <div class="toolbar-bar">
+      <div class="search-box">
+        <input type="text" id="lesSearch" class="form-control" placeholder="🔍 Tìm kiếm tiêu đề hoặc nội dung bài giảng..." />
+      </div>
+      <div class="flex-gap">
+        <select id="lesCatFilter" class="form-control" style="width:auto;">
+          <option value="ALL">Mọi chuyên mục</option>
+          <option value="Nốt nhạc">Nốt nhạc</option>
+          <option value="Quãng">Quãng</option>
+          <option value="Nhịp điệu">Nhịp điệu</option>
+          <option value="Thang âm">Thang âm</option>
+          <option value="Hòa âm">Hòa âm</option>
+        </select>
+        <select id="lesStatusFilter" class="form-control" style="width:auto;">
+          <option value="ALL">Mọi trạng thái</option>
+          <option value="active">Đang phát hành (Active)</option>
+          <option value="archived">Đã lưu trữ (Archived)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="hud-card">
+      <div id="lessonsTableWrap"></div>
+    </div>
+  </div>
+
+  <!-- Modal Tạo/Sửa Bài Giảng -->
+  <div class="modal-backdrop" id="lessonModal">
+    <div class="modal-panel">
+      <div class="flex-between mb-3">
+        <h3 id="lessonModalTitle">Soạn Bài Giảng Nhạc Lý Mới</h3>
+        <button type="button" class="btn btn-sm btn-ghost" id="closeLessonModal">✕</button>
+      </div>
+      <form id="lessonForm" novalidate>
+        <input type="hidden" id="lesId" />
+        <div class="form-group">
+          <label class="form-label" for="lesTitle">Tiêu đề bài giảng *</label>
+          <input type="text" id="lesTitle" class="form-control" placeholder="VD: Quãng 5 Đúng Trong Nhạc Synthwave" />
+          <div class="form-error" id="errLesTitle"></div>
+        </div>
+
+        <div class="grid-3">
+          <div class="form-group">
+            <label class="form-label" for="lesCat">Chuyên mục</label>
+            <select id="lesCat" class="form-control">
+              <option value="Nốt nhạc">Nốt nhạc</option>
+              <option value="Quãng">Quãng</option>
+              <option value="Nhịp điệu">Nhịp điệu</option>
+              <option value="Thang âm">Thang âm</option>
+              <option value="Hòa âm">Hòa âm</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="lesLevel">Cấp độ</label>
+            <select id="lesLevel" class="form-control">
+              <option value="Cơ bản">Cơ bản</option>
+              <option value="Trung bình">Trung bình</option>
+              <option value="Nâng cao">Nâng cao</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="lesBpm">Tempo mẫu (BPM) *</label>
+            <input type="number" id="lesBpm" class="form-control" value="110" min="50" max="200" />
+            <div class="form-error" id="errLesBpm"></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="flex-between mb-2">
+            <label class="form-label" for="lesNotes" style="margin:0;">Chuỗi nốt minh họa (phân tách bằng dấu phẩy) *</label>
+            <button type="button" class="btn btn-sm btn-outline" id="testLessonNotesBtn">🔊 Phát thử chuỗi nốt</button>
+          </div>
+          <input type="text" id="lesNotes" class="form-control font-mono" value="C4, E4, G4, C5" placeholder="C4, D4, E4, G4, A4" />
+          <div class="form-error" id="errLesNotes"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="lesSummary">Tóm tắt kiến thức trọng tâm *</label>
+          <textarea id="lesSummary" rows="3" class="form-control" placeholder="Mô tả mục tiêu bài học (tối thiểu 15 ký tự)..."></textarea>
+          <div class="form-error" id="errLesSummary"></div>
+        </div>
+
+        <div class="flex-between">
+          <button type="button" class="btn btn-ghost" id="cancelLessonBtn">Hủy</button>
+          <button type="submit" class="btn btn-cyber">💾 Lưu Bài Giảng</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/api.js?v=access2"></script>
+  <script src="../js/audio.js"></script>
+  <script src="../js/main.js?v=access3"></script>
+  <script>
+    (function () {
+      let lessonsList = [];
+      const modal = document.getElementById('lessonModal');
+
+      async function loadLessons() {
+        const wrap = document.getElementById('lessonsTableWrap');
+        MelodUI.renderLoading(wrap, 3);
+        try {
+          lessonsList = await MelodAPI.getAll('lessons');
+          renderTable();
+        } catch (err) {
+          MelodUI.renderError(wrap, err.message, loadLessons);
+        }
+      }
+
+      function renderTable() {
+        const wrap = document.getElementById('lessonsTableWrap');
+        const kw = document.getElementById('lesSearch').value.trim().toLowerCase();
+        const cat = document.getElementById('lesCatFilter').value;
+        const st = document.getElementById('lesStatusFilter').value;
+
+        const filtered = lessonsList.filter((l) => {
+          const mKw = l.title.toLowerCase().includes(kw) || l.summary.toLowerCase().includes(kw);
+          const mCat = cat === 'ALL' || l.category === cat;
+          const mSt = st === 'ALL' || l.status === st;
+          return mKw && mCat && mSt;
+        });
+
+        if (!filtered.length) {
+          MelodUI.renderEmpty(wrap, 'Không tìm thấy bài giảng nhạc lý', 'Hãy tạo bài giảng mới hoặc thay đổi điều kiện lọc.');
+          return;
+        }
+
+        wrap.innerHTML = `
+          <div class="table-wrap">
+            <table class="cyber-table">
+              <thead>
+                <tr>
+                  <th>Mã</th>
+                  <th>Tiêu đề & Tóm tắt</th>
+                  <th>Chuyên mục</th>
+                  <th>Chuỗi nốt mẫu</th>
+                  <th>Trạng thái</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${filtered.map((l) => `
+                  <tr>
+                    <td class="font-mono">${l.id}</td>
+                    <td>
+                      <strong>${MelodUI.escapeHTML(l.title)}</strong>
+                      <div style="font-size:0.8rem;color:var(--text-secondary);margin-top:2px;">${MelodUI.escapeHTML(l.summary)}</div>
+                    </td>
+                    <td><span class="badge badge-cyan">${MelodUI.escapeHTML(l.category)}</span><div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;">${l.level} · ${l.bpm} BPM</div></td>
+                    <td>
+                      <button class="btn btn-sm btn-outline play-row-notes" data-notes="${(l.demoNotes || []).join(',')}" data-bpm="${l.bpm}">🔊 ${(l.demoNotes || []).slice(0, 4).join(' ')}...</button>
+                    </td>
+                    <td>
+                      <span class="badge ${l.status === 'active' ? 'badge-lime' : 'badge-muted'}">
+                        ${l.status === 'active' ? 'Đang phát hành' : 'Đã lưu trữ'}
+                      </span>
+                    </td>
+                    <td>
+                      <div class="flex-gap">
+                        <button class="btn btn-sm btn-ghost edit-les-btn" data-id="${l.id}">✏️ Sửa</button>
+                        <button class="btn btn-sm ${l.status === 'active' ? 'btn-danger' : 'btn-outline'} toggle-les-btn" data-id="${l.id}">
+                          ${l.status === 'active' ? '📦 Lưu trữ' : '♻️ Khôi phục'}
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+
+        wrap.querySelectorAll('.play-row-notes').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            CyberAudio.playSequence(btn.getAttribute('data-notes').split(','), parseInt(btn.getAttribute('data-bpm'), 10) || 110);
+          });
+        });
+
+        wrap.querySelectorAll('.edit-les-btn').forEach((btn) => {
+          btn.addEventListener('click', () => openModalForEdit(btn.getAttribute('data-id')));
+        });
+
+        wrap.querySelectorAll('.toggle-les-btn').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const item = lessonsList.find((x) => x.id === btn.getAttribute('data-id'));
+            if (!item) return;
+            const nextStatus = item.status === 'active' ? 'archived' : 'active';
+            await MelodAPI.update('lessons', item.id, { status: nextStatus, updatedAt: new Date().toISOString().slice(0, 10) });
+            MelodUI.toast(nextStatus === 'archived' ? `Đã lưu trữ bài giảng ${item.id}` : `Đã phát hành lại ${item.id}`, 'success');
+            loadLessons();
+          });
+        });
+      }
+
+      function parseValidNotes(raw) {
+        const parts = raw.split(',').map((s) => s.trim().toUpperCase()).filter(Boolean);
+        const invalid = parts.filter((n) => !CyberAudio.NOTE_TABLE[n]);
+        return { parts, invalid };
+      }
+
+      function openModalForEdit(id) {
+        const item = lessonsList.find((x) => x.id === id);
+        if (!item) return;
+        document.getElementById('lessonModalTitle').textContent = 'Chỉnh Sửa Bài Giảng ' + item.id;
+        document.getElementById('lesId').value = item.id;
+        document.getElementById('lesTitle').value = item.title;
+        document.getElementById('lesCat').value = item.category;
+        document.getElementById('lesLevel').value = item.level;
+        document.getElementById('lesBpm').value = item.bpm || 110;
+        document.getElementById('lesNotes').value = (item.demoNotes || []).join(', ');
+        document.getElementById('lesSummary').value = item.summary;
+        modal.classList.add('open');
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        loadLessons();
+        document.getElementById('lesSearch').addEventListener('input', renderTable);
+        document.getElementById('lesCatFilter').addEventListener('change', renderTable);
+        document.getElementById('lesStatusFilter').addEventListener('change', renderTable);
+
+        document.getElementById('openNewLessonBtn').addEventListener('click', () => {
+          document.getElementById('lessonForm').reset();
+          document.getElementById('lesId').value = '';
+          document.getElementById('lesNotes').value = 'C4, E4, G4, C5';
+          document.getElementById('lessonModalTitle').textContent = 'Soạn Bài Giảng Nhạc Lý Mới';
+          modal.classList.add('open');
+        });
+
+        const closeFn = () => modal.classList.remove('open');
+        document.getElementById('closeLessonModal').addEventListener('click', closeFn);
+        document.getElementById('cancelLessonBtn').addEventListener('click', closeFn);
+
+        document.getElementById('testLessonNotesBtn').addEventListener('click', () => {
+          const { parts, invalid } = parseValidNotes(document.getElementById('lesNotes').value);
+          if (invalid.length || !parts.length) {
+            MelodUI.toast('Nốt không hợp lệ: ' + (invalid.join(', ') || 'Trống') + '. Dùng ký hiệu chuẩn C4..A5', 'error');
+            return;
+          }
+          const speed = Number(document.getElementById('lesBpm').value);
+          if (speed < 50 || speed > 200) return MelodUI.toast('BPM từ 50 đến 200.', 'error');
+          CyberAudio.playSequence(parts, speed);
+        });
+
+        document.getElementById('lessonForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const id = document.getElementById('lesId').value;
+          const title = document.getElementById('lesTitle').value.trim();
+          const bpm = Number(document.getElementById('lesBpm').value);
+          const summary = document.getElementById('lesSummary').value.trim();
+          const { parts, invalid } = parseValidNotes(document.getElementById('lesNotes').value);
+
+          let ok = true;
+          const setE = (elId, msg) => { document.getElementById(elId).textContent = msg; if (msg) ok = false; };
+          setE('errLesTitle', title.length < 5 ? 'Tiêu đề bài giảng cần tối thiểu 5 ký tự.' : '');
+          setE('errLesBpm', !Number.isInteger(bpm) || bpm < 50 || bpm > 200 ? 'BPM phải từ 50 đến 200.' : '');
+          setE('errLesNotes', !parts.length || invalid.length ? `Chuỗi nốt chưa hợp lệ (${invalid.join(', ') || 'cần ít nhất 1 nốt như C4, E4, G4'}).` : '');
+          setE('errLesSummary', summary.length < 15 ? 'Tóm tắt bài giảng cần tối thiểu 15 ký tự.' : '');
+          if (!ok) return;
+
+          const payload = {
+            title,
+            category: document.getElementById('lesCat').value,
+            level: document.getElementById('lesLevel').value,
+            bpm,
+            duration: lessonsList.find((lesson) => lesson.id === id)?.duration || '25 phút',
+            demoNotes: parts,
+            summary,
+            author: MelodAPI.getCurrentUser().fullName,
+            updatedAt: new Date().toISOString().slice(0, 10)
+          };
+
+          if (id) {
+            await MelodAPI.update('lessons', id, payload);
+            MelodUI.toast('Đã cập nhật bài giảng ' + id, 'success');
+          } else {
+            await MelodAPI.create('lessons', { ...payload, status: 'active' }, 'LES');
+            MelodUI.toast('Đã tạo bài giảng nhạc lý mới!', 'success');
+          }
+          closeFn();
+          loadLessons();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

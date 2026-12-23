@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chấm Điểm & Phản Hồi Bài Tập Nghe — MelodEdu</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body hidden>
+  <div id="app-shell">
+    <div class="page-header">
+      <div>
+        <div class="eyebrow">✅ TEACHER EVALUATION DESK // LISTENING GRADING (R/U)</div>
+        <h1 class="page-title">Chấm Điểm & Phản Hồi Bài Tập Nghe Học Sinh</h1>
+        <p class="page-subtitle">Kiểm tra điểm trắc nghiệm cao độ, sai số gõ nhịp BPM của học viên và gửi nhận xét chuyên môn.</p>
+      </div>
+    </div>
+
+    <div class="toolbar-bar">
+      <div class="search-box">
+        <input type="text" id="gradeSearch" class="form-control" placeholder="🔍 Tìm tên học viên, mã lớp hoặc tên bài nghe..." />
+      </div>
+      <div class="flex-gap">
+        <select id="gradeStatusFilter" class="form-control" style="width:auto;">
+          <option value="ALL">Tất cả bài nộp</option>
+          <option value="pending">Đang chờ chấm (Pending)</option>
+          <option value="completed">Đã hoàn thành (Completed)</option>
+          <option value="rejected">Yêu cầu làm lại (Rejected)</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="gradingListContainer"></div>
+  </div>
+
+  <!-- Modal Chấm Điểm -->
+  <div class="modal-backdrop" id="gradeModal">
+    <div class="modal-panel">
+      <div class="flex-between mb-3">
+        <h3 id="gradeModalTitle">Chấm Điểm Bài Nộp</h3>
+        <button type="button" class="btn btn-sm btn-ghost" id="closeGradeModal">✕</button>
+      </div>
+      <form id="gradeForm" novalidate>
+        <input type="hidden" id="grdSubId" />
+        <div id="grdStudentSummary" class="mb-3" style="padding:12px;background:var(--bg-input);border-radius:var(--radius-sm);font-size:0.86rem;"></div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="grdTotalScore">Điểm tổng kết (0 - 10) *</label>
+            <input type="number" id="grdTotalScore" class="form-control" step="0.1" min="0" max="10" />
+            <div class="form-error" id="errGrdScore"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="grdDecision">Quyết định nghiệm thu</label>
+            <select id="grdDecision" class="form-control">
+              <option value="completed">Hoàn thành (Đạt yêu cầu)</option>
+              <option value="rejected">Từ chối / Yêu cầu luyện lại</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="flex-between mb-2">
+            <label class="form-label" for="grdFeedback" style="margin:0;">Nhận xét cao độ & nhịp điệu của giáo viên *</label>
+            <button type="button" class="btn btn-sm btn-outline" id="aiSuggestFeedbackBtn">🤖 Gợi ý nhận xét AI</button>
+          </div>
+          <div class="ai-panel mb-2" id="draftPanel" hidden>
+            <p class="form-tip" id="draftWhy"></p><p class="mb-2" id="draftText"></p>
+            <div class="flex-gap">
+              <button class="btn btn-sm btn-outline" type="button" id="useDraft">Dùng và chỉnh sửa</button>
+              <button class="btn btn-sm btn-ghost" type="button" id="ignoreDraft">Bỏ qua</button>
+            </div>
+          </div>
+          <textarea id="grdFeedback" rows="3" class="form-control" placeholder="Nhập phản hồi chi tiết cho học sinh (tối thiểu 10 ký tự)..."></textarea>
+          <div class="form-error" id="errGrdFeedback"></div>
+        </div>
+
+        <div class="flex-between">
+          <button type="button" class="btn btn-ghost" id="cancelGradeBtn">Đóng</button>
+          <button type="submit" class="btn btn-cyber">✅ Lưu Điểm & Gửi Phản Hồi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/api.js?v=access2"></script>
+  <script src="../js/audio.js"></script>
+  <script src="../js/main.js?v=access3"></script>
+  <script>
+    (function () {
+      let subsList = [];
+      let editingSub = null;
+      let requested = new URLSearchParams(location.search).get('submission');
+      const modal = document.getElementById('gradeModal');
+
+      async function loadSubs() {
+        const box = document.getElementById('gradingListContainer');
+        MelodUI.renderLoading(box, 3);
+        try {
+          subsList = await MelodAPI.getAll('submissions');
+          renderGradingCards();
+          if (requested) {
+            Array.from(box.querySelectorAll('.open-grade-btn')).find((button) => button.dataset.id === requested)?.click();
+            requested = null;
+          }
+        } catch (err) {
+          MelodUI.renderError(box, err.message, loadSubs);
+        }
+      }
+
+      function renderGradingCards() {
+        const box = document.getElementById('gradingListContainer');
+        const kw = document.getElementById('gradeSearch').value.trim().toLowerCase();
+        const st = document.getElementById('gradeStatusFilter').value;
+
+        const filtered = subsList.filter((s) =>
+          (st === 'ALL' || s.status === st) &&
+          (s.studentName.toLowerCase().includes(kw) || s.examTitle.toLowerCase().includes(kw) || (s.classCode || '').toLowerCase().includes(kw))
+        );
+
+        if (!filtered.length) {
+          MelodUI.renderEmpty(box, 'Không có bài nộp nào trong danh sách này', 'Thử chọn Tất cả bài nộp để xem toàn bộ lịch sử chấm.');
+          return;
+        }
+
+        box.innerHTML = filtered.map((s) => `
+          <article class="hud-card mb-3">
+            <div class="flex-between mb-2">
+              <div class="flex-gap">
+                <span class="badge ${s.status === 'completed' ? 'badge-lime' : s.status === 'rejected' ? 'badge-danger' : 'badge-amber'}">
+                  ${s.status === 'completed' ? 'Đã chấm: ' + s.totalScore + '/10' : s.status === 'rejected' ? 'Yêu cầu làm lại' : 'Đang chờ chấm'}
+                </span>
+                <strong>${MelodUI.escapeHTML(s.studentName)}</strong>
+                <span class="badge badge-cyan">${MelodUI.escapeHTML(s.classCode)}</span>
+              </div>
+              <span class="font-mono" style="font-size:0.75rem;color:var(--text-muted);">${s.id} · ${s.submittedAt}</span>
+            </div>
+            <h4 class="mb-2">${MelodUI.escapeHTML(s.examTitle)}</h4>
+            <div class="font-mono mb-2" style="font-size:0.8rem;color:var(--neon-cyan);">
+              Điểm máy đo -> Cao độ: ${s.pitchScore}/10 | Nhịp: ${s.rhythmScore}/10 | Gõ Tempo: ${s.tappedBpm}/${s.targetBpm} BPM
+            </div>
+            <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:10px;">💬 Học sinh ghi chú: "${MelodUI.escapeHTML(s.studentNotes)}"</p>
+            ${s.teacherFeedback ? `<div class="mb-3" style="padding:8px 12px;background:var(--neon-lime-dim);border-radius:6px;font-size:0.84rem;">👨‍🏫 Nhận xét đã lưu: ${MelodUI.escapeHTML(s.teacherFeedback)}</div>` : ''}
+            <button class="btn btn-sm btn-cyber open-grade-btn" data-id="${s.id}">
+              ${s.status === 'pending' ? '✍️ Chấm điểm & Nhận xét' : '✏️ Cập nhật điểm / Phản hồi'}
+            </button>
+          </article>
+        `).join('');
+
+        box.querySelectorAll('.open-grade-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            editingSub = subsList.find((x) => x.id === btn.getAttribute('data-id'));
+            if (!editingSub) return;
+            document.getElementById('grdSubId').value = editingSub.id;
+            const avg = Number(((editingSub.pitchScore + editingSub.rhythmScore) / 2).toFixed(1));
+            document.getElementById('grdTotalScore').value = editingSub.totalScore !== null ? editingSub.totalScore : avg;
+            document.getElementById('grdDecision').value = editingSub.status === 'rejected' ? 'rejected' : 'completed';
+            document.getElementById('grdFeedback').value = editingSub.teacherFeedback || '';
+            document.getElementById('grdStudentSummary').innerHTML = `
+              <div><strong>Học viên:</strong> ${MelodUI.escapeHTML(editingSub.studentName)} (${MelodUI.escapeHTML(editingSub.classCode)})</div>
+              <div><strong>Đề bài:</strong> ${MelodUI.escapeHTML(editingSub.examTitle)}</div>
+              <div><strong>Chỉ số đo:</strong> Cao độ ${editingSub.pitchScore}/10 · Nhịp ${editingSub.rhythmScore}/10 (Gõ ${editingSub.tappedBpm}/${editingSub.targetBpm} BPM)</div>
+            `;
+            document.getElementById('draftPanel').hidden = true;
+            modal.classList.add('open');
+          });
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        loadSubs();
+        document.getElementById('gradeSearch').addEventListener('input', renderGradingCards);
+        document.getElementById('gradeStatusFilter').addEventListener('change', renderGradingCards);
+
+        const closeFn = () => modal.classList.remove('open');
+        document.getElementById('closeGradeModal').addEventListener('click', closeFn);
+        document.getElementById('cancelGradeBtn').addEventListener('click', closeFn);
+
+        document.getElementById('aiSuggestFeedbackBtn').addEventListener('click', () => {
+          if (!editingSub) return;
+          const diffBpm = Math.abs(editingSub.tappedBpm - editingSub.targetBpm);
+          const goodPitch = editingSub.pitchScore >= 8.5;
+          document.getElementById('draftWhy').textContent =
+            `Gợi ý mô phỏng từ điểm nghe ${editingSub.pitchScore}/10 và độ lệch ${diffBpm} BPM.${goodPitch ? ' Cao độ từ 8,5 điểm trở lên.' : ' Cần ôn cao độ.'}`;
+          document.getElementById('draftText').textContent =
+            (goodPitch ? 'Em nhận biết cao độ tốt. ' : 'Em nên ôn lại quãng 3 và quãng 5 trên thẻ nhạc lý. ') +
+            (diffBpm <= 5 ? 'Tốc độ gõ gần đúng mục tiêu, hãy duy trì nhịp đều.' :
+              `Em gõ ${editingSub.tappedBpm > editingSub.targetBpm ? 'nhanh' : 'chậm'} hơn ${diffBpm} BPM. Hãy luyện lại với máy đếm nhịp. `);
+          document.getElementById('draftPanel').hidden = false;
+        });
+        document.getElementById('ignoreDraft').onclick = () => document.getElementById('draftPanel').hidden = true;
+        document.getElementById('useDraft').addEventListener('click', () => {
+          const field = document.getElementById('grdFeedback');
+          field.value = document.getElementById('draftText').textContent;
+          document.getElementById('draftPanel').hidden = true;
+          field.focus();
+        });
+
+        document.getElementById('gradeForm').addEventListener('submit', MelodUI.action(async () => {
+          const score = parseFloat(document.getElementById('grdTotalScore').value);
+          const fb = document.getElementById('grdFeedback').value.trim();
+          let ok = true;
+          if (isNaN(score) || score < 0 || score > 10) {
+            document.getElementById('errGrdScore').textContent = 'Điểm phải nằm trong khoảng 0.0 đến 10.0.';
+            ok = false;
+          } else document.getElementById('errGrdScore').textContent = '';
+
+          if (fb.length < 10) {
+            document.getElementById('errGrdFeedback').textContent = 'Vui lòng nhập nhận xét chi tiết tối thiểu 10 ký tự.';
+            ok = false;
+          } else document.getElementById('errGrdFeedback').textContent = '';
+
+          if (!ok || !editingSub) return;
+
+          await MelodAPI.update('submissions', editingSub.id, {
+            totalScore: score,
+            status: document.getElementById('grdDecision').value,
+            teacherFeedback: fb
+          });
+          CyberAudio.playNote('C5', 0.3);
+          MelodUI.toast(`Đã chấm ${score} điểm cho học viên ${editingSub.studentName}!`, 'success');
+          closeFn();
+          loadSubs();
+        }));
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tổng Quan Giảng Dạy — MelodEdu Teacher</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body hidden>
+  <div id="app-shell">
+    <div class="page-header">
+      <div>
+        <div class="eyebrow">🎛️ TEACHER CONTROL STUDIO // DASHBOARD (R)</div>
+        <h1 class="page-title">Trạm Điều Phối Giảng Dạy Âm Nhạc</h1>
+        <p class="page-subtitle">Quản lý tiến độ lớp học, bài giảng nhạc lý, kho bản nhạc Synthesizer và danh sách bài nghe học sinh chờ chấm.</p>
+      </div>
+      <div class="flex-gap">
+        <a href="teacher-theory-manage.html" class="btn btn-cyber">+ Soạn Bài Giảng Mới</a>
+        <a href="teacher-listening-grading.html" class="btn btn-magenta">✅ Chấm Bài Tập Nghe</a>
+      </div>
+    </div>
+
+    <div class="grid-4 mb-4">
+      <div class="hud-card stat-card">
+        <div class="stat-label">Bài Giảng Nhạc Lý</div>
+        <div class="stat-value" id="tcLessonCount">--</div>
+        <div class="stat-meta">Đang phát hành trên hệ thống</div>
+      </div>
+      <div class="hud-card stat-card">
+        <div class="stat-label">Bản Nhạc Số Thư Viện</div>
+        <div class="stat-value" style="color:var(--neon-magenta)" id="tcSongCount">--</div>
+        <div class="stat-meta">Kèm chuỗi nốt Canvas</div>
+      </div>
+      <div class="hud-card stat-card">
+        <div class="stat-label">Bài Nghe Chờ Chấm</div>
+        <div class="stat-value" style="color:var(--neon-amber)" id="tcPendingCount">--</div>
+        <div class="stat-meta">Cần phản hồi cao độ/nhịp</div>
+      </div>
+      <div class="hud-card stat-card">
+        <div class="stat-label">Sĩ Số Học Viên Active</div>
+        <div class="stat-value" style="color:var(--neon-lime)" id="tcStudentCount">--</div>
+        <div class="stat-meta">Lớp SYNTH01 & SYNTH02</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <section class="hud-card">
+        <div class="flex-between mb-3">
+          <h3>⏳ Bài Nộp Luyện Nghe Đang Chờ Chấm</h3>
+          <a href="teacher-listening-grading.html" style="font-size:0.84rem;">Mở trang chấm điểm →</a>
+        </div>
+        <div id="tcPendingBox"></div>
+      </section>
+
+      <section class="hud-card">
+        <div class="flex-between mb-3">
+          <h3>🎼 Bài Giảng Nhạc Lý Cập Nhật Gần Đây</h3>
+          <a href="teacher-theory-manage.html" style="font-size:0.84rem;">Quản lý bài giảng →</a>
+        </div>
+        <div id="tcRecentLessonsBox"></div>
+      </section>
+    </div>
+  </div>
+
+  <script src="../js/api.js?v=access2"></script>
+  <script src="../js/audio.js"></script>
+  <script src="../js/main.js?v=access3"></script>
+  <script>
+    (function () {
+      async function loadTeacherDash() {
+        const pBox = document.getElementById('tcPendingBox');
+        const lBox = document.getElementById('tcRecentLessonsBox');
+        MelodUI.renderLoading(pBox, 2);
+        MelodUI.renderLoading(lBox, 2);
+
+        try {
+          const [lessons, songs, subs, users] = await Promise.all([
+            MelodAPI.getAll('lessons'),
+            MelodAPI.getAll('songs'),
+            MelodAPI.getAll('submissions'),
+            MelodAPI.getAll('users')
+          ]);
+
+          const pending = subs.filter((s) => s.status === 'pending');
+          const students = users.filter((u) => u.role === 'student' && u.status === 'active');
+
+          document.getElementById('tcLessonCount').textContent = lessons.filter((x) => x.status === 'active').length;
+          document.getElementById('tcSongCount').textContent = songs.filter((x) => x.status === 'active').length;
+          document.getElementById('tcPendingCount').textContent = pending.length;
+          document.getElementById('tcStudentCount').textContent = students.length;
+
+          if (!pending.length) {
+            MelodUI.renderEmpty(pBox, 'Không còn bài tồn đọng!', 'Tất cả bài tập nghe của học sinh đều đã được chấm điểm.');
+          } else {
+            pBox.innerHTML = pending.map((s) => `
+              <div class="mb-3" style="padding:12px;background:var(--bg-input);border-radius:var(--radius-sm);border:1px solid var(--border-subtle);">
+                <div class="flex-between mb-2">
+                  <strong>${MelodUI.escapeHTML(s.studentName)} (${MelodUI.escapeHTML(s.classCode)})</strong>
+                  <span class="badge badge-amber">Chờ chấm</span>
+                </div>
+                <div style="font-size:0.84rem;color:var(--text-secondary);margin-bottom:8px;">${MelodUI.escapeHTML(s.examTitle)} · Cao độ ${s.pitchScore}/10 · Nhịp ${s.rhythmScore}/10</div>
+                <a href="teacher-listening-grading.html?submission=${s.id}" class="btn btn-sm btn-outline">Chấm ngay →</a>
+              </div>
+            `).join('');
+          }
+
+          if (!lessons.length) {
+            MelodUI.renderEmpty(lBox, 'Chưa có bài giảng', 'Hãy tạo bài giảng nhạc lý đầu tiên.');
+          } else {
+            lBox.innerHTML = lessons.slice(0, 4).map((l) => `
+              <div class="mb-3" style="padding:12px;background:var(--bg-input);border-radius:var(--radius-sm);border:1px solid var(--border-subtle);">
+                <div class="flex-between mb-2">
+                  <span class="badge ${l.status === 'active' ? 'badge-cyan' : 'badge-muted'}">${MelodUI.escapeHTML(l.category)} · ${l.status}</span>
+                  <span class="font-mono" style="font-size:0.74rem;color:var(--text-muted);">${l.updatedAt}</span>
+                </div>
+                <div style="font-weight:600;">${MelodUI.escapeHTML(l.title)}</div>
+              </div>
+            `).join('');
+          }
+        } catch (err) {
+          MelodUI.renderError(pBox, err.message, loadTeacherDash);
+          lBox.innerHTML = '';
+        }
+      }
+      document.addEventListener('DOMContentLoaded', loadTeacherDash);
+    })();
+  </script>
+</body>
+</html>

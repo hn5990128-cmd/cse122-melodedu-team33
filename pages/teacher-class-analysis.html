@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phân Tích Mức Đạt Chuẩn Lớp Học — MelodEdu</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body hidden>
+  <div id="app-shell">
+    <div class="page-header">
+      <div>
+        <div class="eyebrow">📊 TEACHER TELEMETRY // CLASS ANALYSIS (R)</div>
+        <h1 class="page-title">Báo Cáo Phân Tích Chuẩn Cao Độ & Nhịp Điệu Lớp Học</h1>
+        <p class="page-subtitle">Biểu đồ trực quan so sánh năng lực thẩm âm và độ ổn định giữ nhịp của từng học viên trong lớp.</p>
+      </div>
+      <select id="classFilterSelect" class="form-control" style="width:auto;">
+        <option value="ALL">Tất cả lớp học phần</option>
+      </select>
+    </div>
+
+    <div class="hud-card mb-4">
+      <h3 class="mb-3">📈 Cao độ (xanh) và nhịp điệu (hồng)</h3>
+      <div class="canvas-stage chart-scroll">
+        <canvas id="analysisChartCanvas" width="940" height="260"></canvas>
+      </div>
+    </div>
+
+    <div class="hud-card">
+      <h3 class="mb-3">🏆 Kết quả theo học sinh</h3>
+      <div id="classRankingBox"></div>
+    </div>
+  </div>
+
+  <script src="../js/api.js?v=access2"></script>
+  <script src="../js/audio.js"></script>
+  <script src="../js/main.js?v=access3"></script>
+  <script>
+    (function () {
+      let studentsAll = [];
+
+      async function loadAnalysis() {
+        const box = document.getElementById('classRankingBox');
+        MelodUI.renderLoading(box, 2);
+        try {
+          const users = await MelodAPI.getAll('users');
+          studentsAll = users.filter((user) => user.role === 'student' && user.status === 'active');
+          const selector = document.getElementById('classFilterSelect');
+          selector.length = 1;
+          for (const code of new Set(studentsAll.map((student) => student.classCode))) {
+            selector.add(new Option(code, code));
+          }
+          renderView();
+        } catch (err) {
+          MelodUI.renderError(box, err.message, loadAnalysis);
+        }
+      }
+
+      function drawBarChart(list) {
+        const canvas = document.getElementById('analysisChartCanvas');
+        canvas.width = Math.max(900, list.length * 172 + 90);
+        canvas.style.minWidth = Math.max(460, list.length * 130 + 90) + 'px';
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        if (!list.length) return;
+        const padLeft = 60;
+        const padBottom = 42;
+        const chartH = canvas.height - padBottom - 24;
+        const slotW = (canvas.width - padLeft - 30) / list.length;
+
+        // Đường chuẩn 80%
+        const thresholdY = 24 + chartH * (1 - 0.8);
+        ctx.strokeStyle = 'rgba(168, 255, 0, 0.45)';
+        ctx.setLineDash([6, 6]);
+        ctx.beginPath();
+        ctx.moveTo(padLeft, thresholdY);
+        ctx.lineTo(canvas.width - 20, thresholdY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#a8ff00';
+        ctx.font = '11px JetBrains Mono';
+        ctx.fillText('CHUẨN 80%', 4, thresholdY + 4);
+
+        list.forEach((st, idx) => {
+          const xCenter = padLeft + idx * slotW + slotW / 2;
+          const barW = Math.min(32, slotW * 0.28);
+
+          const pH = ((st.pitchAccuracy ?? 0) / 100) * chartH;
+          const rH = ((st.rhythmAccuracy ?? 0) / 100) * chartH;
+
+          // Cột Pitch
+          ctx.fillStyle = '#00f5ff';
+          ctx.fillRect(xCenter - barW - 3, 24 + chartH - pH, barW, pH);
+
+          // Cột Rhythm
+          ctx.fillStyle = '#ff00aa';
+          ctx.fillRect(xCenter + 3, 24 + chartH - rH, barW, rH);
+
+          ctx.fillStyle = '#eef6ff';
+          ctx.font = '12px Be Vietnam Pro';
+          ctx.textAlign = 'center';
+          ctx.fillText(st.fullName, xCenter, canvas.height - 14, slotW - 8);
+
+          ctx.font = '10px JetBrains Mono';
+          ctx.fillStyle = '#00f5ff';
+          ctx.fillText((st.pitchAccuracy || 0) + '%', xCenter - barW / 2 - 3, 18 + chartH - pH);
+          ctx.fillStyle = '#ff00aa';
+          ctx.fillText((st.rhythmAccuracy || 0) + '%', xCenter + barW / 2 + 3, 18 + chartH - rH);
+        });
+        ctx.textAlign = 'left';
+      }
+
+      function renderView() {
+        const cls = document.getElementById('classFilterSelect').value;
+        const box = document.getElementById('classRankingBox');
+        const list = studentsAll
+          .filter((s) => cls === 'ALL' || s.classCode === cls)
+          .sort((a, b) => (b.pitchAccuracy + b.rhythmAccuracy) - (a.pitchAccuracy + a.rhythmAccuracy));
+
+        drawBarChart(list);
+
+        if (!list.length) {
+          MelodUI.renderEmpty(box, 'Chưa có dữ liệu học viên lớp này', 'Thử chọn Tất cả lớp học phần.');
+          return;
+        }
+
+        box.innerHTML = `
+          <div class="table-wrap">
+            <table class="cyber-table">
+              <thead>
+                <tr>
+                  <th>Hạng</th>
+                  <th>Học viên</th>
+                  <th>Lớp</th>
+                  <th>Chuẩn Cao độ</th>
+                  <th>Chuẩn Nhịp điệu</th>
+                  <th>Đánh giá tổng hợp</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${list.map((s, i) => {
+                  const avg = Math.round(((s.pitchAccuracy || 0) + (s.rhythmAccuracy || 0)) / 2);
+                  return `
+                    <tr>
+                      <td class="font-mono">#${i + 1}</td>
+                      <td><strong>${MelodUI.escapeHTML(s.fullName)}</strong><div style="font-size:0.76rem;color:var(--text-muted);">${MelodUI.escapeHTML(s.email)}</div></td>
+                      <td><span class="badge badge-cyan">${MelodUI.escapeHTML(s.classCode)}</span></td>
+                      <td style="color:var(--neon-cyan);font-weight:600;">${s.pitchAccuracy}%</td>
+                      <td style="color:var(--neon-magenta);font-weight:600;">${s.rhythmAccuracy}%</td>
+                      <td>
+                        <span class="badge ${avg >= 85 ? 'badge-lime' : avg >= 75 ? 'badge-amber' : 'badge-danger'}">
+                          ${avg >= 85 ? 'Đạt chuẩn Xuất sắc (' + avg + '%)' : avg >= 75 ? 'Đạt yêu cầu (' + avg + '%)' : 'Cần phụ đạo (' + avg + '%)'}
+                        </span>
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        loadAnalysis();
+        document.getElementById('classFilterSelect').addEventListener('change', renderView);
+      });
+    })();
+  </script>
+</body>
+</html>

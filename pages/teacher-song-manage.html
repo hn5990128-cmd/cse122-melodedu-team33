@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản Lý Thư Viện Bài Hát & Bản Nhạc Số — MelodEdu</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body hidden>
+  <div id="app-shell">
+    <div class="page-header">
+      <div>
+        <div class="eyebrow">🎚️ TEACHER SONIC REPOSITORY // SONG MANAGE (C/R/U/D - VÔ HIỆU HÓA)</div>
+        <h1 class="page-title">Quản Lý Thư Viện Bài Hát & Bản Nhạc Số</h1>
+        <p class="page-subtitle">Thêm mới, chỉnh sửa bản nhạc số Synthesizer và quản lý trạng thái Hiển thị / Vô hiệu hóa trên thư viện học sinh.</p>
+      </div>
+      <button class="btn btn-cyber" id="openNewSongBtn">+ Thêm Bản Nhạc Số Mới</button>
+    </div>
+
+    <div class="toolbar-bar">
+      <div class="search-box">
+        <input type="text" id="mngSongSearch" class="form-control" placeholder="🔍 Tìm bài hát hoặc nghệ sĩ..." />
+      </div>
+      <div class="flex-gap">
+        <select id="mngSongStatus" class="form-control" style="width:auto;">
+          <option value="ALL">Tất cả trạng thái</option>
+          <option value="active">Đang kích hoạt (Active)</option>
+          <option value="disabled">Đã vô hiệu hóa (Disabled)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="hud-card">
+      <div id="songsTableContainer"></div>
+    </div>
+  </div>
+
+  <!-- Modal Thêm / Sửa Bài Hát -->
+  <div class="modal-backdrop" id="songModal">
+    <div class="modal-panel">
+      <div class="flex-between mb-3">
+        <h3 id="songModalTitle">Thêm Bản Nhạc Số Mới</h3>
+        <button type="button" class="btn btn-sm btn-ghost" id="closeSongModal">✕</button>
+      </div>
+      <form id="songForm" novalidate>
+        <input type="hidden" id="sngId" />
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="sngTitle">Tên bài hát / bản nhạc *</label>
+            <input type="text" id="sngTitle" class="form-control" placeholder="VD: Cyber Starlight Sonata" />
+            <div class="form-error" id="errSngTitle"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="sngArtist">Tác giả / Phối khí *</label>
+            <input type="text" id="sngArtist" class="form-control" placeholder="VD: MelodEdu Synth Team" />
+            <div class="form-error" id="errSngArtist"></div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="form-group">
+            <label class="form-label" for="sngGenre">Thể loại</label>
+            <select id="sngGenre" class="form-control"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="sngDiff">Độ khó</label>
+            <select id="sngDiff" class="form-control">
+              <option value="Cơ bản">Cơ bản</option>
+              <option value="Trung bình">Trung bình</option>
+              <option value="Nâng cao">Nâng cao</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="sngBpm">Tốc độ (BPM) *</label>
+            <input type="number" id="sngBpm" class="form-control" value="115" min="50" max="200" />
+            <div class="form-error" id="errSngBpm"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="sngWave">Dạng sóng Synthesizer</label>
+            <select id="sngWave" class="form-control">
+              <option value="sawtooth">Sawtooth (Cyber Lead)</option>
+              <option value="triangle">Triangle (Space Pad)</option>
+              <option value="square">Square (Chiptune Pluck)</option>
+              <option value="sine">Sine (Pure Tone)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="sngKey">Giọng / Nhịp</label>
+            <input type="text" id="sngKey" class="form-control" value="C Major" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="flex-between mb-2">
+            <label class="form-label" for="sngNotes" style="margin:0;">Dữ liệu nốt khuông Canvas (ngăn cách dấu phẩy) *</label>
+            <button type="button" class="btn btn-sm btn-outline" id="previewModalSongBtn">🔊 Nghe thử</button>
+          </div>
+          <input type="text" id="sngNotes" class="form-control font-mono" value="C4, E4, G4, A4, G4, E4, D4, C4" />
+          <div class="form-error" id="errSngNotes"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="sngDesc">Mô tả hướng dẫn luyện tập *</label>
+          <textarea id="sngDesc" rows="2" class="form-control" placeholder="Ghi chú kỹ thuật đọc nốt cho học sinh..."></textarea>
+          <div class="form-error" id="errSngDesc"></div>
+        </div>
+
+        <div class="flex-between">
+          <button type="button" class="btn btn-ghost" id="cancelSongModal">Hủy</button>
+          <button type="submit" class="btn btn-cyber">💾 Lưu Bản Nhạc Số</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/api.js?v=access2"></script>
+  <script src="../js/audio.js"></script>
+  <script src="../js/main.js?v=access3"></script>
+  <script>
+    (function () {
+      let songsList = [];
+      const modal = document.getElementById('songModal');
+
+      async function loadSongs() {
+        const box = document.getElementById('songsTableContainer');
+        MelodUI.renderLoading(box, 3);
+        try {
+          const [songs, genres] = await Promise.all([MelodAPI.getAll('songs'), MelodAPI.getAll('genres')]);
+          songsList = songs;
+          const selector = document.getElementById('sngGenre');
+          selector.replaceChildren();
+          genres.forEach((genre) => {
+            const enabled = genre.status === 'active';
+            const option = new Option(genre.name + (enabled ? '' : ' · Đã tắt'), genre.name);
+            option.disabled = !enabled;
+            selector.add(option);
+          });
+          selector.value = genres.find((genre) => genre.status === 'active')?.name || '';
+          renderSongsTable();
+        } catch (err) {
+          MelodUI.renderError(box, err.message, loadSongs);
+        }
+      }
+
+      function renderSongsTable() {
+        const box = document.getElementById('songsTableContainer');
+        const kw = document.getElementById('mngSongSearch').value.trim().toLowerCase();
+        const st = document.getElementById('mngSongStatus').value;
+
+        const filtered = songsList.filter((s) =>
+          (st === 'ALL' || s.status === st) &&
+          (s.title.toLowerCase().includes(kw) || s.artist.toLowerCase().includes(kw))
+        );
+
+        if (!filtered.length) {
+          MelodUI.renderEmpty(box, 'Không có bài hát nào khớp bộ lọc', 'Thử thêm bản nhạc số mới hoặc đổi trạng thái tìm kiếm.');
+          return;
+        }
+
+        box.innerHTML = `
+          <div class="table-wrap">
+            <table class="cyber-table">
+              <thead>
+                <tr>
+                  <th>Mã</th>
+                  <th>Bài hát & Tác giả</th>
+                  <th>Thể loại & Độ khó</th>
+                  <th>Tempo / Nốt</th>
+                  <th>Trạng thái</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${filtered.map((s) => `
+                  <tr>
+                    <td class="font-mono">${s.id}</td>
+                    <td>
+                      <strong>${MelodUI.escapeHTML(s.title)}</strong>
+                      <div style="font-size:0.78rem;color:var(--text-muted);">${MelodUI.escapeHTML(s.artist)} · ${MelodUI.escapeHTML(s.keySignature)}</div>
+                    </td>
+                    <td>
+                      <span class="badge badge-cyan">${MelodUI.escapeHTML(s.genreName)}</span>
+                      <div style="font-size:0.76rem;color:var(--text-secondary);margin-top:4px;">${s.difficulty}</div>
+                    </td>
+                    <td>
+                      <button class="btn btn-sm btn-outline play-sng-row" data-id="${s.id}">▶ ${s.bpm} BPM (${(s.notes || []).length} nốt)</button>
+                    </td>
+                    <td>
+                      <span class="badge ${s.status === 'active' ? 'badge-lime' : 'badge-danger'}">
+                        ${s.status === 'active' ? 'Kích hoạt' : 'Vô hiệu hóa'}
+                      </span>
+                    </td>
+                    <td>
+                      <div class="flex-gap">
+                        <button class="btn btn-sm btn-ghost edit-sng-btn" data-id="${s.id}">✏️ Sửa</button>
+                        <button class="btn btn-sm ${s.status === 'active' ? 'btn-danger' : 'btn-outline'} toggle-sng-btn" data-id="${s.id}">
+                          ${s.status === 'active' ? '🚫 Vô hiệu' : '✓ Kích hoạt'}
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+
+        box.querySelectorAll('.play-sng-row').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const s = songsList.find((x) => x.id === btn.getAttribute('data-id'));
+            if (s) CyberAudio.playSong(s);
+          });
+        });
+
+        box.querySelectorAll('.edit-sng-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const s = songsList.find((x) => x.id === btn.getAttribute('data-id'));
+            if (!s) return;
+            document.getElementById('songModalTitle').textContent = 'Chỉnh Sửa Bản Nhạc ' + s.id;
+            document.getElementById('sngId').value = s.id;
+            document.getElementById('sngTitle').value = s.title;
+            document.getElementById('sngArtist').value = s.artist;
+            document.getElementById('sngGenre').value = s.genreName;
+            document.getElementById('sngDiff').value = s.difficulty;
+            document.getElementById('sngBpm').value = s.bpm;
+            document.getElementById('sngWave').value = s.waveType || 'sawtooth';
+            document.getElementById('sngKey').value = s.keySignature || 'C Major';
+            document.getElementById('sngNotes').value = (s.notes || []).join(', ');
+            document.getElementById('sngDesc').value = s.description || '';
+            modal.classList.add('open');
+          });
+        });
+
+        box.querySelectorAll('.toggle-sng-btn').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const s = songsList.find((x) => x.id === btn.getAttribute('data-id'));
+            if (!s) return;
+            const next = s.status === 'active' ? 'disabled' : 'active';
+            await MelodAPI.update('songs', s.id, { status: next });
+            MelodUI.toast(next === 'disabled' ? `Đã vô hiệu hóa bài ${s.title}` : `Đã kích hoạt lại bài ${s.title}`, 'success');
+            loadSongs();
+          });
+        });
+      }
+
+      function parseNotes(str) {
+        const list = str.split(',').map((n) => n.trim().toUpperCase()).filter(Boolean);
+        const bad = list.filter((n) => !CyberAudio.NOTE_TABLE[n]);
+        return { list, bad };
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        loadSongs();
+        document.getElementById('mngSongSearch').addEventListener('input', renderSongsTable);
+        document.getElementById('mngSongStatus').addEventListener('change', renderSongsTable);
+
+        document.getElementById('openNewSongBtn').addEventListener('click', () => {
+          const genre = document.querySelector('#sngGenre option:not(:disabled)');
+          if (!genre) {
+            MelodUI.toast('Chưa có thể loại khả dụng. Hãy kiểm tra danh mục và trạng thái dữ liệu.', 'error');
+            return;
+          }
+          document.getElementById('songForm').reset();
+          document.getElementById('sngGenre').value = genre.value;
+          document.getElementById('sngId').value = '';
+          document.getElementById('sngNotes').value = 'C4, E4, G4, A4, G4, E4, D4, C4';
+          document.getElementById('songModalTitle').textContent = 'Thêm Bản Nhạc Số Mới';
+          modal.classList.add('open');
+        });
+
+        const hideModal = () => modal.classList.remove('open');
+        document.getElementById('closeSongModal').addEventListener('click', hideModal);
+        document.getElementById('cancelSongModal').addEventListener('click', hideModal);
+
+        document.getElementById('previewModalSongBtn').addEventListener('click', () => {
+          const { list, bad } = parseNotes(document.getElementById('sngNotes').value);
+          if (!list.length || bad.length) {
+            MelodUI.toast('Nốt nhạc chưa hợp lệ: ' + (bad.join(', ') || 'trống'), 'error');
+            return;
+          }
+          const bpm = Number(document.getElementById('sngBpm').value);
+          if (bpm < 50 || bpm > 200) return MelodUI.toast('BPM từ 50 đến 200.', 'error');
+          CyberAudio.playSong({ notes:list, bpm, waveType:document.getElementById('sngWave').value });
+        });
+
+        document.getElementById('songForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const id = document.getElementById('sngId').value;
+          const title = document.getElementById('sngTitle').value.trim();
+          const artist = document.getElementById('sngArtist').value.trim();
+          const bpm = Number(document.getElementById('sngBpm').value);
+          const desc = document.getElementById('sngDesc').value.trim();
+          const { list, bad } = parseNotes(document.getElementById('sngNotes').value);
+
+          let ok = true;
+          const setE = (eid, msg) => { document.getElementById(eid).textContent = msg; if (msg) ok = false; };
+          setE('errSngTitle', title.length < 3 ? 'Nhập tên bài hát (>= 3 ký tự).' : '');
+          setE('errSngArtist', artist.length < 2 ? 'Nhập tên tác giả/nguồn.' : '');
+          setE('errSngBpm', !Number.isInteger(bpm) || bpm < 50 || bpm > 200 ? 'BPM từ 50 - 200.' : '');
+          setE('errSngNotes', list.length < 4 || bad.length ? 'Cần tối thiểu 4 nốt chuẩn (VD: C4, E4, G4, C5).' : '');
+          setE('errSngDesc', desc.length < 10 ? 'Nhập mô tả tối thiểu 10 ký tự.' : '');
+          if (!ok) return;
+
+          const payload = {
+            title,
+            artist,
+            genreName: document.getElementById('sngGenre').value,
+            difficulty: document.getElementById('sngDiff').value,
+            bpm,
+            timeSignature: songsList.find((song) => song.id === id)?.timeSignature || '4/4',
+            keySignature: document.getElementById('sngKey').value.trim() || 'C Major',
+            waveType: document.getElementById('sngWave').value,
+            notes: list,
+            description: desc
+          };
+
+          if (id) {
+            await MelodAPI.update('songs', id, payload);
+            MelodUI.toast('Đã cập nhật bản nhạc ' + title, 'success');
+          } else {
+            await MelodAPI.create('songs', { ...payload, plays: 0, status: 'active' }, 'SNG');
+            MelodUI.toast('Đã thêm bài hát & đồng bộ lên Khuông Nhạc Canvas!', 'success');
+          }
+          hideModal();
+          loadSongs();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
