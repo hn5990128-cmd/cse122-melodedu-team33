@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cấu Hình Thể Loại & Danh Mục Thư Viện — MelodEdu Admin</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body hidden>
+  <div id="app-shell">
+    <div class="page-header">
+      <div>
+        <div class="eyebrow">⚙️ ADMIN CATALOG ARCHITECT // CATALOG CONFIG (C/R/U - VÔ HIỆU HÓA)</div>
+        <h1 class="page-title">Cấu Hình Thể Loại Nhạc, Khung BPM & Cấp Độ</h1>
+        <p class="page-subtitle">Định nghĩa hệ thống thể loại nhạc điện tử, dải tốc độ BPM khuyến nghị và trạng thái kích hoạt trên thư viện.</p>
+      </div>
+      <button class="btn btn-cyber" id="openNewGenreBtn">+ Thêm Thể Loại Mới</button>
+    </div>
+
+    <div class="toolbar-bar">
+      <div class="search-box">
+        <input type="text" id="catSearch" class="form-control" placeholder="🔍 Tìm thể loại, mã code hoặc mô tả..." />
+      </div>
+      <select id="catStatusFilter" class="form-control" style="width:auto;">
+        <option value="ALL">Tất cả trạng thái</option>
+        <option value="active">Đang kích hoạt</option>
+        <option value="disabled">Đang vô hiệu hóa</option>
+      </select>
+    </div>
+
+    <div id="catalogGrid" class="grid-3"></div>
+  </div>
+
+  <!-- Modal Cấu Hình Thể Loại -->
+  <div class="modal-backdrop" id="genreModal">
+    <div class="modal-panel">
+      <div class="flex-between mb-3">
+        <h3 id="genreModalTitle">Cấu Hình Thể Loại Âm Nhạc</h3>
+        <button type="button" class="btn btn-sm btn-ghost" id="closeGenreModal">✕</button>
+      </div>
+      <form id="genreForm" novalidate>
+        <input type="hidden" id="genId" />
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="genName">Tên thể loại *</label>
+            <input type="text" id="genName" class="form-control" placeholder="VD: Melodic Techno" />
+            <div class="form-error" id="errGenName"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="genCode">Mã định danh (Code) *</label>
+            <input type="text" id="genCode" class="form-control font-mono" placeholder="VD: M-TECHNO" />
+            <div class="form-error" id="errGenCode"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="genBpm">Dải Tempo chuẩn *</label>
+            <input type="text" id="genBpm" class="form-control" value="120 - 132 BPM" />
+            <div class="form-error" id="errGenBpm"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="genDiff">Cấp độ mặc định</label>
+            <select id="genDiff" class="form-control">
+              <option value="Cơ bản">Cơ bản</option>
+              <option value="Trung bình">Trung bình</option>
+              <option value="Nâng cao">Nâng cao</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="genDesc">Mô tả đặc trưng âm học & ứng dụng giảng dạy *</label>
+          <textarea id="genDesc" rows="3" class="form-control" placeholder="Nhập mô tả ít nhất 12 ký tự..."></textarea>
+          <div class="form-error" id="errGenDesc"></div>
+        </div>
+
+        <div class="flex-between">
+          <button type="button" class="btn btn-ghost" id="cancelGenreBtn">Hủy</button>
+          <button type="submit" class="btn btn-cyber">💾 Lưu Cấu Hình</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/api.js?v=access2"></script>
+  <script src="../js/audio.js"></script>
+  <script src="../js/main.js?v=access3"></script>
+  <script>
+    (function () {
+      let genresList = [];
+      const modal = document.getElementById('genreModal');
+
+      async function loadGenres() {
+        const grid = document.getElementById('catalogGrid');
+        MelodUI.renderLoading(grid, 3);
+        try {
+          genresList = await MelodAPI.getAll('genres');
+          renderGenres();
+        } catch (err) {
+          MelodUI.renderError(grid, err.message, loadGenres);
+        }
+      }
+
+      function renderGenres() {
+        const grid = document.getElementById('catalogGrid');
+        const kw = document.getElementById('catSearch').value.trim().toLowerCase();
+        const st = document.getElementById('catStatusFilter').value;
+
+        const filtered = genresList.filter((g) =>
+          (st === 'ALL' || g.status === st) &&
+          (g.name.toLowerCase().includes(kw) || g.code.toLowerCase().includes(kw) || g.description.toLowerCase().includes(kw))
+        );
+
+        if (!filtered.length) {
+          MelodUI.renderEmpty(grid, 'Không có thể loại nào khớp điều kiện', 'Hãy thêm thể loại mới hoặc đổi trạng thái lọc.');
+          return;
+        }
+
+        grid.innerHTML = filtered.map((g) => `
+          <article class="hud-card hud-card-hover">
+            <div class="flex-between mb-2">
+              <span class="badge badge-cyan">${MelodUI.escapeHTML(g.code)}</span>
+              <span class="badge ${g.status === 'active' ? 'badge-lime' : 'badge-danger'}">
+                ${g.status === 'active' ? 'Đang kích hoạt' : 'Vô hiệu hóa'}
+              </span>
+            </div>
+            <h3 class="mb-2" style="color:${g.color || 'var(--neon-cyan)'}">${MelodUI.escapeHTML(g.name)}</h3>
+            <div class="font-mono mb-2" style="font-size:0.76rem;color:var(--text-muted);">
+              Cấp độ: ${g.difficulty} · ${MelodUI.escapeHTML(g.bpmRange)}
+            </div>
+            <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:16px;">${MelodUI.escapeHTML(g.description)}</p>
+            <div class="flex-between">
+              <button class="btn btn-sm btn-ghost edit-gen-btn" data-id="${g.id}">✏️ Cấu hình</button>
+              <button class="btn btn-sm ${g.status === 'active' ? 'btn-danger' : 'btn-outline'} toggle-gen-btn" data-id="${g.id}">
+                ${g.status === 'active' ? '🚫 Vô hiệu hóa' : '✓ Kích hoạt'}
+              </button>
+            </div>
+          </article>
+        `).join('');
+
+        grid.querySelectorAll('.edit-gen-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const g = genresList.find((x) => x.id === btn.getAttribute('data-id'));
+            if (!g) return;
+            document.getElementById('genreModalTitle').textContent = 'Cập Nhật Thể Loại ' + g.code;
+            document.getElementById('genId').value = g.id;
+            document.getElementById('genName').value = g.name;
+            document.getElementById('genCode').value = g.code;
+            document.getElementById('genBpm').value = g.bpmRange;
+            document.getElementById('genDiff').value = g.difficulty;
+            document.getElementById('genDesc').value = g.description;
+            modal.classList.add('open');
+          });
+        });
+
+        grid.querySelectorAll('.toggle-gen-btn').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const g = genresList.find((x) => x.id === btn.getAttribute('data-id'));
+            if (!g) return;
+            const next = g.status === 'active' ? 'disabled' : 'active';
+            await MelodAPI.update('genres', g.id, { status: next });
+            MelodUI.toast(next === 'disabled' ? `Đã vô hiệu hóa ${g.name}` : `Đã kích hoạt ${g.name}`, 'success');
+            loadGenres();
+          });
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        loadGenres();
+        document.getElementById('catSearch').addEventListener('input', renderGenres);
+        document.getElementById('catStatusFilter').addEventListener('change', renderGenres);
+
+        document.getElementById('openNewGenreBtn').addEventListener('click', () => {
+          document.getElementById('genreForm').reset();
+          document.getElementById('genId').value = '';
+          document.getElementById('genreModalTitle').textContent = 'Thêm Thể Loại Nhạc Điện Tử Mới';
+          modal.classList.add('open');
+        });
+
+        const closeFn = () => modal.classList.remove('open');
+        document.getElementById('closeGenreModal').addEventListener('click', closeFn);
+        document.getElementById('cancelGenreBtn').addEventListener('click', closeFn);
+
+        document.getElementById('genreForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const id = document.getElementById('genId').value;
+          const name = document.getElementById('genName').value.trim();
+          const code = document.getElementById('genCode').value.trim().toUpperCase();
+          const bpmRange = document.getElementById('genBpm').value.trim();
+          const description = document.getElementById('genDesc').value.trim();
+
+          let ok = true;
+          const setE = (eid, msg) => { document.getElementById(eid).textContent = msg; if (msg) ok = false; };
+          setE('errGenName', name.length < 3 ? 'Nhập tên thể loại (>= 3 ký tự).' : '');
+          setE('errGenCode', code.length < 2 ? 'Nhập mã code (>= 2 ký tự).' : '');
+          const range = bpmRange.match(/^(\d{1,3})\s*[-–]\s*(\d{1,3})(?:\s*BPM)?$/i);
+          const valid = range && Number(range[1]) > 0 && Number(range[1]) <= Number(range[2]) && Number(range[2]) <= 300;
+          setE('errGenBpm', valid ? '' : 'Nhập dải BPM tăng dần, ví dụ 90 - 120 BPM (từ 1 đến 300).');
+          setE('errGenDesc', description.length < 12 ? 'Mô tả cần tối thiểu 12 ký tự.' : '');
+          if (!ok) return;
+
+          const payload = {
+            name,
+            code,
+            bpmRange: Number(range[1]) + ' - ' + Number(range[2]) + ' BPM',
+            difficulty: document.getElementById('genDiff').value,
+            description,
+            color: genresList.find((entry) => entry.id === id)?.color || '#00f5ff'
+          };
+
+          if (id) {
+            await MelodAPI.update('genres', id, payload);
+            MelodUI.toast('Đã cập nhật cấu hình thể loại ' + name, 'success');
+          } else {
+            await MelodAPI.create('genres', { ...payload, status: 'active' }, 'GEN');
+            MelodUI.toast('Đã thêm thể loại mới vào hệ thống!', 'success');
+          }
+          closeFn();
+          loadGenres();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

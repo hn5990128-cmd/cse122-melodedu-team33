@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trung Tâm Quản Trị Hệ Thống — MelodEdu Admin</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body hidden>
+  <div id="app-shell">
+    <div class="page-header">
+      <div>
+        <div class="eyebrow">🛸 SYSTEM CORE NEXUS // ADMIN DASHBOARD (R)</div>
+        <h1 class="page-title">Trung Tâm Quản Trị Hệ Thống MelodEdu</h1>
+        <p class="page-subtitle">Giám sát toàn diện tài khoản người dùng, danh mục thể loại nhạc điện tử, học liệu và thực thể Mock API.</p>
+      </div>
+      <div class="flex-gap">
+        <a href="admin-user-management.html" class="btn btn-cyber">👥 Quản Lý Người Dùng</a>
+        <a href="admin-catalog-config.html" class="btn btn-outline">⚙️ Cấu Hình Thể Loại</a>
+      </div>
+    </div>
+
+    <div class="grid-4 mb-4">
+      <div class="hud-card stat-card">
+        <div class="stat-label">Tổng Tài Khoản Hệ Thống</div>
+        <div class="stat-value" id="admUsersCount">--</div>
+        <div class="stat-meta">Học sinh · Giáo viên · Admin</div>
+      </div>
+      <div class="hud-card stat-card">
+        <div class="stat-label">Danh Mục Thể Loại Nhạc</div>
+        <div class="stat-value" style="color:var(--neon-magenta)" id="admGenresCount">--</div>
+        <div class="stat-meta">Synthwave · Viettronica · Ambient</div>
+      </div>
+      <div class="hud-card stat-card">
+        <div class="stat-label">Tổng Học Liệu (Bài giảng + Nhạc)</div>
+        <div class="stat-value" style="color:var(--neon-lime)" id="admAssetsCount">--</div>
+        <div class="stat-meta">Đồng bộ với Khuông Canvas</div>
+      </div>
+      <div class="hud-card stat-card">
+        <div class="stat-label">Lượt Nộp & Góp Ý</div>
+        <div class="stat-value" style="color:var(--neon-amber)" id="admSubmissionsCount">--</div>
+        <div class="stat-meta">Trạng thái Mock DB: HEALTHY</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <section class="hud-card">
+        <h3 class="mb-3">🗄️ Kiến Trúc Thực Thể Mock API (db.json)</h3>
+        <div id="entityMatrixBox"></div>
+      </section>
+
+      <section class="hud-card">
+        <h3 class="mb-3">📡 Góp Ý Học Liệu Mới Từ Khách & Học Viên</h3>
+        <div id="admFeedbackBox"></div>
+      </section>
+    </div>
+  </div>
+
+  <script src="../js/api.js?v=access2"></script>
+  <script src="../js/audio.js"></script>
+  <script src="../js/main.js?v=access3"></script>
+  <script>
+    (function () {
+      async function loadAdminDash() {
+        const eBox = document.getElementById('entityMatrixBox');
+        const fBox = document.getElementById('admFeedbackBox');
+        MelodUI.renderLoading(eBox, 2);
+        MelodUI.renderLoading(fBox, 2);
+
+        try {
+          const [users, genres, lessons, songs, exams, subs, sheets, feedbacks] = await Promise.all([
+            MelodAPI.getAll('users'),
+            MelodAPI.getAll('genres'),
+            MelodAPI.getAll('lessons'),
+            MelodAPI.getAll('songs'),
+            MelodAPI.getAll('listeningExams'),
+            MelodAPI.getAll('submissions'),
+            MelodAPI.getAll('sheetNotes'),
+            MelodAPI.getAll('feedbacks')
+          ]);
+
+          document.getElementById('admUsersCount').textContent = users.length;
+          document.getElementById('admGenresCount').textContent = genres.length;
+          document.getElementById('admAssetsCount').textContent = lessons.length + songs.length;
+          document.getElementById('admSubmissionsCount').textContent = subs.length + feedbacks.length;
+
+          const entities = [
+            { name: 'users', count: users.length, desc: 'Tài khoản Học sinh, Giáo viên, Quản trị' },
+            { name: 'genres', count: genres.length, desc: 'Danh mục thể loại nhạc điện tử & cấp độ' },
+            { name: 'lessons', count: lessons.length, desc: 'Bài giảng nhạc lý kèm chuỗi nốt mẫu' },
+            { name: 'songs', count: songs.length, desc: 'Thư viện bài hát Synthesizer' },
+            { name: 'sheetNotes', count: sheets.length, desc: 'Dữ liệu nốt trình chiếu Khuông Canvas' },
+            { name: 'listeningExams', count: exams.length, desc: 'Đề luyện nghe cao độ & nhịp BPM' },
+            { name: 'submissions', count: subs.length, desc: 'Bài nộp luyện nghe & điểm giáo viên chấm' }
+          ];
+
+          eBox.innerHTML = `
+            <div class="table-wrap">
+              <table class="cyber-table">
+                <thead><tr><th>Entity</th><th>Bản ghi</th><th>Vai trò dữ liệu</th></tr></thead>
+                <tbody>
+                  ${entities.map((en) => `
+                    <tr>
+                      <td class="font-mono" style="color:var(--neon-cyan);">${MelodUI.escapeHTML(en.name)}</td>
+                      <td><span class="badge badge-lime">${en.count}</span></td>
+                      <td style="font-size:0.83rem;color:var(--text-secondary);">${en.desc}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+
+          if (!feedbacks.length) {
+            MelodUI.renderEmpty(fBox, 'Chưa có góp ý mới', 'Danh sách đề xuất bài hát từ cổng Khách đang trống.');
+          } else {
+            fBox.innerHTML = feedbacks.map((fb) => `
+              <div class="mb-3" style="padding:12px;background:var(--bg-input);border-radius:var(--radius-sm);border:1px solid var(--border-subtle);">
+                <div class="flex-between mb-2">
+                  <strong style="color:var(--neon-cyan);">${MelodUI.escapeHTML(fb.songSuggestion)}</strong>
+                  <span class="badge ${fb.status === 'approved' ? 'badge-lime' : 'badge-amber'}">${fb.status}</span>
+                </div>
+                <div style="font-size:0.82rem;color:var(--text-secondary);margin-bottom:8px;">${MelodUI.escapeHTML(fb.message)}</div>
+                ${fb.status !== 'approved' ? `<button class="btn btn-sm btn-outline approve-fb-btn" data-id="${fb.id}">✓ Duyệt đề xuất</button>` : ''}
+              </div>
+            `).join('');
+
+            fBox.querySelectorAll('.approve-fb-btn').forEach((btn) => {
+              btn.addEventListener('click', async () => {
+                await MelodAPI.update('feedbacks', btn.getAttribute('data-id'), { status: 'approved' });
+                MelodUI.toast('Đã duyệt đề xuất bài hát!', 'success');
+                loadAdminDash();
+              });
+            });
+          }
+        } catch (err) {
+          MelodUI.renderError(eBox, err.message, loadAdminDash);
+          fBox.innerHTML = '';
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', loadAdminDash);
+    })();
+  </script>
+</body>
+</html>

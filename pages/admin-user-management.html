@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản Lý Tài Khoản & Phân Lớp — MelodEdu Admin</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body hidden>
+  <div id="app-shell">
+    <div class="page-header">
+      <div>
+        <div class="eyebrow">👥 ADMIN IDENTITY MATRIX // USER MANAGEMENT (C/R/U/D - LƯU TRỮ)</div>
+        <h1 class="page-title">Quản Lý Người Dùng & Phân Lớp Học Phần</h1>
+        <p class="page-subtitle">Tạo mới, chỉnh sửa vai trò, gán mã lớp học phần và lưu trữ tài khoản không còn hoạt động.</p>
+      </div>
+      <button class="btn btn-cyber" id="openNewUserBtn">+ Tạo Tài Khoản Mới</button>
+    </div>
+
+    <div class="toolbar-bar">
+      <div class="search-box">
+        <input type="text" id="usrSearch" class="form-control" placeholder="🔍 Tìm theo họ tên, email hoặc mã lớp..." />
+      </div>
+      <div class="flex-gap">
+        <select id="usrRoleFilter" class="form-control" style="width:auto;">
+          <option value="ALL">Tất cả vai trò</option>
+          <option value="student">Học sinh (Student)</option>
+          <option value="teacher">Giáo viên (Teacher)</option>
+          <option value="admin">Quản trị viên (Admin)</option>
+        </select>
+        <select id="usrStatusFilter" class="form-control" style="width:auto;">
+          <option value="ALL">Mọi trạng thái</option>
+          <option value="active">Đang hoạt động</option>
+          <option value="archived">Đã lưu trữ</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="hud-card">
+      <div id="usersTableBox"></div>
+    </div>
+  </div>
+
+  <!-- Modal Tạo / Sửa Tài Khoản -->
+  <div class="modal-backdrop" id="userModal">
+    <div class="modal-panel">
+      <div class="flex-between mb-3">
+        <h3 id="userModalTitle">Tạo Tài Khoản Hệ Thống</h3>
+        <button type="button" class="btn btn-sm btn-ghost" id="closeUserModal">✕</button>
+      </div>
+      <form id="userForm" novalidate>
+        <input type="hidden" id="usrId" />
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="usrName">Họ và tên *</label>
+            <input type="text" id="usrName" class="form-control" placeholder="VD: Đặng Thu Thảo" />
+            <div class="form-error" id="errUsrName"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="usrEmail">Email định danh *</label>
+            <input type="email" id="usrEmail" class="form-control" placeholder="thao@melodedu.vn" />
+            <div class="form-error" id="errUsrEmail"></div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="form-group">
+            <label class="form-label" for="usrRole">Vai trò</label>
+            <select id="usrRole" class="form-control">
+              <option value="student">Học sinh</option>
+              <option value="teacher">Giáo viên</option>
+              <option value="admin">Quản trị viên</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="usrClass">Mã lớp / Đơn vị *</label>
+            <input type="text" id="usrClass" class="form-control" value="CSE122-SYNTH01" />
+            <div class="form-error" id="errUsrClass"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="usrLevel">Trình độ</label>
+            <select id="usrLevel" class="form-control">
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+              <option value="Master">Master</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex-between">
+          <button type="button" class="btn btn-ghost" id="cancelUserBtn">Hủy</button>
+          <button type="submit" class="btn btn-cyber">💾 Lưu Tài Khoản</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/api.js?v=access2"></script>
+  <script src="../js/audio.js"></script>
+  <script src="../js/main.js?v=access3"></script>
+  <script>
+    (function () {
+      let usersList = [];
+      const modal = document.getElementById('userModal');
+
+      async function loadUsers() {
+        const box = document.getElementById('usersTableBox');
+        MelodUI.renderLoading(box, 3);
+        try {
+          usersList = await MelodAPI.getAll('users');
+          renderUsersTable();
+        } catch (err) {
+          MelodUI.renderError(box, err.message, loadUsers);
+        }
+      }
+
+      function renderUsersTable() {
+        const box = document.getElementById('usersTableBox');
+        const kw = document.getElementById('usrSearch').value.trim().toLowerCase();
+        const rf = document.getElementById('usrRoleFilter').value;
+        const sf = document.getElementById('usrStatusFilter').value;
+
+        const filtered = usersList.filter((u) =>
+          (rf === 'ALL' || u.role === rf) &&
+          (sf === 'ALL' || u.status === sf) &&
+          (u.fullName.toLowerCase().includes(kw) || u.email.toLowerCase().includes(kw) || (u.classCode || '').toLowerCase().includes(kw))
+        );
+
+        if (!filtered.length) {
+          MelodUI.renderEmpty(box, 'Không tìm thấy người dùng', 'Thử đổi bộ lọc vai trò hoặc thêm tài khoản mới.');
+          return;
+        }
+
+        const roleBadge = { student: 'badge-cyan', teacher: 'badge-magenta', admin: 'badge-amber' };
+
+        box.innerHTML = `
+          <div class="table-wrap">
+            <table class="cyber-table">
+              <thead>
+                <tr>
+                  <th>Mã</th>
+                  <th>Họ tên & Email</th>
+                  <th>Vai trò</th>
+                  <th>Lớp / Trình độ</th>
+                  <th>Trạng thái</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${filtered.map((u) => `
+                  <tr>
+                    <td class="font-mono">${u.id}</td>
+                    <td>
+                      <div class="flex-gap">
+                        <span class="avatar-circle">${MelodUI.escapeHTML(u.avatar || 'US')}</span>
+                        <div>
+                          <strong>${MelodUI.escapeHTML(u.fullName)}</strong>
+                          <div style="font-size:0.78rem;color:var(--text-muted);">${MelodUI.escapeHTML(u.email)}</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td><span class="badge ${roleBadge[u.role] || 'badge-cyan'}">${u.role.toUpperCase()}</span></td>
+                    <td>${MelodUI.escapeHTML(u.classCode)}<div style="font-size:0.75rem;color:var(--text-muted);">${u.level || 'Beginner'}</div></td>
+                    <td>
+                      <span class="badge ${u.status === 'active' ? 'badge-lime' : 'badge-muted'}">
+                        ${u.status === 'active' ? 'Hoạt động' : 'Đã lưu trữ'}
+                      </span>
+                    </td>
+                    <td>
+                      <div class="flex-gap">
+                        <button class="btn btn-sm btn-ghost edit-usr-btn" data-id="${u.id}">✏️ Sửa</button>
+                        <button class="btn btn-sm ${u.status === 'active' ? 'btn-danger' : 'btn-outline'} archive-usr-btn" data-id="${u.id}">
+                          ${u.status === 'active' ? '📦 Lưu trữ' : '♻️ Mở lại'}
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+
+        box.querySelectorAll('.edit-usr-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const u = usersList.find((x) => x.id === btn.getAttribute('data-id'));
+            if (!u) return;
+            document.getElementById('userModalTitle').textContent = 'Chỉnh Sửa Tài Khoản ' + u.id;
+            document.getElementById('usrId').value = u.id;
+            document.getElementById('usrName').value = u.fullName;
+            document.getElementById('usrEmail').value = u.email;
+            document.getElementById('usrRole').value = u.role;
+            document.getElementById('usrClass').value = u.classCode || '';
+            document.getElementById('usrLevel').value = u.level || 'Beginner';
+            modal.classList.add('open');
+          });
+        });
+
+        box.querySelectorAll('.archive-usr-btn').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const u = usersList.find((x) => x.id === btn.getAttribute('data-id'));
+            if (!u) return;
+            const next = u.status === 'active' ? 'archived' : 'active';
+            await MelodAPI.update('users', u.id, { status: next });
+            MelodUI.toast(next === 'archived' ? `Đã lưu trữ tài khoản ${u.fullName}` : `Đã kích hoạt lại ${u.fullName}`, 'success');
+            loadUsers();
+          });
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        loadUsers();
+        document.getElementById('usrSearch').addEventListener('input', renderUsersTable);
+        document.getElementById('usrRoleFilter').addEventListener('change', renderUsersTable);
+        document.getElementById('usrStatusFilter').addEventListener('change', renderUsersTable);
+
+        document.getElementById('openNewUserBtn').addEventListener('click', () => {
+          document.getElementById('userForm').reset();
+          document.getElementById('usrId').value = '';
+          document.getElementById('userModalTitle').textContent = 'Tạo Tài Khoản Hệ Thống Mới';
+          modal.classList.add('open');
+        });
+
+        const closeFn = () => modal.classList.remove('open');
+        document.getElementById('closeUserModal').addEventListener('click', closeFn);
+        document.getElementById('cancelUserBtn').addEventListener('click', closeFn);
+
+        document.getElementById('userForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const id = document.getElementById('usrId').value;
+          const fullName = document.getElementById('usrName').value.trim();
+          const email = document.getElementById('usrEmail').value.trim();
+          const classCode = document.getElementById('usrClass').value.trim();
+
+          let ok = true;
+          const setE = (eid, msg) => { document.getElementById(eid).textContent = msg; if (msg) ok = false; };
+          setE('errUsrName', fullName.length < 3 ? 'Họ tên phải từ 3 ký tự trở lên.' : '');
+          setE('errUsrEmail', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? 'Email chưa đúng định dạng.' : '');
+          setE('errUsrClass', classCode.length < 3 ? 'Vui lòng nhập mã lớp/đơn vị.' : '');
+          if (!ok) return;
+
+          const avatar = fullName.split(' ').slice(-2).map((w) => w[0]).join('').toUpperCase() || 'US';
+          const payload = {
+            fullName,
+            email,
+            role: document.getElementById('usrRole').value,
+            classCode,
+            level: document.getElementById('usrLevel').value,
+            avatar
+          };
+
+          if (id) {
+            await MelodAPI.update('users', id, payload);
+            MelodUI.toast('Đã cập nhật người dùng ' + fullName, 'success');
+          } else {
+            await MelodAPI.create('users', {
+              ...payload,
+              xp: 0,
+              pitchAccuracy: 0,
+              rhythmAccuracy: 0,
+              status: 'active',
+              createdAt: new Date().toISOString().slice(0, 10)
+            }, 'USR');
+            MelodUI.toast('Đã tạo tài khoản. Mật khẩu mẫu: melodedu2099.', 'success');
+          }
+          closeFn();
+          loadUsers();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
