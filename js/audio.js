@@ -1,8 +1,4 @@
-/**
- * MelodEdu Cyber-Synth — Web Audio API Electronic Synthesizer Engine
- * Phát âm nốt nhạc thật, hỗ trợ nhiều âm sắc điện tử (Cyber Lead, Space Pad, Pluck, Sine),
- * phát chuỗi giai điệu theo từng bước và tạo xung nhịp Metronome điện tử.
- */
+// MelodEdu — sampled grand piano, synthesizers and metronome.
 (function () {
   const NOTE_TABLE = {
     'A3':  { freq: 220.00, vn: 'La trầm',   step: -2, sharp: false },
@@ -33,10 +29,101 @@
   let ctx = null;
   let masterGain = null;
   let analyser = null;
-  let currentPreset = localStorage.getItem('MELODEDU_SYNTH_PRESET') || 'cyber-lead';
+  const presetKey = 'MELODEDU_INSTRUMENT_V2';
+  let currentPreset = localStorage.getItem(presetKey) || 'grand-piano';
   let masterVolume = parseFloat(localStorage.getItem('MELODEDU_VOLUME') || '0.7');
   let seqTimers = [];
   const voices = new Set();
+
+  // Salamander Grand Piano, Alexander Holm (CC BY 3.0). See assets/piano/CREDITS.txt.
+  const samples = new Map();
+  const sampleRoot = new URL('../assets/piano/', document.currentScript.src);
+  // Measured fundamentals of these recordings, in Hz. Align practice notes to A4 = 440.
+  const anchors = [
+    ['A3', 220.1], ['C4', 261.1], ['Ds4', 311.1], ['Fs4', 369.4], ['A4', 440.2],
+    ['C5', 524.2], ['Ds5', 624.0], ['Fs5', 742.0], ['A5', 883.7]
+  ];
+  let loading;
+  function loadPiano() {
+    if (loading) return loading;
+    if (location.protocol === 'file:' || !window.OfflineAudioContext) return Promise.resolve();
+    const decoder = new OfflineAudioContext(2, 1, 44100);
+    loading = Promise.all(anchors.map(async ([name, frequency], index) => {
+      try {
+        const response = await fetch(new URL(name + '.mp3', sampleRoot));
+        if (!response.ok) throw new Error(response.statusText);
+        const buffer = await decoder.decodeAudioData(await response.arrayBuffer());
+        // Balance recorded levels without flattening the attack and decay of each note.
+        const frames = Math.min(buffer.length, 22050);
+        let energy = 0;
+        for (let channel = 0; channel < buffer.numberOfChannels; channel++) {
+          const data = buffer.getChannelData(channel);
+          for (let i = 0; i < frames; i++) energy += data[i] * data[i];
+        }
+        const rms = Math.sqrt(energy / frames / buffer.numberOfChannels);
+        const gain = Math.min(3.5, 0.085 / rms);
+        samples.set(index * 3, { buffer, gain, frequency });
+      } catch (error) {
+        console.warn('Piano sample unavailable:', name, error);
+      }
+    }));
+    return loading;
+  }
+  if (document.querySelector('#heroPadGrid, #pianoCanvas, #presetSelect, #quizQuestionsContainer') ||
+      (currentPreset === 'grand-piano' && document.getElementById('app-shell'))) loadPiano();
+
+  const held = new Map();
+  function releaseKey(key) {
+    const voice = held.get(key);
+    if (!voice) return;
+    held.delete(key);
+    const when = Math.max(ctx.currentTime, voice.start + 0.16);
+    voice.noteGain.gain.setTargetAtTime(0, when, 0.105);
+    voice.source.stop(when + 0.75);
+  }
+  function releaseAll() {
+    for (const key of held.keys()) releaseKey(key);
+  }
+
+  function playPiano(info, duration, key) {
+    const pitch = Math.round(12 * Math.log2(info.freq / 220));
+    const nearest = [...samples.keys()].sort((a,b) => Math.abs(a-pitch) - Math.abs(b-pitch))[0];
+    const sample = samples.get(nearest);
+    const source = ctx.createBufferSource();
+    const noteGain = ctx.createGain();
+    const start = ctx.currentTime;
+    if (sample) {
+      source.buffer = sample.buffer;
+      source.playbackRate.value = info.freq / sample.frequency;
+      noteGain.gain.value = sample.gain;
+    } else {
+      // Soft harmonic fallback for file://, a cold start or an unavailable sample bank.
+      const frames = Math.ceil(ctx.sampleRate * 3);
+      source.buffer = ctx.createBuffer(1, frames, ctx.sampleRate);
+      const data = source.buffer.getChannelData(0);
+      for (let i = 0; i < frames; i++) {
+        const t = i / ctx.sampleRate;
+        const x = 2 * Math.PI * info.freq * t;
+        data[i] = Math.min(1,t*250) * (0.18*Math.sin(x)*Math.exp(-2*t)
+          + 0.09*Math.sin(2.001*x)*Math.exp(-4*t) + 0.045*Math.sin(3.004*x)*Math.exp(-7*t));
+      }
+    }
+    source.connect(noteGain).connect(masterGain);
+    source.start(start, sample ? 0.007 : 0);
+    const voice = { source, noteGain, start, key };
+    voices.add(voice);
+    source.onended = () => {
+      voices.delete(voice);
+      if (held.get(key) === voice) held.delete(key);
+    };
+    if (key) {
+      releaseKey(key);
+      held.set(key, voice);
+    } else {
+      noteGain.gain.setTargetAtTime(0, start + duration, 0.095);
+      source.stop(start + duration + 0.75);
+    }
+  }
 
   function ensureContext() {
     if (!ctx) {
@@ -46,7 +133,13 @@
       masterGain.gain.value = masterVolume;
       analyser = ctx.createAnalyser();
       analyser.fftSize = 256;
-      masterGain.connect(analyser);
+      const limiter = ctx.createDynamicsCompressor();
+      limiter.threshold.value = -5;
+      limiter.knee.value = 5;
+      limiter.ratio.value = 10;
+      limiter.attack.value = 0.003;
+      limiter.release.value = 0.16;
+      masterGain.connect(limiter).connect(analyser);
       analyser.connect(ctx.destination);
     }
     if (ctx.state === 'suspended') {
@@ -55,12 +148,17 @@
     return ctx;
   }
 
-  function playNote(noteName, duration = 0.55, presetOverride = null) {
+  function playNote(noteName, duration = 0.55, presetOverride = null, key = null) {
     const info = NOTE_TABLE[noteName];
     if (!info) return null;
     const audioCtx = ensureContext();
     const now = audioCtx.currentTime;
     const preset = presetOverride || currentPreset;
+    if (preset === 'grand-piano') {
+      loadPiano();
+      playPiano(info, duration, key);
+      return info;
+    }
 
     const noteGain = audioCtx.createGain();
     const filter = audioCtx.createBiquadFilter();
@@ -118,7 +216,7 @@
 
     osc1.start(now);
     osc2.start(now);
-    const voice = { osc1, osc2, noteGain };
+    const voice = { source: osc1, osc2, noteGain, key };
     voices.add(voice);
     osc1.onended = () => voices.delete(voice);
     const stopAt = now + duration + 0.3;
@@ -127,17 +225,19 @@
     return info;
   }
 
-  function stopSequence() {
+  function stopSequence(keepKeys = false) {
     seqTimers.forEach((t) => clearTimeout(t));
     seqTimers = [];
     for (const voice of voices) {
+      if (keepKeys === true && voice.key) continue;
       const now = ctx.currentTime;
       voice.noteGain.gain.cancelScheduledValues(now);
       voice.noteGain.gain.setTargetAtTime(0, now, .008);
-      voice.osc1.stop(now + .04);
-      voice.osc2.stop(now + .04);
+      voice.source.stop(now + .04);
+      voice.osc2?.stop(now + .04);
+      voices.delete(voice);
     }
-    voices.clear();
+    if (keepKeys !== true) held.clear();
   }
 
   /**
@@ -197,9 +297,12 @@
     const presets = { sawtooth:'cyber-lead', square:'electro-pluck', triangle:'space-pad', sine:'pure-sine' };
     playSequence(song.notes, song.bpm, onStep, onDone, presets[song.waveType]);
   }
+  window.addEventListener('blur', releaseAll);
   window.addEventListener('pagehide', stopSequence);
   window.CyberAudio = {
     playSong,
+    pressKey(note, key) { return playNote(note, 0.85, null, key); },
+    releaseKey,
     NOTE_TABLE,
     playNote,
     playSequence,
@@ -208,7 +311,8 @@
     getWaveformData,
     setPreset(p) {
       currentPreset = p;
-      localStorage.setItem('MELODEDU_SYNTH_PRESET', p);
+      localStorage.setItem(presetKey, p);
+      if (p === 'grand-piano') loadPiano();
     },
     getPreset() {
       return currentPreset;

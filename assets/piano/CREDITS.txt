@@ -1,0 +1,5 @@
+Salamander Grand Piano (Yamaha C5) — Alexander Holm
+Creative Commons Attribution 3.0 Unported
+https://creativecommons.org/licenses/by/3.0/
+Source: https://github.com/Tonejs/audio/tree/master/salamander
+MP3 samples redistributed unchanged. MelodEdu adjusts playback rate, gain and release in the browser.

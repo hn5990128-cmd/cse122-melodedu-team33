@@ -44,10 +44,27 @@
     MelodUI.setIconButton(byId('playSong'), 'play', 'Phát nhạc mẫu');
   }
 
-  function playPad(note) {
+  const pressed = new Map();
+  function releasePad(key) {
+    const note = pressed.get(key);
+    if (!note) return;
+    pressed.delete(key);
+    CyberAudio.releaseKey(key);
+    if (![...pressed.values()].includes(note)) byId('pad-' + note).classList.remove('active');
+  }
+  window.addEventListener('blur', () => {
+    for (const key of pressed.keys()) releasePad(key);
+  });
+
+  function playPad(note, key) {
     if (playing) stopSong();
-    CyberAudio.playNote(note, 0.66);
+    if (key) {
+      if (pressed.has(key)) return;
+      pressed.set(key, note);
+      CyberAudio.pressKey(note, key);
+    } else CyberAudio.playNote(note, 0.8);
     showNote(note);
+    if (key) clearTimeout(timers.get(note));
   }
 
   notes.forEach((note, position) => {
@@ -58,7 +75,15 @@
     pad.setAttribute('aria-keyshortcuts', keys[position]);
     pad.title = note + ' · ' + CyberAudio.NOTE_TABLE[note].freq + ' Hz';
     pad.innerHTML = `<strong>${labels[position]}</strong><kbd>${keys[position]}</kbd>`;
-    pad.addEventListener('click', () => playPad(note));
+    pad.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      pad.setPointerCapture(e.pointerId);
+      playPad(note, 'p' + e.pointerId);
+    });
+    for (const event of ['pointerup','pointercancel','lostpointercapture']) {
+      pad.addEventListener(event, e => releasePad('p' + e.pointerId));
+    }
+    pad.addEventListener('click', e => { if (!e.detail) playPad(note); });
     byId('heroPadGrid').append(pad);
   });
   document.addEventListener('keydown', (event) => {
@@ -66,8 +91,9 @@
     if (event.ctrlKey || event.altKey || event.metaKey || event.repeat ||
         event.target.matches('input, select, textarea, [contenteditable]')) return;
     const note = notes[keys.indexOf(event.key.toUpperCase())];
-    if (note) playPad(note);
+    if (note) playPad(note, event.code || event.key.toUpperCase());
   });
+  document.addEventListener('keyup', event => releasePad(event.code || event.key.toUpperCase()));
   preset.value = CyberAudio.getPreset();
   preset.addEventListener('change', () => {
     CyberAudio.setPreset(preset.value);

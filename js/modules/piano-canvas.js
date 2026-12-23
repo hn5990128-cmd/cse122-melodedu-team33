@@ -244,7 +244,7 @@
     // Vẽ phím trắng phong cách Cyber Glass
     WHITE_KEYS.forEach((note, idx) => {
       const x = idx * keyW;
-      const isPressed = activeNote === note;
+      const isPressed = activeNote === note || [...pressed.values()].includes(note);
       whiteRects.push({ note, x: x + 2, y: 0, w: keyW - 4, h: H - 4 });
 
       const grad = ctx.createLinearGradient(x, 0, x, H);
@@ -287,7 +287,7 @@
     const blackH = H * 0.6;
     BLACK_KEYS.forEach((bk) => {
       const x = (bk.afterWhiteIndex + 1) * keyW - blackW / 2;
-      const isPressed = activeNote === bk.note;
+      const isPressed = activeNote === bk.note || [...pressed.values()].includes(bk.note);
       blackRects.push({ note: bk.note, x, y: 2, w: blackW, h: blackH });
 
       const grad = ctx.createLinearGradient(x, 0, x, blackH);
@@ -321,12 +321,23 @@
     ctx.textAlign = 'left';
   }
 
-  let releaseTimer;
-  function triggerPianoNote(noteName) {
-    CyberAudio.stopSequence();
-    clearTimeout(releaseTimer);
-    const info = CyberAudio.playNote(noteName, 0.55);
+  const pressed = new Map();
+  function release(key) {
+    if (!pressed.delete(key)) return;
+    CyberAudio.releaseKey(key);
+    activeNote = Array.from(pressed.values()).at(-1) || null;
+    drawPianoCanvas();
+    drawStaffCanvas();
+  }
+  window.addEventListener('blur', () => {
+    for (const key of pressed.keys()) release(key);
+  });
+  function triggerPianoNote(noteName, key) {
+    if (pressed.has(key)) return;
+    CyberAudio.stopSequence(true);
+    const info = CyberAudio.pressKey(noteName, key);
     if (!info) return;
+    pressed.set(key, noteName);
     activeNote = noteName;
     highlightedSeqIndex = -1;
     playedNotesSession.push(noteName);
@@ -343,22 +354,13 @@
     drawPianoCanvas();
     drawStaffCanvas();
 
-    releaseTimer = setTimeout(() => {
-      if (activeNote === noteName) {
-        activeNote = null;
-        drawPianoCanvas();
-        drawStaffCanvas();
-      }
-    }, 360);
   }
 
   function bindPianoEvents() {
     const canvas = document.getElementById('pianoCanvas');
     if (!canvas) return;
 
-    // Trình duyệt hủy click khi người dùng đang vuốt để cuộn.
-    canvas.addEventListener('click', (e) => {
-      if (e.button !== 0) return;
+    function hitTest(e) {
       const rect = canvas.getBoundingClientRect();
       const scaleX = canvas.width / rect.width;
       const scaleY = canvas.height / rect.height;
@@ -368,26 +370,53 @@
       // Ưu tiên kiểm tra phím đen nằm phía trên trước
       for (const b of blackRects) {
         if (mx >= b.x && mx <= b.x + b.w && my >= b.y && my <= b.y + b.h) {
-          triggerPianoNote(b.note);
-          return;
+          return b.note;
         }
       }
       for (const w of whiteRects) {
         if (mx >= w.x && mx <= w.x + w.w && my >= w.y && my <= w.y + w.h) {
-          triggerPianoNote(w.note);
-          return;
+          return w.note;
         }
       }
-    });
+    }
 
-    window.addEventListener('keydown', (e) => {
-      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+    // Preserve native scrolling on touch screens. A swipe is not a note.
+    const touches = new Map();
+    canvas.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      const note = hitTest(e);
+      if (!note) return;
+      canvas.setPointerCapture(e.pointerId);
+      const key = 'p' + e.pointerId;
+      if (e.pointerType === 'touch') {
+        // Allow a swipe to cancel before sounding a held touch.
+        const timer = setTimeout(() => {
+          touches.delete(key);
+          triggerPianoNote(note, key);
+        }, 75);
+        touches.set(key, {timer, note});
+      } else triggerPianoNote(note, key);
+    });
+    for (const event of ['pointerup','pointercancel','lostpointercapture']) {
+      canvas.addEventListener(event, e => {
+        const key = 'p' + e.pointerId;
+        const touch = touches.get(key);
+        if (touch) {
+          clearTimeout(touch.timer);
+          touches.delete(key);
+          if (event === 'pointerup') triggerPianoNote(touch.note, key);
+        }
+        release(key);
+      });
+    }
+
+    window.addEventListener('keydown', e => {
+      if (['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) return;
       if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
       const mapped = KEYBOARD_MAP[e.key.toLowerCase()];
-      if (mapped) {
-        triggerPianoNote(mapped);
-      }
+      if (mapped) triggerPianoNote(mapped, e.code || e.key.toLowerCase());
     });
+    window.addEventListener('keyup', e => release(e.code || e.key.toLowerCase()));
   }
 
   function renderFlashcard() {
@@ -405,7 +434,7 @@
   }
 
   function stopPlayback() {
-    clearTimeout(releaseTimer);
+    pressed.clear();
     CyberAudio.stopSequence();
     activeNote = null;
     highlightedSeqIndex = -1;
@@ -426,7 +455,7 @@
         <div class="hud-card mb-3 flex-between">
           <div>
             <div class="flex-gap mb-2">
-              <span class="badge badge-cyan">${lg.preset}</span>
+              <span class="badge badge-cyan">${lg.preset === 'grand-piano' ? 'Grand Piano' : MelodUI.escapeHTML(lg.preset)}</span>
               <span class="font-mono" style="font-size:0.74rem;color:var(--text-muted);">${lg.createdAt}</span>
             </div>
             <h4 style="font-size:0.96rem;">${MelodUI.escapeHTML(lg.sessionTitle)}</h4>
@@ -458,6 +487,7 @@
     const play = document.getElementById('playStepMelodyBtn');
     const range = document.getElementById('seqBpmRange');
     function loadSheet(sheet) {
+      pressed.clear();
       CyberAudio.stopSequence();
       activeNote = null;
       highlightedSeqIndex = -1;
@@ -510,7 +540,7 @@
     presetSel.value = CyberAudio.getPreset();
     presetSel.addEventListener('change', () => {
       CyberAudio.setPreset(presetSel.value);
-      MelodUI.toast('Đã chuyển âm sắc đàn sang ' + presetSel.value, 'info');
+      MelodUI.toast('Đã chọn ' + presetSel.selectedOptions[0].textContent, 'info');
     });
 
     // Điều khiển phát từng bước trên khuông nhạc (Cách truyền đạt 3)
@@ -520,7 +550,7 @@
     });
 
     document.getElementById('playStepMelodyBtn').addEventListener('click', () => {
-      clearTimeout(releaseTimer);
+      pressed.clear();
       const bpm = parseInt(bpmInput.value, 10) || 110;
       CyberAudio.playSequence(
         currentSequence,

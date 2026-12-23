@@ -40,6 +40,12 @@ melodedu-cyber-synth/
 └── design/                     # Ghi chú thiết kế UI/UX & wireframe
 ```
 
+## Âm thanh piano
+
+Trang chủ và Phòng đàn mặc định dùng **Grand Piano**. Giữ các phím A, D, G để chơi hợp âm Đô trưởng. Khi thả từng phím, âm của nốt đó tắt dần. Các âm sắc điện tử vẫn có trong danh sách nhạc cụ.
+
+Bản thu Yamaha C5 từ [Salamander Grand Piano](https://github.com/Tonejs/audio/tree/master/salamander) của Alexander Holm được phát hành theo [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Chín tệp MP3 trong `assets/piano` được giữ nguyên. Trình duyệt điều chỉnh cao độ và âm lượng khi phát. Hãy chạy qua HTTP để tải bản thu. Khi mở trực tiếp qua `file://` hoặc mẫu chưa sẵn sàng, trình duyệt dùng âm tổng hợp dự phòng.
+
 ## 3. Hướng dẫn chạy nhanh
 Tại thư mục chứa `index.html`, chạy lệnh sau nếu máy chủ chưa hoạt động.
 

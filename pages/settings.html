@@ -12,18 +12,19 @@
     <div class="page-header">
       <div>
         <div class="eyebrow">🔧 SYSTEM & AUDIO ENGINE // SETTINGS</div>
-        <h1 class="page-title">Cấu Hình Bộ Tổng Hợp Âm Thanh & Giao Diện</h1>
-        <p class="page-subtitle">Tùy chỉnh âm sắc Web Audio Synthesizer mặc định, âm lượng đầu ra và quản trị bộ nhớ Mock API.</p>
+        <h1 class="page-title">Âm thanh và giao diện</h1>
+        <p class="page-subtitle">Chọn tiếng đàn và điều chỉnh âm lượng khi luyện tập.</p>
       </div>
     </div>
 
     <div class="grid-2">
       <section class="hud-card">
-        <h3 class="mb-3">🎛️ Tùy Chỉnh Web Audio Synth Engine</h3>
+        <h3 class="mb-3">🎛️ Âm thanh nhạc cụ</h3>
         <div class="form-group">
-          <label class="form-label" for="presetSelect">Âm sắc nhạc cụ điện tử mặc định</label>
+          <label class="form-label" for="presetSelect">Âm sắc mặc định</label>
           <select id="presetSelect" class="form-control">
-            <option value="cyber-lead">Cyber Supersaw Lead (Synthwave / EDM)</option>
+            <option value="grand-piano">Grand Piano</option>
+          <option value="cyber-lead">Cyber Supersaw Lead (Synthwave / EDM)</option>
             <option value="space-pad">Ambient Space Pad (Êm dịu / Vũ trụ)</option>
             <option value="electro-pluck">Electro Square Pluck (Chiptune / Tiết tấu)</option>
             <option value="pure-sine">Pure Reference Sine (Chuẩn sóng sin 440Hz)</option>
@@ -35,7 +36,7 @@
           <input type="range" id="volRange" min="0.1" max="1" step="0.05" value="0.7" style="width:100%;" />
         </div>
 
-        <button class="btn btn-cyber" id="testSoundBtn">🔊 Phát Thử Hợp Âm Synth (C - E - G - C5)</button>
+        <button class="btn btn-cyber" id="testSoundBtn">🔊 Nghe thử hợp âm rải (C - E - G - C5)</button>
       </section>
 
       <section class="hud-card">
@@ -50,7 +51,7 @@
   </div>
 
   <script src="../js/api.js?v=access2"></script>
-  <script src="../js/audio.js"></script>
+  <script src="../js/audio.js?v=piano2"></script>
   <script src="../js/main.js?v=access3"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
@@ -65,7 +66,7 @@
       presetEl.addEventListener('change', () => {
         CyberAudio.setPreset(presetEl.value);
         CyberAudio.playNote('A4', 0.45);
-        MelodUI.toast('Đã chuyển âm sắc sang ' + presetEl.value, 'success');
+        MelodUI.toast('Đã chọn ' + presetEl.selectedOptions[0].textContent, 'success');
       });
 
       volEl.addEventListener('input', () => {
