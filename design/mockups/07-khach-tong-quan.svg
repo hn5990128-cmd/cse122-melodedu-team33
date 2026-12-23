@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="'Be Vietnam Pro','Segoe UI',sans-serif">
+  <defs><linearGradient id="vG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#40ede9"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+  <rect width="1440" height="900" fill="#070a19"/>
+  <rect x="0" y="0" width="252" height="900" fill="#090e22"/><rect x="251" y="0" width="1" height="900" fill="#1b2850"/>
+  <text x="24" y="50" font-family="'Chakra Petch',sans-serif" font-size="20" fill="#eef6ff">Melod<tspan fill="#40ede9">Edu</tspan></text>
+  <rect x="24" y="78" width="100" height="34" rx="8" fill="none" stroke="#2a3766"/><text x="74" y="100" font-size="13" fill="#93a4c5" text-anchor="middle">Đăng nhập</text>
+  <rect x="132" y="78" width="96" height="34" rx="8" fill="url(#vG)"/><text x="180" y="100" font-size="13" font-weight="600" fill="#04121a" text-anchor="middle">Đăng ký</text>
+  <text x="24" y="152" font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="2" fill="#526886">KHÁCH</text>
+  <rect x="12" y="164" width="228" height="38" rx="9" fill="#40ede9" fill-opacity="0.12"/><rect x="12" y="164" width="3" height="38" rx="1.5" fill="#40ede9"/>
+  <text x="46" y="188" font-size="15" font-weight="600" fill="#40ede9">Tổng quan âm nhạc</text>
+  <g font-size="15" fill="#526886"><text x="46" y="230">Nghe thử</text><text x="46" y="272">Góp ý</text></g>
+  <text x="24" y="332" font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="2" fill="#526886">TÀI KHOẢN</text>
+  <g font-size="15" fill="#526886"><text x="46" y="356">Chọn vai trò</text></g>
+  <rect x="24" y="382" width="204" height="36" rx="9" fill="none" stroke="#2a3766"/><text x="126" y="405" font-size="13" fill="#93a4c5" text-anchor="middle">Thoát chế độ khách</text>
+  <text x="24" y="866" font-family="'JetBrains Mono',monospace" font-size="11" fill="#526886">MelodEdu 2099 · BTL-33</text>
+
+  <rect x="252" y="0" width="1188" height="64" fill="#0b1226"/><rect x="252" y="63" width="1188" height="1" fill="#1b2850"/>
+  <text x="284" y="39" font-size="14" fill="#93a4c5">Trang chủ / Khách / <tspan fill="#eef6ff">Tổng quan</tspan></text>
+  <circle cx="1330" cy="32" r="16" fill="#0f1734" stroke="#2a3766"/><text x="1330" y="37" font-size="13" fill="#93a4c5" text-anchor="middle">◐</text>
+  <rect x="1356" y="16" width="54" height="32" rx="8" fill="#0f1734" stroke="#2a3766"/><text x="1383" y="37" font-size="12" fill="#40ede9" text-anchor="middle">Khách</text>
+
+  <text x="284" y="106" font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="2" fill="#40ede9">KHÁCH · CÔNG KHAI, KHÔNG CẦN TÀI KHOẢN</text>
+  <text x="284" y="142" font-family="'Chakra Petch',sans-serif" font-size="30" font-weight="700" fill="#eef6ff">Lộ Trình Học Nhạc Lý &amp; Nhạc Điện Tử Tương Lai</text>
+  <text x="284" y="170" font-size="14" fill="#93a4c5">Khách xem được gì trước khi quyết định đăng ký — không lộ dữ liệu học viên.</text>
+
+  <!-- 3 stat -->
+  <rect x="284" y="192" width="368" height="88" rx="12" fill="#090e22" stroke="#1b2850"/>
+  <text x="308" y="222" font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="1.5" fill="#93a4c5">CẤP ĐỘ ĐÀO TẠO</text>
+  <text x="308" y="258" font-family="'Chakra Petch',sans-serif" font-size="26" font-weight="700" fill="#40ede9">3 mức</text>
+  <text x="440" y="258" font-size="12" fill="#526886">Cơ bản → Nâng cao</text>
+  <rect x="672" y="192" width="368" height="88" rx="12" fill="#090e22" stroke="#1b2850"/>
+  <text x="696" y="222" font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="1.5" fill="#93a4c5">CÔNG NGHỆ TƯƠNG TÁC</text>
+  <text x="696" y="258" font-family="'Chakra Petch',sans-serif" font-size="26" font-weight="700" fill="#ff71bc">Canvas + Web Audio</text>
+  <rect x="1060" y="192" width="350" height="88" rx="12" fill="#090e22" stroke="#1b2850"/>
+  <text x="1084" y="222" font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="1.5" fill="#93a4c5">PHƯƠNG PHÁP TRỰC QUAN</text>
+  <text x="1084" y="258" font-family="'Chakra Petch',sans-serif" font-size="26" font-weight="700" fill="#b4f971">Sóng âm &amp; khuông</text>
+
+  <!-- filter -->
+  <text x="284" y="326" font-family="'Chakra Petch',sans-serif" font-size="20" font-weight="600" fill="#eef6ff">1 · Danh mục Thể loại Âm thanh Điện tử &amp; Cảm thụ</text>
+  <rect x="1050" y="302" width="360" height="34" rx="17" fill="#0f1734" stroke="#2a3766"/>
+  <g font-size="13" text-anchor="middle">
+    <rect x="1062" y="306" width="94" height="26" rx="13" fill="url(#vG)"/><text x="1109" y="324" font-weight="600" fill="#04121a">Tất cả</text>
+    <text x="1200" y="324" fill="#93a4c5">Cơ bản</text><text x="1290" y="324" fill="#93a4c5">Trung bình</text><text x="1382" y="324" fill="#93a4c5">Nâng cao</text>
+  </g>
+  <g>
+    <rect x="284" y="346" width="270" height="140" rx="12" fill="#090e22" stroke="#1b2850"/><rect x="284" y="346" width="270" height="3" fill="#40ede9"/>
+    <text x="306" y="382" font-size="16" font-weight="600" fill="#eef6ff">Synth Lead</text>
+    <text x="306" y="408" font-size="12" fill="#93a4c5">Sawtooth · 60–128 BPM</text>
+    <text x="306" y="434" font-size="12" fill="#bbc7e1">4 học phần</text>
+    <rect x="306" y="446" width="94" height="26" rx="13" fill="#b4f971" fill-opacity="0.16"/><text x="353" y="464" font-size="11" fill="#b4f971" text-anchor="middle">CƠ BẢN</text>
+
+    <rect x="568" y="346" width="270" height="140" rx="12" fill="#090e22" stroke="#1b2850"/><rect x="568" y="346" width="270" height="3" fill="#ff71bc"/>
+    <text x="590" y="382" font-size="16" font-weight="600" fill="#eef6ff">Ambient Pad</text>
+    <text x="590" y="408" font-size="12" fill="#93a4c5">Attack chậm · không gian</text>
+    <text x="590" y="434" font-size="12" fill="#bbc7e1">3 học phần</text>
+    <rect x="590" y="446" width="104" height="26" rx="13" fill="#ffb800" fill-opacity="0.16"/><text x="642" y="464" font-size="11" fill="#ffb800" text-anchor="middle">TRUNG BÌNH</text>
+
+    <rect x="852" y="346" width="270" height="140" rx="12" fill="#090e22" stroke="#1b2850"/><rect x="852" y="346" width="270" height="3" fill="#8b5cf6"/>
+    <text x="874" y="382" font-size="16" font-weight="600" fill="#eef6ff">Electro Pluck</text>
+    <text x="874" y="408" font-size="12" fill="#93a4c5">Square · ngắn, dứt</text>
+    <text x="874" y="434" font-size="12" fill="#bbc7e1">5 học phần</text>
+    <rect x="874" y="446" width="100" height="26" rx="13" fill="#ff7090" fill-opacity="0.18"/><text x="924" y="464" font-size="11" fill="#ff7090" text-anchor="middle">NÂNG CAO</text>
+
+    <rect x="1136" y="346" width="274" height="140" rx="12" fill="#090e22" stroke="#2a3766" stroke-dasharray="6 5"/>
+    <text x="1273" y="410" font-size="14" fill="#526886" text-anchor="middle">Bộ lọc ra 0 thể loại</text>
+    <text x="1273" y="436" font-size="13" fill="#40ede9" text-anchor="middle">Đặt lại bộ lọc</text>
+    <text x="1273" y="464" font-size="11" fill="#526886" text-anchor="middle">trạng thái rỗng bắt buộc</text>
+  </g>
+
+  <!-- 2 table -->
+  <text x="284" y="534" font-family="'Chakra Petch',sans-serif" font-size="20" font-weight="600" fill="#eef6ff">2 · Các Học phần Nhạc lý Tiêu biểu</text>
+  <text x="748" y="534" font-size="13" fill="#93a4c5">— nghe thử chuỗi nốt mẫu ngay tại trang, chưa cần đăng nhập</text>
+  <rect x="284" y="552" width="1126" height="252" rx="12" fill="#090e22" stroke="#1b2850"/>
+  <g font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="1.5" fill="#93a4c5">
+    <text x="312" y="584">HỌC PHẦN</text><text x="760" y="584">CẤP ĐỘ</text><text x="900" y="584">CHUỖI NỐT</text><text x="1180" y="584">THỜI LƯỢNG</text><text x="1330" y="584">MẪU</text>
+  </g>
+  <line x1="312" y1="598" x2="1382" y2="598" stroke="#1b2850"/>
+  <g font-size="14">
+    <text x="312" y="628" fill="#eef6ff">Quãng 8 và octave trong Synth</text><text x="760" y="628" fill="#b4f971">Cơ bản</text><text x="900" y="628" font-family="'JetBrains Mono',monospace" font-size="13" fill="#40ede9">C4 D4 E4 C5</text><text x="1180" y="628" font-family="'JetBrains Mono',monospace" font-size="13" fill="#93a4c5">0:08</text>
+    <rect x="1316" y="612" width="76" height="28" rx="7" fill="url(#vG)"/><text x="1354" y="631" font-size="12" font-weight="600" fill="#04121a" text-anchor="middle">▶ Nghe</text>
+
+    <text x="312" y="676" fill="#eef6ff">Hợp âm Đô trưởng ba nốt</text><text x="760" y="676" fill="#b4f971">Cơ bản</text><text x="900" y="676" font-family="'JetBrains Mono',monospace" font-size="13" fill="#40ede9">C4 E4 G4</text><text x="1180" y="676" font-family="'JetBrains Mono',monospace" font-size="13" fill="#93a4c5">0:06</text>
+    <rect x="1316" y="660" width="76" height="28" rx="7" fill="none" stroke="#2a3766"/><text x="1354" y="679" font-size="12" fill="#93a4c5" text-anchor="middle">▶ Nghe</text>
+
+    <text x="312" y="724" fill="#eef6ff">Nhịp 4/4 và máy đếm BPM</text><text x="760" y="724" fill="#ffb800">Trung bình</text><text x="900" y="724" font-family="'JetBrains Mono',monospace" font-size="13" fill="#40ede9">100 BPM × 4</text><text x="1180" y="724" font-family="'JetBrains Mono',monospace" font-size="13" fill="#93a4c5">0:10</text>
+    <rect x="1316" y="708" width="76" height="28" rx="7" fill="none" stroke="#2a3766"/><text x="1354" y="727" font-size="12" fill="#93a4c5" text-anchor="middle">▶ Nghe</text>
+  </g>
+  <g stroke="#1b2850"><line x1="312" y1="646" x2="1382" y2="646"/><line x1="312" y1="694" x2="1382" y2="694"/></g>
+
+  <rect x="284" y="822" width="740" height="46" rx="10" fill="#0f1734" stroke="#2a3766"/>
+  <text x="308" y="851" font-size="13" fill="#93a4c5">Muốn lưu tiến độ và nộp bài?  <tspan fill="#40ede9">Tạo tài khoản học sinh →</tspan></text>
+
+  <g stroke="#ffb800" fill="#ffb800" font-family="'JetBrains Mono',monospace" font-size="11">
+    <rect x="1128" y="338" width="290" height="156" rx="6" fill="none" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="1128" y="332" fill="#ffb800">① ô rỗng phải có lối thoát</text>
+    <rect x="276" y="544" width="1142" height="270" rx="6" fill="none" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="276" y="832" fill="#ffb800">② chỉ 1 bản phát tại một thời điểm · nút đang phát đổi thành ⏹ Dừng · loader 300ms</text>
+  </g>
+  <text x="1410" y="884" font-size="12" fill="#40ede9" text-anchor="end">SV1 · 07 · màn hình 1</text>
+</svg>

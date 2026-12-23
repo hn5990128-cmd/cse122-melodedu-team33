@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="'Be Vietnam Pro','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="sG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#40ede9"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+    <radialGradient id="scope" cx="0.5" cy="0.5" r="0.7"><stop offset="0" stop-color="#0b1a33"/><stop offset="1" stop-color="#050a18"/></radialGradient>
+  </defs>
+  <rect width="1440" height="900" fill="#070a19"/>
+  <rect x="0" y="0" width="252" height="900" fill="#090e22"/><rect x="251" y="0" width="1" height="900" fill="#1b2850"/>
+  <text x="24" y="50" font-family="'Chakra Petch',sans-serif" font-size="20" fill="#eef6ff">Melod<tspan fill="#40ede9">Edu</tspan></text>
+  <rect x="24" y="78" width="100" height="34" rx="8" fill="none" stroke="#2a3766"/><text x="74" y="100" font-size="13" fill="#93a4c5" text-anchor="middle">Đăng nhập</text>
+  <rect x="132" y="78" width="96" height="34" rx="8" fill="url(#sG)"/><text x="180" y="100" font-size="13" font-weight="600" fill="#04121a" text-anchor="middle">Đăng ký</text>
+  <text x="24" y="152" font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="2" fill="#526886">KHÁCH</text>
+  <rect x="12" y="202" width="228" height="38" rx="9" fill="#40ede9" fill-opacity="0.12"/><rect x="12" y="202" width="3" height="38" rx="1.5" fill="#40ede9"/>
+  <text x="46" y="226" font-size="15" font-weight="600" fill="#40ede9">Nghe thử</text>
+  <g font-size="15" fill="#526886"><text x="46" y="184" visibility="hidden">.</text><text x="46" y="184">Tổng quan âm nhạc</text><text x="46" y="268">Góp ý</text><text x="46" y="334">Chọn vai trò</text></g>
+  <rect x="252" y="0" width="1188" height="64" fill="#0b1226"/><rect x="252" y="63" width="1188" height="1" fill="#1b2850"/>
+  <text x="284" y="39" font-size="14" fill="#93a4c5">Trang chủ / Khách / <tspan fill="#eef6ff">Nghe thử</tspan></text>
+  <circle cx="1330" cy="32" r="16" fill="#0f1734" stroke="#2a3766"/><text x="1330" y="37" font-size="13" fill="#93a4c5" text-anchor="middle">◐</text>
+
+  <text x="284" y="104" font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="2" fill="#ff71bc">KHÁCH · CHỈ ĐỌC</text>
+  <text x="284" y="140" font-family="'Chakra Petch',sans-serif" font-size="30" font-weight="700" fill="#eef6ff">Trạm Nghe Thử Bản Nhạc Số Công Khai</text>
+
+  <!-- oscilloscope -->
+  <rect x="284" y="172" width="820" height="360" rx="16" fill="url(#scope)" stroke="#1b2850"/>
+  <text x="312" y="206" font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="2" fill="#40ede9">OSCILLOSCOPE // TÍN HIỆU ĐANG PHÁT</text>
+  <g stroke="#14233f"><line x1="312" y1="352" x2="1076" y2="352"/><line x1="312" y1="300" x2="1076" y2="300" stroke-dasharray="2 6"/><line x1="312" y1="404" x2="1076" y2="404" stroke-dasharray="2 6"/><line x1="503" y1="222" x2="503" y2="482"/><line x1="694" y1="222" x2="694" y2="482"/><line x1="885" y1="222" x2="885" y2="482"/></g>
+  <path d="M312 352 Q352 250 392 352 T472 352 T552 352 T632 352 T712 352 T792 352 T872 352 T952 352 T1032 352" stroke="#40ede9" stroke-width="2.6" fill="none"/>
+  <path d="M312 352 Q362 300 412 352 T512 352 T612 352 T712 352 T812 352 T912 352 T1012 352" stroke="#ff71bc" stroke-width="1.6" fill="none" opacity="0.55"/>
+  <text x="312" y="508" font-family="'JetBrains Mono',monospace" font-size="12" fill="#93a4c5">0 ms</text>
+  <text x="1076" y="508" font-family="'JetBrains Mono',monospace" font-size="12" fill="#93a4c5" text-anchor="end">2.400 ms</text>
+  <text x="694" y="508" font-family="'JetBrains Mono',monospace" font-size="12" fill="#526886" text-anchor="middle">AnalyserNode · 2048-bin FFT</text>
+
+  <!-- deck -->
+  <rect x="1128" y="172" width="282" height="360" rx="16" fill="#090e22" stroke="#1b2850"/>
+  <text x="1152" y="208" font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="1.5" fill="#93a4c5">ĐANG PHÁT</text>
+  <text x="1152" y="246" font-family="'Chakra Petch',sans-serif" font-size="20" font-weight="600" fill="#eef6ff">Neon Drift</text>
+  <text x="1152" y="272" font-size="13" fill="#93a4c5">Thể loại: Synthwave</text>
+  <text x="1152" y="294" font-family="'JetBrains Mono',monospace" font-size="13" fill="#b4f971">112 BPM · A minor</text>
+  <rect x="1152" y="312" width="234" height="6" rx="3" fill="#141d3f"/>
+  <rect x="1152" y="312" width="146" height="6" rx="3" fill="url(#sG)"/>
+  <text x="1152" y="340" font-family="'JetBrains Mono',monospace" font-size="11" fill="#93a4c5">1:23 / 2:40</text>
+  <rect x="1152" y="360" width="112" height="42" rx="9" fill="none" stroke="#ff7090"/><text x="1208" y="386" font-size="13" fill="#ff7090" text-anchor="middle">⏹ Dừng</text>
+  <rect x="1274" y="360" width="112" height="42" rx="9" fill="none" stroke="#2a3766"/><text x="1330" y="386" font-size="13" fill="#93a4c5" text-anchor="middle">↺ Nghe lại</text>
+  <text x="1152" y="436" font-family="'JetBrains Mono',monospace" font-size="11" fill="#93a4c5">ÂM SẮC</text>
+  <rect x="1152" y="448" width="234" height="38" rx="9" fill="#0f1734" stroke="#2a3766"/>
+  <text x="1168" y="472" font-size="13" fill="#eef6ff">Cyber Supersaw Lead ▾</text>
+  <text x="1152" y="512" font-size="11" fill="#526886">Khách không đổi được BPM.</text>
+
+  <!-- song list -->
+  <text x="284" y="578" font-family="'Chakra Petch',sans-serif" font-size="20" font-weight="600" fill="#eef6ff">Chọn một bản nhạc bên dưới để kích hoạt Synth Deck</text>
+  <rect x="284" y="596" width="1126" height="212" rx="14" fill="#090e22" stroke="#1b2850"/>
+  <g>
+    <rect x="308" y="620" width="1078" height="46" rx="9" fill="#40ede9" fill-opacity="0.09" stroke="#40ede9" stroke-opacity="0.5"/>
+    <circle cx="336" cy="643" r="14" fill="url(#sG)"/><text x="336" y="648" font-size="11" font-weight="700" fill="#04121a" text-anchor="middle">▶</text>
+    <text x="364" y="640" font-size="14" font-weight="600" fill="#eef6ff">Neon Drift</text><text x="364" y="658" font-size="11" fill="#93a4c5">Synthwave</text>
+    <text x="760" y="648" font-family="'JetBrains Mono',monospace" font-size="12" fill="#b4f971">112 BPM</text>
+    <text x="960" y="648" font-family="'JetBrains Mono',monospace" font-size="12" fill="#93a4c5">2:40</text>
+    <text x="1200" y="648" font-size="12" fill="#40ede9">A minor</text>
+    <text x="1374" y="648" font-size="12" font-weight="600" fill="#40ede9" text-anchor="end">ĐANG PHÁT</text>
+
+    <rect x="308" y="674" width="1078" height="46" rx="9" fill="none" stroke="#1b2850"/>
+    <circle cx="336" cy="697" r="14" fill="#0f1734" stroke="#2a3766"/><text x="336" y="702" font-size="11" fill="#93a4c5" text-anchor="middle">▶</text>
+    <text x="364" y="694" font-size="14" fill="#eef6ff">Pulse Cathedral</text><text x="364" y="712" font-size="11" fill="#93a4c5">Ambient</text>
+    <text x="760" y="702" font-family="'JetBrains Mono',monospace" font-size="12" fill="#93a4c5">74 BPM</text><text x="960" y="702" font-family="'JetBrains Mono',monospace" font-size="12" fill="#93a4c5">3:12</text><text x="1200" y="702" font-size="12" fill="#93a4c5">F lydian</text>
+    <rect x="1300" y="684" width="86" height="28" rx="7" fill="none" stroke="#2a3766"/><text x="1343" y="703" font-size="12" fill="#93a4c5" text-anchor="middle">Nghe thử</text>
+
+    <rect x="308" y="728" width="1078" height="46" rx="9" fill="none" stroke="#1b2850"/>
+    <circle cx="336" cy="751" r="14" fill="#0f1734" stroke="#2a3766"/><text x="336" y="756" font-size="11" fill="#93a4c5" text-anchor="middle">▶</text>
+    <text x="364" y="748" font-size="14" fill="#eef6ff">Grid Runner</text><text x="364" y="766" font-size="11" fill="#93a4c5">Electro</text>
+    <text x="760" y="756" font-family="'JetBrains Mono',monospace" font-size="12" fill="#93a4c5">128 BPM</text><text x="960" y="756" font-family="'JetBrains Mono',monospace" font-size="12" fill="#93a4c5">1:58</text><text x="1200" y="756" font-size="12" fill="#93a4c5">D dorian</text>
+    <rect x="1300" y="738" width="86" height="28" rx="7" fill="none" stroke="#2a3766"/><text x="1343" y="757" font-size="12" fill="#93a4c5" text-anchor="middle">Nghe thử</text>
+  </g>
+
+  <rect x="284" y="824" width="560" height="52" rx="10" fill="#0f1734" stroke="#2a3766"/>
+  <text x="308" y="848" font-size="13" fill="#93a4c5">Bản public chỉ nghe 30 giây đầu · bản đầy đủ cần</text>
+  <text x="308" y="868" font-size="13" fill="#93a4c5">tài khoản học sinh  →  <tspan fill="#40ede9">Xem toàn bộ</tspan></text>
+
+  <g stroke="#ffb800" fill="#ffb800" font-family="'JetBrains Mono',monospace" font-size="11">
+    <rect x="276" y="588" width="1142" height="228" rx="6" fill="none" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="276" y="582" fill="#ffb800">① bấm bản mới = tắt bản cũ ngay, không để 2 tiếng chồng nhau</text>
+    <text x="876" y="582" fill="#ffb800">② danh sách trống → state-box + nút tải lại</text>
+  </g>
+  <text x="1410" y="886" font-size="12" fill="#40ede9" text-anchor="end">SV1 · 08 · màn hình 2</text>
+</svg>
