@@ -1,0 +1,123 @@
+/* Responsive Breakpoints - MelodEdu Cyber-Synth 2099 */
+
+@media (max-width: 1180px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid-sidebar-right {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 960px) {
+  .hud-sidebar {
+    transform: translateX(-100%);
+  }
+
+  .hud-sidebar.open {
+    transform: translateX(0);
+    box-shadow: 20px 0 50px rgba(0, 0, 0, 0.75);
+  }
+
+  .app-main {
+    margin-left: 0;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hud-topbar {
+    padding: 0 16px;
+  }
+
+  .page-container {
+    padding: 20px 16px 80px;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .page-title {
+    font-size: 1.45rem;
+  }
+
+  .user-pill span.user-name-text {
+    display: none;
+  }
+
+  .role-switcher-select {
+    max-width: 125px;
+  }
+
+  .toolbar-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn {
+    padding: 9px 14px;
+    font-size: 0.84rem;
+  }
+}
+
+@media (min-width: 961px) {
+  .sidebar-curtain { display: none; }
+}
+@media (max-width: 1100px) {
+  .grid-3 { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 680px) {
+  .crumb { display: none; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: minmax(0,1fr); }
+  .grid-sidebar-right { grid-template-columns: minmax(0,1fr); }
+  .hud-topbar { padding-inline: 12px; gap: 6px; }
+  .topbar-right { gap: 6px; }
+  .topbar-right .user-pill { padding: 4px; }
+  .role-switcher-select { width: min(32vw, 140px); padding-inline: 4px; }
+  .hud-card { padding: 16px; }
+  .page-title { font-size: 1.46rem; line-height: 1.35; }
+  .page-subtitle { font-size: .85rem; }
+  .page-header { gap: 12px; }
+  .modal-panel { max-width: 100%; padding: 18px; }
+  .sim-dock .sim-dock-header { padding: 10px; }
+  .form-control, .toolbar-bar { width: 100%; min-width: 0; }
+  .form-control { font-size: 1rem; }
+  .auth-wrapper { padding: 18px 12px 86px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Giữ khuông và phím đủ lớn để đọc, chỉ cuộn bên trong khung. */
+.canvas-stage { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-color: var(--border-hud) transparent; }
+.canvas-stage canvas { cursor: default; }
+#pianoCanvas { min-width: 640px; cursor: pointer; touch-action: pan-x pan-y; }
+.studio .canvas-stage { background-color: #080e1d; }
+.studio .page-header, .ear-lab .page-header { align-items: center; }
+.studio .stat-card { padding: 14px 18px; }
+.studio .stat-value { font-size: clamp(1.25rem, 2vw, 1.7rem); }
+.studio-stats.grid-3 { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+.studio :is(select,.flex-gap), .ear-lab select { max-width: 100%; }
+#tapBeatBtn { touch-action: manipulation; }
+@media (max-width: 760px) {
+  .studio-stats.grid-3 { gap: 6px; }
+  .studio .stat-card { padding: 12px 6px; text-align: center; }
+  .studio .stat-meta { display: none; }
+  .studio .stat-label { font-size: .65rem; letter-spacing: 0; }
+  .studio .stat-value { font-size: clamp(.84rem,3.7vw,1.16rem); margin: 6px 0 0; }
+  .studio .canvas-stage { padding: 6px; }
+  .studio .flashcard-scene { height: 270px; }
+  .studio .page-header > *, .ear-lab .page-header > * { width: 100%; }
+}

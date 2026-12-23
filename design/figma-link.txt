@@ -1,0 +1,11 @@
+MelodEdu 2099 — Cyber-Synth Design System Reference
+Theme: Futuristic Electronic Music / Holographic HUD
+Primary Palette:
+- Void Background: #050712 / #090e22
+- Electric Cyan: #00f5ff
+- Neon Magenta: #ff00aa
+- Volt Lime: #a8ff00
+Typography:
+- Display: Chakra Petch (supports full Vietnamese diacritics)
+- Body: Be Vietnam Pro
+- Technical Readout: JetBrains Mono
