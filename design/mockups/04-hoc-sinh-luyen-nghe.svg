@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="'Be Vietnam Pro','Segoe UI',sans-serif">
+  <defs><linearGradient id="bP" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#40ede9"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+  <rect width="1440" height="900" fill="#070a19"/>
+  <rect x="0" y="0" width="252" height="900" fill="#090e22"/><rect x="251" y="0" width="1" height="900" fill="#1b2850"/>
+  <text x="24" y="50" font-family="'Chakra Petch',sans-serif" font-size="20" fill="#eef6ff">Melod<tspan fill="#40ede9">Edu</tspan></text>
+  <text x="24" y="106" font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="2" fill="#526886">HỌC SINH</text>
+  <g font-size="15" fill="#526886"><text x="46" y="142">Bảng theo dõi</text><text x="46" y="226">Thư viện nhạc</text><text x="46" y="268">Hồ sơ</text><text x="46" y="310">Thông báo</text><text x="46" y="352">Cài đặt</text></g>
+  <rect x="12" y="160" width="228" height="38" rx="9" fill="#40ede9" fill-opacity="0.12"/><rect x="12" y="160" width="3" height="38" rx="1.5" fill="#40ede9"/>
+  <text x="46" y="184" font-size="15" font-weight="600" fill="#40ede9">Luyện nghe</text>
+  <rect x="252" y="0" width="1188" height="64" fill="#0b1226"/><rect x="252" y="63" width="1188" height="1" fill="#1b2850"/>
+  <text x="284" y="39" font-size="14" fill="#93a4c5">Trang chủ / Học sinh / <tspan fill="#eef6ff">Luyện nghe</tspan></text>
+  <circle cx="1300" cy="32" r="16" fill="#0f1734" stroke="#2a3766"/><text x="1300" y="37" font-size="13" fill="#93a4c5" text-anchor="middle">◐</text>
+  <rect x="1336" y="14" width="74" height="36" rx="18" fill="#0f1734" stroke="#2a3766"/><text x="1373" y="37" font-size="12" fill="#eef6ff" text-anchor="middle">LM</text>
+
+  <text x="284" y="102" font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="2" fill="#40ede9">HỌC SINH · LUYỆN NGHE</text>
+  <text x="284" y="138" font-family="'Chakra Petch',sans-serif" font-size="30" font-weight="700" fill="#eef6ff">Luyện nghe và gõ nhịp</text>
+  <text x="284" y="164" font-size="14" fill="#93a4c5">Ba bài tập trong một phiên: nhận biết quãng, giữ nhịp, tự ghi chú trước khi nộp.</text>
+
+  <!-- ============ A. INTERVAL ============ -->
+  <rect x="284" y="188" width="560" height="270" rx="14" fill="#090e22" stroke="#1b2850"/>
+  <text x="312" y="224" font-family="'Chakra Petch',sans-serif" font-size="20" font-weight="600" fill="#eef6ff">Nghe nốt và nhận biết quãng</text>
+  <rect x="312" y="242" width="120" height="40" rx="9" fill="url(#bP)"/><text x="372" y="267" font-size="14" font-weight="600" fill="#04121a" text-anchor="middle">▶ Nghe lại</text>
+  <rect x="444" y="242" width="100" height="40" rx="9" fill="none" stroke="#2a3766"/><text x="494" y="267" font-size="14" fill="#93a4c5" text-anchor="middle">Nốt mới</text>
+  <g fill="#40ede9"><rect x="586" y="252" width="5" height="20" rx="2.5"/><rect x="598" y="244" width="5" height="36" rx="2.5"/><rect x="610" y="256" width="5" height="14" rx="2.5"/><rect x="622" y="240" width="5" height="44" rx="2.5"/><rect x="634" y="250" width="5" height="24" rx="2.5"/><rect x="646" y="246" width="5" height="32" rx="2.5"/><rect x="658" y="258" width="5" height="12" rx="2.5"/></g>
+  <text x="312" y="316" font-family="'JetBrains Mono',monospace" font-size="12" fill="#93a4c5">Bạn vừa nghe quãng nào?</text>
+  <g font-size="14" text-anchor="middle">
+    <rect x="312" y="330" width="122" height="44" rx="9" fill="#0f1734" stroke="#2a3766"/><text x="373" y="357" fill="#eef6ff">Quãng 2</text>
+    <rect x="446" y="330" width="122" height="44" rx="9" fill="#0f1734" stroke="#2a3766"/><text x="507" y="357" fill="#eef6ff">Quãng 3</text>
+    <rect x="580" y="330" width="122" height="44" rx="9" fill="#40ede9" fill-opacity="0.16" stroke="#40ede9"/><text x="641" y="357" fill="#40ede9" font-weight="600">Quãng 5</text>
+    <rect x="714" y="330" width="106" height="44" rx="9" fill="#0f1734" stroke="#2a3766"/><text x="767" y="357" fill="#eef6ff">Quãng 8</text>
+  </g>
+  <text x="312" y="404" font-family="'JetBrains Mono',monospace" font-size="12" fill="#b4f971">✓ Đúng · quãng 5 đúng (C→G)</text>
+  <text x="312" y="430" font-size="12" fill="#526886">Đáp án chỉ hiện sau khi chọn · điểm tự tính, không nhập tay</text>
+
+  <!-- ============ B. METRONOME ============ -->
+  <rect x="868" y="188" width="542" height="270" rx="14" fill="#090e22" stroke="#1b2850"/>
+  <text x="896" y="224" font-family="'Chakra Petch',sans-serif" font-size="20" font-weight="600" fill="#eef6ff">Giữ nhịp theo mẫu</text>
+  <rect x="896" y="242" width="150" height="40" rx="9" fill="url(#bP)"/><text x="971" y="267" font-size="14" font-weight="600" fill="#04121a" text-anchor="middle">▶ Bật nhịp mẫu</text>
+  <rect x="1058" y="242" width="120" height="40" rx="9" fill="none" stroke="#ff71bc"/><text x="1118" y="267" font-size="14" fill="#ff71bc" text-anchor="middle">Gõ phách</text>
+  <rect x="1190" y="242" width="150" height="40" rx="9" fill="none" stroke="#2a3766"/><text x="1265" y="267" font-size="14" fill="#93a4c5" text-anchor="middle">Gõ lại từ đầu</text>
+
+  <rect x="896" y="300" width="486" height="86" rx="10" fill="#0f1734" stroke="#1b2850"/>
+  <text x="910" y="326" font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="1.5" fill="#93a4c5">SO SÁNH NHỊP GÕ VỚI MẪU</text>
+  <g stroke="#2a3766"><line x1="910" y1="360" x2="1368" y2="360" stroke-width="1"/></g>
+  <g fill="#40ede9"><rect x="928" y="340" width="12" height="40" rx="3"/><rect x="1016" y="340" width="12" height="40" rx="3"/><rect x="1104" y="340" width="12" height="40" rx="3"/><rect x="1192" y="340" width="12" height="40" rx="3"/><rect x="1280" y="340" width="12" height="40" rx="3"/></g>
+  <g fill="#ff71bc"><circle cx="934" cy="350" r="6"/><circle cx="1022" cy="352" r="6"/><circle cx="1108" cy="347" r="6"/><circle cx="1200" cy="354" r="6"/><circle cx="1276" cy="349" r="6"/></g>
+  <text x="1368" y="330" font-family="'JetBrains Mono',monospace" font-size="11" fill="#526886" text-anchor="end">mẫu ▮ · gõ ●</text>
+
+  <text x="896" y="414" font-family="'JetBrains Mono',monospace" font-size="13" fill="#b4f971">BPM mẫu 100 · bạn gõ trung bình 98 · lệch 42 ms</text>
+  <text x="896" y="440" font-size="12" fill="#526886">Khoảng cách giữa 2 lần gõ = 60000 / BPM. Không dùng setInterval trôi.</text>
+
+  <!-- ============ C. NOTE + SUBMIT ============ -->
+  <rect x="284" y="482" width="700" height="250" rx="14" fill="#090e22" stroke="#1b2850"/>
+  <text x="312" y="518" font-family="'Chakra Petch',sans-serif" font-size="20" font-weight="600" fill="#eef6ff">Ghi chú tự đánh giá</text>
+  <text x="312" y="544" font-size="13" fill="#ff71bc">Ghi chú tự đánh giá cao độ / nhịp điệu của học viên *</text>
+  <rect x="312" y="556" width="644" height="112" rx="10" fill="#0f1734" stroke="#2a3766"/>
+  <text x="330" y="586" font-size="14" fill="#eef6ff">Em nghe đúng 4/5 quãng, sót ở quãng 2.</text>
+  <text x="330" y="612" font-size="14" fill="#eef6ff">Phần gõ nhịp bị nhanh hơn mẫu ở phách 4.</text>
+  <text x="330" y="650" font-family="'JetBrains Mono',monospace" font-size="11" fill="#526886">86 / 500 ký tự</text>
+  <rect x="312" y="684" width="184" height="38" rx="9" fill="url(#bP)"/><text x="404" y="709" font-size="14" font-weight="600" fill="#04121a" text-anchor="middle">Nộp bài cho giáo viên</text>
+  <rect x="510" y="684" width="150" height="38" rx="9" fill="none" stroke="#2a3766"/><text x="585" y="709" font-size="14" fill="#93a4c5" text-anchor="middle">Lưu nháp</text>
+  <rect x="674" y="684" width="184" height="38" rx="9" fill="none" stroke="#2a3766"/><text x="766" y="709" font-size="14" fill="#93a4c5" text-anchor="middle">✍️ Dùng thủ công</text>
+
+  <!-- ============ D. AI PANEL ============ -->
+  <rect x="1008" y="482" width="402" height="250" rx="14" fill="#090e22" stroke="#8b5cf6" stroke-opacity="0.5"/>
+  <text x="1036" y="518" font-family="'Chakra Petch',sans-serif" font-size="20" font-weight="600" fill="#8b5cf6">Phân tích AI</text>
+  <text x="1036" y="546" font-size="13" fill="#bbc7e1">Tóm tắt điểm yếu cao độ / nhịp và gợi ý</text>
+  <text x="1036" y="568" font-size="13" fill="#bbc7e1">bài luyện tiếp theo từ log phiên thật.</text>
+  <rect x="1036" y="586" width="346" height="40" rx="9" fill="#8b5cf6" fill-opacity="0.16"/><text x="1209" y="611" font-size="14" fill="#c4b5fd" text-anchor="middle">✨ Tạo nhận xét gợi ý</text>
+  <text x="1036" y="654" font-size="12" fill="#93a4c5">Chèn vào Ghi chú nộp bài · Sửa ghi chú</text>
+  <text x="1036" y="676" font-size="12" fill="#93a4c5">Bỏ qua · Đóng</text>
+  <rect x="1036" y="692" width="346" height="1" fill="#1b2850"/>
+  <text x="1036" y="716" font-size="12" fill="#ffb800">Nút “Mô phỏng thiếu dữ liệu” để quay OBS</text>
+  <text x="1036" y="732" font-size="11" fill="#526886">trường hợp AI/API không trả về.</text>
+
+  <!-- ============ E. HISTORY ============ -->
+  <rect x="284" y="748" width="1126" height="96" rx="14" fill="#090e22" stroke="#1b2850"/>
+  <text x="312" y="784" font-family="'Chakra Petch',sans-serif" font-size="18" font-weight="600" fill="#eef6ff">Lịch sử bài nộp</text>
+  <g font-size="13">
+    <rect x="560" y="768" width="250" height="48" rx="9" fill="#0f1734" stroke="#2a3766"/>
+    <text x="576" y="790" fill="#eef6ff">08/12 · 9.0 · Đã nghiệm thu</text><text x="576" y="808" fill="#93a4c5">GV: nhịp ổn, thêm quãng 4</text>
+    <rect x="824" y="768" width="250" height="48" rx="9" fill="#0f1734" stroke="#2a3766"/>
+    <text x="840" y="790" fill="#eef6ff">12/12 · — · Chờ chấm</text><text x="840" y="808" fill="#93a4c5">GV chưa mở bài này</text>
+    <rect x="1088" y="768" width="250" height="48" rx="9" fill="#0f1734" stroke="#ffb800" stroke-opacity="0.6"/>
+    <text x="1104" y="790" fill="#ffb800">15/12 · 6.5 · Trả về</text><text x="1104" y="808" fill="#93a4c5">Cần gõ lại phách 4</text>
+  </g>
+  <text x="1386" y="832" font-size="12" fill="#40ede9" text-anchor="end">SV1 · 04</text>
+
+  <g stroke="#ffb800" fill="#ffb800" font-family="'JetBrains Mono',monospace" font-size="11">
+    <rect x="276" y="474" width="716" height="266" rx="6" fill="none" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="276" y="468" fill="#ffb800">① nộp bài bắt buộc có ghi chú — ô trống thì chặn và báo tại chỗ</text>
+    <rect x="1000" y="474" width="418" height="266" rx="6" fill="none" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="1000" y="760" fill="#ffb800">② AI chỉ gợi ý · học viên vẫn bấm chèn hoặc bỏ qua</text>
+  </g>
+</svg>

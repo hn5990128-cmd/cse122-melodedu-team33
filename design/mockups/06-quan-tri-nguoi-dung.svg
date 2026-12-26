@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="'Be Vietnam Pro','Segoe UI',sans-serif">
+  <defs><linearGradient id="bA" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#40ede9"/></linearGradient></defs>
+  <rect width="1440" height="900" fill="#070a19"/>
+  <rect x="0" y="0" width="252" height="900" fill="#090e22"/><rect x="251" y="0" width="1" height="900" fill="#1b2850"/>
+  <text x="24" y="50" font-family="'Chakra Petch',sans-serif" font-size="20" fill="#eef6ff">Melod<tspan fill="#40ede9">Edu</tspan></text>
+  <text x="24" y="106" font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="2" fill="#526886">QUẢN TRỊ</text>
+  <rect x="12" y="118" width="228" height="38" rx="9" fill="#8b5cf6" fill-opacity="0.14"/><rect x="12" y="118" width="3" height="38" rx="1.5" fill="#8b5cf6"/>
+  <text x="46" y="142" font-size="15" font-weight="600" fill="#c4b5fd">Người dùng &amp; lớp</text>
+  <g font-size="15" fill="#526886"><text x="46" y="184">Bảng điều khiển</text><text x="46" y="226">Cấu hình danh mục</text><text x="46" y="292">Hồ sơ</text><text x="46" y="334">Thông báo</text><text x="46" y="376">Cài đặt</text></g>
+  <rect x="252" y="0" width="1188" height="64" fill="#0b1226"/><rect x="252" y="63" width="1188" height="1" fill="#1b2850"/>
+  <text x="284" y="39" font-size="14" fill="#93a4c5">Trang chủ / Quản trị / <tspan fill="#eef6ff">Người dùng</tspan></text>
+  <circle cx="1300" cy="32" r="16" fill="#0f1734" stroke="#2a3766"/><text x="1300" y="37" font-size="13" fill="#93a4c5" text-anchor="middle">◐</text>
+  <rect x="1336" y="14" width="74" height="36" rx="18" fill="#0f1734" stroke="#2a3766"/><text x="1373" y="37" font-size="12" fill="#eef6ff" text-anchor="middle">AD</text>
+
+  <text x="284" y="104" font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="2" fill="#8b5cf6">QUẢN TRỊ · DANH BẠ</text>
+  <text x="284" y="140" font-family="'Chakra Petch',sans-serif" font-size="30" font-weight="700" fill="#eef6ff">Quản Lý Người Dùng &amp; Phân Lớp Học Phần</text>
+  <rect x="1156" y="112" width="254" height="46" rx="10" fill="url(#bA)"/>
+  <text x="1283" y="141" font-size="15" font-weight="600" fill="#0b0620" text-anchor="middle">+ Tạo Tài Khoản Mới</text>
+
+  <!-- toolbar -->
+  <rect x="284" y="172" width="1126" height="72" rx="12" fill="#090e22" stroke="#1b2850"/>
+  <rect x="308" y="190" width="330" height="38" rx="9" fill="#0f1734" stroke="#2a3766"/>
+  <text x="324" y="214" font-size="13" fill="#526886">Tìm theo tên, mã hoặc email…</text>
+  <rect x="650" y="190" width="150" height="38" rx="9" fill="#0f1734" stroke="#2a3766"/><text x="725" y="214" font-size="13" fill="#93a4c5" text-anchor="middle">Vai trò ▾</text>
+  <rect x="812" y="190" width="150" height="38" rx="9" fill="#0f1734" stroke="#2a3766"/><text x="887" y="214" font-size="13" fill="#93a4c5" text-anchor="middle">Lớp ▾</text>
+  <rect x="974" y="190" width="132" height="38" rx="9" fill="none" stroke="#2a3766"/><text x="1040" y="214" font-size="13" fill="#93a4c5" text-anchor="middle">Xuất CSV</text>
+  <text x="1390" y="214" font-size="13" fill="#93a4c5" text-anchor="end">41 tài khoản</text>
+
+  <!-- table -->
+  <rect x="284" y="260" width="1126" height="384" rx="12" fill="#090e22" stroke="#1b2850"/>
+  <rect x="284" y="260" width="1126" height="46" rx="12" fill="#0f1734"/>
+  <g font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="1.5" fill="#93a4c5">
+    <text x="308" y="288">MÃ</text><text x="404" y="288">HỌ TÊN &amp; EMAIL</text><text x="742" y="288">VAI TRÒ</text><text x="900" y="288">LỚP / TRÌNH ĐỘ</text><text x="1104" y="288">TRẠNG THÁI</text><text x="1266" y="288">THAO TÁC</text>
+  </g>
+  <g>
+    <rect x="284" y="306" width="1126" height="64" fill="none"/><line x1="284" y1="370" x2="1410" y2="370" stroke="#1b2850"/>
+    <text x="308" y="342" font-family="'JetBrains Mono',monospace" font-size="13" fill="#40ede9">SV01</text>
+    <text x="404" y="334" font-size="14" font-weight="600" fill="#eef6ff">Nguyễn Thị Hoa</text><text x="404" y="356" font-size="12" fill="#93a4c5">hoa.nth2551271152@e.tlu.edu.vn</text>
+    <rect x="742" y="324" width="86" height="26" rx="13" fill="#b4f971" fill-opacity="0.16"/><text x="785" y="342" font-size="12" fill="#b4f971" text-anchor="middle">HỌC SINH</text>
+    <text x="900" y="342" font-size="13" fill="#bbc7e1">42TAAM · Sơ cấp</text>
+    <circle cx="1116" cy="337" r="5" fill="#b4f971"/><text x="1130" y="342" font-size="13" fill="#bbc7e1">Hoạt động</text>
+    <rect x="1266" y="324" width="66" height="28" rx="7" fill="none" stroke="#2a3766"/><text x="1299" y="343" font-size="12" fill="#93a4c5" text-anchor="middle">✏️ Sửa</text>
+    <rect x="1342" y="324" width="58" height="28" rx="7" fill="none" stroke="#ff7090" stroke-opacity="0.6"/><text x="1371" y="343" font-size="12" fill="#ff7090" text-anchor="middle">Khoá</text>
+
+    <rect x="284" y="370" width="1126" height="64" fill="#40ede9" fill-opacity="0.04"/><line x1="284" y1="434" x2="1410" y2="434" stroke="#1b2850"/>
+    <text x="308" y="406" font-family="'JetBrains Mono',monospace" font-size="13" fill="#40ede9">GV01</text>
+    <text x="404" y="398" font-size="14" font-weight="600" fill="#eef6ff">Trần Thị Mai</text><text x="404" y="420" font-size="12" fill="#93a4c5">mai.tt@e.tlu.edu.vn</text>
+    <rect x="742" y="388" width="94" height="26" rx="13" fill="#ff71bc" fill-opacity="0.16"/><text x="789" y="406" font-size="12" fill="#ff71bc" text-anchor="middle">GIÁO VIÊN</text>
+    <text x="900" y="406" font-size="13" fill="#bbc7e1">42TAAM, 43TAAM</text>
+    <circle cx="1116" cy="401" r="5" fill="#b4f971"/><text x="1130" y="406" font-size="13" fill="#bbc7e1">Hoạt động</text>
+    <rect x="1266" y="388" width="66" height="28" rx="7" fill="none" stroke="#2a3766"/><text x="1299" y="407" font-size="12" fill="#93a4c5" text-anchor="middle">✏️ Sửa</text>
+    <rect x="1342" y="388" width="58" height="28" rx="7" fill="none" stroke="#ff7090" stroke-opacity="0.6"/><text x="1371" y="407" font-size="12" fill="#ff7090" text-anchor="middle">Khoá</text>
+
+    <rect x="284" y="434" width="1126" height="64" fill="none"/><line x1="284" y1="498" x2="1410" y2="498" stroke="#1b2850"/>
+    <text x="308" y="470" font-family="'JetBrains Mono',monospace" font-size="13" fill="#40ede9">QM01</text>
+    <text x="404" y="462" font-size="14" font-weight="600" fill="#eef6ff">Lê Quốc Dũng</text><text x="404" y="484" font-size="12" fill="#93a4c5">dung.lq@e.tlu.edu.vn</text>
+    <rect x="742" y="452" width="88" height="26" rx="13" fill="#8b5cf6" fill-opacity="0.2"/><text x="786" y="470" font-size="12" fill="#c4b5fd" text-anchor="middle">QUẢN TRỊ</text>
+    <text x="900" y="470" font-size="13" fill="#bbc7e1">Khoa AM · —</text>
+    <circle cx="1116" cy="465" r="5" fill="#ffb800"/><text x="1130" y="470" font-size="13" fill="#bbc7e1">Chờ kích hoạt</text>
+    <rect x="1266" y="452" width="66" height="28" rx="7" fill="none" stroke="#2a3766"/><text x="1299" y="471" font-size="12" fill="#93a4c5" text-anchor="middle">✏️ Sửa</text>
+    <rect x="1342" y="452" width="58" height="28" rx="7" fill="none" stroke="#2a3766"/><text x="1371" y="471" font-size="12" fill="#93a4c5" text-anchor="middle">Xoá</text>
+
+    <rect x="284" y="498" width="1126" height="64" fill="none"/><line x1="284" y1="562" x2="1410" y2="562" stroke="#1b2850"/>
+    <text x="308" y="534" font-family="'JetBrains Mono',monospace" font-size="13" fill="#40ede9">SV14</text>
+    <text x="404" y="526" font-size="14" font-weight="600" fill="#eef6ff">Phạm Nữ Hương</text><text x="404" y="548" font-size="12" fill="#93a4c5">huong.pn@e.tlu.edu.vn</text>
+    <rect x="742" y="516" width="86" height="26" rx="13" fill="#b4f971" fill-opacity="0.16"/><text x="785" y="534" font-size="12" fill="#b4f971" text-anchor="middle">HỌC SINH</text>
+    <text x="900" y="534" font-size="13" fill="#bbc7e1">43TAAM · Trung cấp</text>
+    <circle cx="1116" cy="529" r="5" fill="#ff7090"/><text x="1130" y="534" font-size="13" fill="#bbc7e1">Tạm khoá</text>
+    <rect x="1266" y="516" width="66" height="28" rx="7" fill="none" stroke="#2a3766"/><text x="1299" y="535" font-size="12" fill="#93a4c5" text-anchor="middle">✏️ Sửa</text>
+    <rect x="1342" y="516" width="58" height="28" rx="7" fill="none" stroke="#b4f971" stroke-opacity="0.6"/><text x="1371" y="535" font-size="12" fill="#b4f971" text-anchor="middle">Mở</text>
+  </g>
+  <rect x="284" y="562" width="1126" height="82" fill="#090e22" rx="0"/>
+  <g stroke="#1b2850"><line x1="284" y1="562" x2="1410" y2="562"/></g>
+  <text x="308" y="596" font-family="'JetBrains Mono',monospace" font-size="12" fill="#526886">Đang hiện 1–4 / 41</text>
+  <g font-size="12" fill="#93a4c5"><rect x="1226" y="578" width="34" height="30" rx="7" fill="none" stroke="#2a3766"/><text x="1243" y="598" text-anchor="middle">‹</text>
+  <rect x="1268" y="578" width="34" height="30" rx="7" fill="#40ede9" fill-opacity="0.16" stroke="#40ede9"/><text x="1285" y="598" fill="#40ede9" text-anchor="middle">1</text>
+  <rect x="1310" y="578" width="34" height="30" rx="7" fill="none" stroke="#2a3766"/><text x="1327" y="598" text-anchor="middle">2</text>
+  <rect x="1352" y="578" width="34" height="30" rx="7" fill="none" stroke="#2a3766"/><text x="1369" y="598" text-anchor="middle">›</text></g>
+
+  <!-- ===== MODAL ===== -->
+  <rect x="252" y="64" width="1188" height="836" fill="#04060f" fill-opacity="0.72"/>
+  <rect x="470" y="150" width="560" height="600" rx="18" fill="#0f1734" stroke="#8b5cf6" stroke-opacity="0.55"/>
+  <text x="506" y="204" font-family="'Chakra Petch',sans-serif" font-size="24" font-weight="600" fill="#eef6ff">Tạo Tài Khoản Hệ Thống</text>
+  <text x="994" y="204" font-size="20" fill="#93a4c5" text-anchor="end">✕</text>
+  <line x1="506" y1="228" x2="994" y2="228" stroke="#1b2850"/>
+
+  <text x="506" y="266" font-size="14" fill="#bbc7e1">Họ và tên *</text>
+  <rect x="506" y="278" width="488" height="48" rx="10" fill="#090e22" stroke="#2a3766"/>
+  <text x="524" y="308" font-size="14" fill="#eef6ff">Đỗ Quang Vinh</text>
+
+  <text x="506" y="356" font-size="14" fill="#bbc7e1">Email định danh *</text>
+  <rect x="506" y="368" width="488" height="48" rx="10" fill="#090e22" stroke="#2a3766"/>
+  <text x="524" y="398" font-size="14" fill="#eef6ff">vinh.dq@e.tlu.edu.vn</text>
+
+  <text x="506" y="446" font-size="14" fill="#bbc7e1">Vai trò</text>
+  <rect x="506" y="458" width="240" height="48" rx="10" fill="#090e22" stroke="#2a3766"/>
+  <text x="524" y="488" font-size="14" fill="#eef6ff">Học sinh ▾</text>
+
+  <text x="754" y="446" font-size="14" fill="#bbc7e1">Trình độ</text>
+  <rect x="754" y="458" width="240" height="48" rx="10" fill="#090e22" stroke="#2a3766"/>
+  <text x="772" y="488" font-size="14" fill="#eef6ff">Sơ cấp ▾</text>
+
+  <text x="506" y="536" font-size="14" fill="#bbc7e1">Mã lớp / Đơn vị *</text>
+  <rect x="506" y="548" width="488" height="48" rx="10" fill="#090e22" stroke="#40ede9"/>
+  <text x="524" y="578" font-size="14" fill="#eef6ff">42TAAM</text>
+
+  <rect x="506" y="616" width="488" height="58" rx="10" fill="#8b5cf6" fill-opacity="0.1" stroke="#8b5cf6" stroke-opacity="0.4"/>
+  <text x="524" y="640" font-size="13" fill="#c4b5fd">Mật khẩu ban đầu: cấp ngẫu nhiên, chỉ hiện một lần</text>
+  <text x="524" y="662" font-size="12" fill="#93a4c5">không dùng chung một mật khẩu mẫu cho mọi tài khoản</text>
+
+  <rect x="506" y="692" width="150" height="44" rx="10" fill="none" stroke="#2a3766"/><text x="581" y="720" font-size="14" fill="#93a4c5" text-anchor="middle">Hủy</text>
+  <rect x="668" y="692" width="326" height="44" rx="10" fill="url(#bA)"/>
+  <text x="831" y="720" font-size="14" font-weight="600" fill="#0b0620" text-anchor="middle">Tạo tài khoản</text>
+
+  <!-- annotations -->
+  <g stroke="#ffb800" fill="#ffb800" font-family="'JetBrains Mono',monospace" font-size="11">
+    <rect x="462" y="142" width="576" height="616" rx="6" fill="none" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="1058" y="180" fill="#ffb800">① mở = overlay + Esc / nền đóng,</text>
+    <text x="1058" y="200" fill="#ffb800">   focus nhảy vào ô đầu tiên</text>
+    <text x="1058" y="240" fill="#ffb800">② email trùng → báo trong form,</text>
+    <text x="1058" y="260" fill="#ffb800">   không đóng modal</text>
+    <text x="1058" y="300" fill="#ffb800">③ xoá = xác nhận 2 bước,</text>
+    <text x="1058" y="320" fill="#ffb800">   tạm khoá thay vì xoá</text>
+    <rect x="276" y="252" width="1142" height="400" rx="6" fill="none" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="284" y="676" fill="#ffb800">④ mobile: bảng đổi thành thẻ dọc, mỗi người dùng một thẻ — không cuộn ngang</text>
+  </g>
+  <text x="284" y="832" font-size="12" fill="#526886">Nguồn: pages/admin-user-management.html · phân quyền ghi theo vai trò xem docs/permission-matrix nếu có</text>
+  <text x="1410" y="832" font-size="12" fill="#8b5cf6" text-anchor="end">SV1 · 06</text>
+</svg>

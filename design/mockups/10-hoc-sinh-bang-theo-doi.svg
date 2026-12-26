@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="'Be Vietnam Pro','Segoe UI',sans-serif">
+  <defs><linearGradient id="dG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#40ede9"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+  <rect width="1440" height="900" fill="#070a19"/>
+  <rect x="0" y="0" width="252" height="900" fill="#090e22"/><rect x="251" y="0" width="1" height="900" fill="#1b2850"/>
+  <text x="24" y="50" font-family="'Chakra Petch',sans-serif" font-size="20" fill="#eef6ff">Melod<tspan fill="#40ede9">Edu</tspan></text>
+  <text x="24" y="106" font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="2" fill="#526886">HỌC SINH</text>
+  <rect x="12" y="118" width="228" height="38" rx="9" fill="#40ede9" fill-opacity="0.12"/><rect x="12" y="118" width="3" height="38" rx="1.5" fill="#40ede9"/>
+  <text x="46" y="142" font-size="15" font-weight="600" fill="#40ede9">Bảng theo dõi</text>
+  <g font-size="15" fill="#526886"><text x="46" y="184">Phòng đàn</text><text x="46" y="226">Luyện nghe</text><text x="46" y="268">Thư viện nhạc</text><text x="46" y="334">Hồ sơ</text><text x="46" y="376">Thông báo</text><text x="46" y="418">Cài đặt</text></g>
+  <rect x="252" y="0" width="1188" height="64" fill="#0b1226"/><rect x="252" y="63" width="1188" height="1" fill="#1b2850"/>
+  <text x="284" y="39" font-size="14" fill="#93a4c5">Trang chủ / Học sinh / <tspan fill="#eef6ff">Bảng theo dõi</tspan></text>
+  <circle cx="1300" cy="32" r="16" fill="#0f1734" stroke="#2a3766"/><text x="1300" y="37" font-size="13" fill="#93a4c5" text-anchor="middle">◐</text>
+  <rect x="1336" y="14" width="74" height="36" rx="18" fill="#0f1734" stroke="#2a3766"/><text x="1373" y="37" font-size="12" fill="#eef6ff" text-anchor="middle">LM</text>
+
+  <text x="284" y="104" font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="2" fill="#40ede9">⚡ STUDENT COMMAND DECK // DASHBOARD</text>
+  <text x="284" y="142" font-family="'Chakra Petch',sans-serif" font-size="32" font-weight="700" fill="#eef6ff">Xin chào Học viên!</text>
+  <text x="284" y="170" font-size="14" fill="#93a4c5">Tiến độ của bạn cập nhật từ chính các phiên luyện tập, không phải số mẫu.</text>
+
+  <!-- 4 stats -->
+  <g>
+    <rect x="284" y="196" width="272" height="128" rx="14" fill="#090e22" stroke="#1b2850"/>
+    <text x="308" y="228" font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="1.5" fill="#93a4c5">ĐIỂM KINH NGHIỆM (XP)</text>
+    <text x="308" y="280" font-family="'Chakra Petch',sans-serif" font-size="38" font-weight="700" fill="#40ede9">1.240</text>
+    <text x="308" y="306" font-size="12" fill="#b4f971">+180 trong 7 ngày</text>
+    <rect x="440" y="272" width="92" height="8" rx="4" fill="#141d3f"/><rect x="440" y="272" width="58" height="8" rx="4" fill="url(#dG)"/>
+
+    <rect x="572" y="196" width="272" height="128" rx="14" fill="#090e22" stroke="#1b2850"/>
+    <text x="596" y="228" font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="1.5" fill="#93a4c5">ĐỘ CHÍNH XÁC CAO ĐỘ</text>
+    <circle cx="668" cy="272" r="34" fill="none" stroke="#141d3f" stroke-width="9"/>
+    <circle cx="668" cy="272" r="34" fill="none" stroke="#ff71bc" stroke-width="9" stroke-dasharray="170 214" transform="rotate(-90 668 272)" stroke-linecap="round"/>
+    <text x="668" y="278" font-family="'Chakra Petch',sans-serif" font-size="17" font-weight="700" fill="#ff71bc" text-anchor="middle">79%</text>
+    <text x="722" y="262" font-size="12" fill="#bbc7e1">24/55 nốt</text>
+    <text x="722" y="284" font-size="12" fill="#526886">đúng cao độ</text>
+
+    <rect x="860" y="196" width="272" height="128" rx="14" fill="#090e22" stroke="#1b2850"/>
+    <text x="884" y="228" font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="1.5" fill="#93a4c5">ĐỘ ỔN ĐỊNH GÕ NHỊP</text>
+    <text x="884" y="280" font-family="'Chakra Petch',sans-serif" font-size="38" font-weight="700" fill="#b4f971">72%</text>
+    <g stroke="#b4f971" stroke-width="2" fill="none" opacity="0.8"><path d="M1000 286 L1016 262 L1032 278 L1048 244 L1064 268 L1080 252 L1096 272 L1112 240"/></g>
+    <text x="884" y="306" font-size="12" fill="#526886">độ lệch trung bình 62 ms</text>
+
+    <rect x="1148" y="196" width="262" height="128" rx="14" fill="#090e22" stroke="#1b2850"/>
+    <text x="1172" y="228" font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="1.5" fill="#93a4c5">BÀI TẬP NGHE ĐÃ NỘP</text>
+    <text x="1172" y="280" font-family="'Chakra Petch',sans-serif" font-size="38" font-weight="700" fill="#ffb800">3</text>
+    <text x="1210" y="280" font-size="16" fill="#526886">/ 5 được giao</text>
+    <rect x="1172" y="296" width="214" height="8" rx="4" fill="#141d3f"/><rect x="1172" y="296" width="128" height="8" rx="4" fill="#ffb800"/>
+  </g>
+
+  <!-- chart -->
+  <rect x="284" y="348" width="700" height="290" rx="14" fill="#090e22" stroke="#1b2850"/>
+  <text x="312" y="386" font-family="'Chakra Petch',sans-serif" font-size="20" font-weight="600" fill="#eef6ff">Tiến độ 7 buổi gần nhất</text>
+  <g font-family="'JetBrains Mono',monospace" font-size="11" fill="#526886"><text x="312" y="418">100%</text><text x="312" y="482">50%</text><text x="312" y="546">0%</text></g>
+  <g stroke="#14233f"><line x1="360" y1="414" x2="956" y2="414"/><line x1="360" y1="478" x2="956" y2="478"/><line x1="360" y1="542" x2="956" y2="542"/></g>
+  <g fill="#40ede9" opacity="0.85">
+    <rect x="376" y="470" width="34" height="72" rx="5"/><rect x="456" y="452" width="34" height="90" rx="5"/><rect x="536" y="486" width="34" height="56" rx="5"/>
+    <rect x="616" y="436" width="34" height="106" rx="5"/><rect x="696" y="462" width="34" height="80" rx="5"/><rect x="776" y="424" width="34" height="118" rx="5"/><rect x="856" y="446" width="34" height="96" rx="5"/>
+  </g>
+  <path d="M393 496 L473 470 L553 508 L633 452 L713 480 L793 440 L873 466" stroke="#ff71bc" stroke-width="2.5" fill="none"/>
+  <g fill="#ff71bc"><circle cx="393" cy="496" r="4"/><circle cx="473" cy="470" r="4"/><circle cx="553" cy="508" r="4"/><circle cx="633" cy="452" r="4"/><circle cx="713" cy="480" r="4"/><circle cx="793" cy="440" r="4"/><circle cx="873" cy="466" r="4"/></g>
+  <g font-size="11" fill="#526886" text-anchor="middle"><text x="393" y="566">T2</text><text x="473" y="566">T3</text><text x="553" y="566">T4</text><text x="633" y="566">T5</text><text x="713" y="566">T6</text><text x="793" y="566">T7</text><text x="873" y="566">CN</text></g>
+  <text x="956" y="386" font-family="'JetBrains Mono',monospace" font-size="11" text-anchor="end"><tspan fill="#40ede9">■</tspan> cao độ   <tspan fill="#ff71bc">—</tspan> nhịp</text>
+  <text x="312" y="606" font-size="12" fill="#526886">canvas vẽ từ practiceLogs · nếu mảng rỗng thì hiện state-box "Chưa có phiên luyện"</text>
+
+  <!-- results -->
+  <rect x="1008" y="348" width="402" height="290" rx="14" fill="#090e22" stroke="#1b2850"/>
+  <text x="1032" y="384" font-family="'Chakra Petch',sans-serif" font-size="18" font-weight="600" fill="#eef6ff">✅ Kết Quả &amp; Nhận Xét Của Giáo Viên</text>
+  <rect x="1032" y="400" width="354" height="76" rx="10" fill="#0f1734" stroke="#1b2850"/>
+  <text x="1048" y="426" font-size="13" font-weight="600" fill="#eef6ff">Luyện nghe quãng · 15/12</text>
+  <text x="1370" y="426" font-family="'Chakra Petch',sans-serif" font-size="18" font-weight="700" fill="#b4f971" text-anchor="end">9.0</text>
+  <text x="1048" y="450" font-size="12" fill="#93a4c5">Nhịp ổn, luyện thêm quãng 4.</text>
+  <text x="1048" y="468" font-size="11" fill="#526886">GV Trần Thị Mai · đã nghiệm thu</text>
+  <rect x="1032" y="488" width="354" height="76" rx="10" fill="#0f1734" stroke="#ffb800" stroke-opacity="0.45"/>
+  <text x="1048" y="514" font-size="13" font-weight="600" fill="#eef6ff">Gõ nhịp 4/4 · 12/12</text>
+  <text x="1370" y="514" font-family="'Chakra Petch',sans-serif" font-size="18" font-weight="700" fill="#ffb800" text-anchor="end">6.5</text>
+  <text x="1048" y="538" font-size="12" fill="#93a4c5">Nhanh dần ở phách 4 — nộp lại.</text>
+  <text x="1048" y="556" font-family="'JetBrains Mono',monospace" font-size="11" fill="#ffb800">CẦN NỘP LẠI · còn 2 ngày</text>
+  <rect x="1032" y="576" width="354" height="46" rx="10" fill="none" stroke="#2a3766" stroke-dasharray="6 5"/>
+  <text x="1209" y="604" font-size="12" fill="#526886" text-anchor="middle">Chưa có nhận xét nào cho tuần này</text>
+
+  <!-- quick actions -->
+  <rect x="284" y="660" width="1126" height="128" rx="14" fill="#090e22" stroke="#1b2850"/>
+  <text x="312" y="698" font-family="'Chakra Petch',sans-serif" font-size="19" font-weight="600" fill="#eef6ff">Bài tập được giao</text>
+  <rect x="1180" y="676" width="230" height="40" rx="9" fill="url(#dG)"/><text x="1295" y="701" font-size="14" font-weight="600" fill="#04121a" text-anchor="middle">Tiếp tục luyện →</text>
+  <text x="1172" y="701" font-size="13" fill="#93a4c5" text-anchor="end">Xem tất cả</text>
+  <g font-size="14">
+    <rect x="312" y="716" width="360" height="50" rx="10" fill="#0f1734" stroke="#1b2850"/>
+    <rect x="328" y="730" width="22" height="22" rx="6" fill="none" stroke="#40ede9"/><text x="339" y="746" font-size="12" fill="#40ede9" text-anchor="middle">✓</text>
+    <text x="366" y="742" fill="#eef6ff">Đàn 8 nốt C–C</text><text x="590" y="742" font-size="12" fill="#b4f971" text-anchor="end">hoàn thành</text>
+    <rect x="690" y="716" width="360" height="50" rx="10" fill="#0f1734" stroke="#1b2850"/>
+    <rect x="706" y="730" width="22" height="22" rx="6" fill="none" stroke="#2a3766"/>
+    <text x="744" y="742" fill="#eef6ff">Nộp bài luyện nghe</text><text x="1024" y="742" font-size="12" fill="#ffb800" text-anchor="end">còn 1</text>
+    <rect x="1068" y="716" width="342" height="50" rx="10" fill="#0f1734" stroke="#1b2850"/>
+    <rect x="1084" y="730" width="22" height="22" rx="6" fill="none" stroke="#2a3766"/>
+    <text x="1122" y="742" fill="#eef6ff">Đọc thẻ nhạc lý A4</text><text x="1394" y="742" font-size="12" fill="#93a4c5" text-anchor="end">chưa mở</text>
+  </g>
+
+  <g stroke="#ffb800" fill="#ffb800" font-family="'JetBrains Mono',monospace" font-size="11">
+    <rect x="276" y="188" width="1142" height="144" rx="6" fill="none" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="276" y="182" fill="#ffb800">① 4 thẻ số phải đọc từ dữ liệu thật — giá trị cứng 2.840 / 91% / 88% là lỗi cần bỏ</text>
+    <rect x="276" y="340" width="716" height="306" rx="6" fill="none" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="276" y="656" fill="#ffb800">② rỗng vs có dữ liệu cùng một khung, không đổi layout</text>
+  </g>
+  <text x="1410" y="832" font-size="12" fill="#40ede9" text-anchor="end">SV1 · 10 · màn hình 4</text>
+</svg>

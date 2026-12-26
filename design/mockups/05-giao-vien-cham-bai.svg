@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="'Be Vietnam Pro','Segoe UI',sans-serif">
+  <defs><linearGradient id="bT" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#40ede9"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+  <rect width="1440" height="900" fill="#070a19"/>
+  <rect x="0" y="0" width="252" height="900" fill="#090e22"/><rect x="251" y="0" width="1" height="900" fill="#1b2850"/>
+  <text x="24" y="50" font-family="'Chakra Petch',sans-serif" font-size="20" fill="#eef6ff">Melod<tspan fill="#40ede9">Edu</tspan></text>
+  <text x="24" y="106" font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="2" fill="#526886">GIÁO VIÊN</text>
+  <g font-size="15" fill="#526886">
+    <text x="46" y="142">Bảng điều khiển</text><text x="46" y="226">Quản lý bản nhạc</text><text x="46" y="268">Quản lý lý thuyết</text><text x="46" y="310">Phân tích lớp</text>
+    <text x="46" y="376">Hồ sơ</text><text x="46" y="418">Thông báo</text><text x="46" y="460">Cài đặt</text>
+  </g>
+  <rect x="12" y="160" width="228" height="38" rx="9" fill="#ff71bc" fill-opacity="0.14"/><rect x="12" y="160" width="3" height="38" rx="1.5" fill="#ff71bc"/>
+  <text x="46" y="184" font-size="15" font-weight="600" fill="#ff71bc">Chấm điểm &amp; phản hồi</text>
+  <rect x="252" y="0" width="1188" height="64" fill="#0b1226"/><rect x="252" y="63" width="1188" height="1" fill="#1b2850"/>
+  <text x="284" y="39" font-size="14" fill="#93a4c5">Trang chủ / Giáo viên / <tspan fill="#eef6ff">Chấm điểm</tspan></text>
+  <circle cx="1300" cy="32" r="16" fill="#0f1734" stroke="#2a3766"/><text x="1300" y="37" font-size="13" fill="#93a4c5" text-anchor="middle">◐</text>
+  <rect x="1336" y="14" width="74" height="36" rx="18" fill="#0f1734" stroke="#2a3766"/><text x="1373" y="37" font-size="12" fill="#eef6ff" text-anchor="middle">NT</text>
+
+  <text x="284" y="104" font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="2" fill="#ff71bc">GIÁO VIÊN · CHẤM BÀI NGHE</text>
+  <text x="284" y="140" font-family="'Chakra Petch',sans-serif" font-size="30" font-weight="700" fill="#eef6ff">Chấm Điểm &amp; Phản Hồi Bài Tập Nghe Học Sinh</text>
+
+  <!-- ===== LEFT: submission queue ===== -->
+  <rect x="284" y="172" width="420" height="640" rx="14" fill="#090e22" stroke="#1b2850"/>
+  <text x="312" y="208" font-family="'Chakra Petch',sans-serif" font-size="19" font-weight="600" fill="#eef6ff">Bài chờ chấm</text>
+  <rect x="556" y="188" width="120" height="30" rx="15" fill="#ffb800" fill-opacity="0.16"/><text x="616" y="208" font-size="12" fill="#ffb800" text-anchor="middle">7 chưa chấm</text>
+  <rect x="312" y="228" width="364" height="38" rx="9" fill="#0f1734" stroke="#2a3766"/>
+  <text x="328" y="252" font-size="13" fill="#526886">Lọc theo lớp ▾ 42TAAM</text>
+  <text x="660" y="252" font-size="13" fill="#40ede9" text-anchor="end">Sắp xếp</text>
+  <g>
+    <rect x="312" y="282" width="364" height="76" rx="10" fill="#40ede9" fill-opacity="0.1" stroke="#40ede9" stroke-opacity="0.5"/>
+    <circle cx="344" cy="312" r="16" fill="url(#bT)"/><text x="344" y="317" font-size="11" font-weight="700" fill="#04121a" text-anchor="middle">LM</text>
+    <text x="372" y="308" font-size="14" font-weight="600" fill="#eef6ff">Lê Hoàng Minh</text>
+    <text x="372" y="330" font-size="12" fill="#93a4c5">15/12 21:04 · tự nhận 7.0</text>
+    <rect x="372" y="338" width="86" height="16" rx="8" fill="#ff7090" fill-opacity="0.2"/><text x="380" y="350" font-size="10" fill="#ff7090">CẦN TRẢ VỀ</text>
+
+    <rect x="312" y="370" width="364" height="76" rx="10" fill="#0f1734" stroke="#1b2850"/>
+    <circle cx="344" cy="400" r="16" fill="#1b2850"/><text x="344" y="405" font-size="11" font-weight="700" fill="#bbc7e1" text-anchor="middle">TA</text>
+    <text x="372" y="396" font-size="14" font-weight="600" fill="#eef6ff">Trần Anh Khoa</text>
+    <text x="372" y="418" font-size="12" fill="#93a4c5">15/12 19:40 · tự nhận 8.5</text>
+    <rect x="372" y="426" width="72" height="16" rx="8" fill="#ffb800" fill-opacity="0.2"/><text x="380" y="438" font-size="10" fill="#ffb800">CHỜ CHẤM</text>
+
+    <rect x="312" y="458" width="364" height="76" rx="10" fill="#0f1734" stroke="#1b2850"/>
+    <circle cx="344" cy="488" r="16" fill="#1b2850"/><text x="344" y="493" font-size="11" font-weight="700" fill="#bbc7e1" text-anchor="middle">PN</text>
+    <text x="372" y="484" font-size="14" font-weight="600" fill="#eef6ff">Phạm Nữ Hương</text>
+    <text x="372" y="506" font-size="12" fill="#93a4c5">14/12 22:15 · tự nhận 9.0</text>
+    <rect x="372" y="514" width="94" height="16" rx="8" fill="#b4f971" fill-opacity="0.2"/><text x="380" y="526" font-size="10" fill="#b4f971">ĐÃ NGHIỆM THU</text>
+
+    <rect x="312" y="546" width="364" height="76" rx="10" fill="#0f1734" stroke="#1b2850"/>
+    <circle cx="344" cy="576" r="16" fill="#1b2850"/><text x="344" y="581" font-size="11" font-weight="700" fill="#bbc7e1" text-anchor="middle">ĐQ</text>
+    <text x="372" y="572" font-size="14" font-weight="600" fill="#eef6ff">Đỗ Quang Vinh</text>
+    <text x="372" y="594" font-size="12" fill="#93a4c5">14/12 18:02 · không ghi chú</text>
+    <rect x="372" y="602" width="118" height="16" rx="8" fill="#ff7090" fill-opacity="0.2"/><text x="380" y="614" font-size="10" fill="#ff7090">THIẾU DỮ LIỆU</text>
+  </g>
+  <text x="312" y="662" font-family="'JetBrains Mono',monospace" font-size="11" fill="#526886">phân trang 1 / 4 · 12 học viên / lớp</text>
+  <rect x="312" y="686" width="364" height="100" rx="10" fill="none" stroke="#2a3766" stroke-dasharray="6 5"/>
+  <text x="494" y="726" font-size="13" fill="#526886" text-anchor="middle">Trạng thái rỗng khi lọc ra 0 bài</text>
+  <text x="494" y="752" font-size="13" fill="#40ede9" text-anchor="middle">Xóa bộ lọc</text>
+  <text x="494" y="774" font-size="11" fill="#526886">không để bảng trắng</text>
+
+  <!-- ===== RIGHT: grading form ===== -->
+  <rect x="728" y="172" width="682" height="640" rx="14" fill="#090e22" stroke="#1b2850"/>
+  <text x="760" y="212" font-family="'Chakra Petch',sans-serif" font-size="22" font-weight="600" fill="#eef6ff">Chấm Điểm Bài Nộp</text>
+  <text x="760" y="240" font-size="13" fill="#93a4c5">Lê Hoàng Minh · 42TAAM · bài luyện nghe 15/12</text>
+
+  <rect x="760" y="262" width="618" height="1" fill="#1b2850"/>
+
+  <text x="760" y="304" font-size="14" fill="#bbc7e1">Điểm tổng kết (0 - 10) *</text>
+  <rect x="760" y="316" width="110" height="56" rx="10" fill="#0f1734" stroke="#40ede9"/>
+  <text x="815" y="352" font-family="'Chakra Petch',sans-serif" font-size="26" font-weight="700" fill="#40ede9" text-anchor="middle">6.5</text>
+  <rect x="886" y="332" width="430" height="8" rx="4" fill="#141d3f"/>
+  <rect x="886" y="332" width="280" height="8" rx="4" fill="url(#bT)"/>
+  <circle cx="1166" cy="336" r="10" fill="#eef6ff"/>
+  <g font-family="'JetBrains Mono',monospace" font-size="11" fill="#526886">
+    <text x="886" y="364">0</text><text x="993" y="364">2.5</text><text x="1100" y="364">5</text><text x="1206" y="364">7.5</text><text x="1310" y="364">10</text>
+  </g>
+  <text x="760" y="396" font-size="12" fill="#ff7090" visibility="hidden">-</text>
+  <text x="760" y="396" font-size="12" fill="#526886">Ngoài 0–10 → chặn lưu, báo ngay dưới ô.</text>
+
+  <text x="760" y="440" font-size="14" fill="#bbc7e1">Quyết định nghiệm thu</text>
+  <rect x="760" y="452" width="200" height="44" rx="9" fill="#b4f971" fill-opacity="0.16" stroke="#b4f971"/>
+  <text x="860" y="479" font-size="14" font-weight="600" fill="#b4f971" text-anchor="middle">Đạt · đóng bài</text>
+  <rect x="972" y="452" width="200" height="44" rx="9" fill="none" stroke="#2a3766"/>
+  <text x="1072" y="479" font-size="14" fill="#93a4c5" text-anchor="middle">Chưa đạt · trả về</text>
+  <rect x="1184" y="452" width="194" height="44" rx="9" fill="none" stroke="#2a3766"/>
+  <text x="1281" y="479" font-size="14" fill="#93a4c5" text-anchor="middle">Chờ nộp lại</text>
+
+  <text x="760" y="536" font-size="14" fill="#bbc7e1">Nhận xét cao độ &amp; nhịp điệu của giáo viên *</text>
+  <rect x="760" y="548" width="618" height="120" rx="10" fill="#0f1734" stroke="#2a3766"/>
+  <text x="778" y="578" font-size="14" fill="#eef6ff">Nghe đúng 4/5 quãng, lẫn quãng 2 và quãng 3 ở nốt thứ ba.</text>
+  <text x="778" y="604" font-size="14" fill="#eef6ff">Gõ nhịp nhanh dần về cuối — luyện với máy đếm 90 BPM.</text>
+  <text x="778" y="650" font-family="'JetBrains Mono',monospace" font-size="11" fill="#526886">142 / 500</text>
+
+  <rect x="760" y="684" width="220" height="40" rx="9" fill="#8b5cf6" fill-opacity="0.16" stroke="#8b5cf6"/>
+  <text x="870" y="709" font-size="13" fill="#c4b5fd" text-anchor="middle">Dùng và chỉnh sửa</text>
+  <rect x="992" y="684" width="120" height="40" rx="9" fill="none" stroke="#2a3766"/><text x="1052" y="709" font-size="13" fill="#93a4c5" text-anchor="middle">Bỏ qua</text>
+  <rect x="1124" y="684" width="100" height="40" rx="9" fill="none" stroke="#2a3766"/><text x="1174" y="709" font-size="13" fill="#93a4c5" text-anchor="middle">Đóng</text>
+
+  <rect x="760" y="742" width="290" height="52" rx="10" fill="url(#bT)"/>
+  <text x="905" y="774" font-size="16" font-weight="600" fill="#04121a" text-anchor="middle">✅ Lưu Điểm &amp; Gửi Phản Hồi</text>
+  <text x="1072" y="774" font-size="12" fill="#526886">→ học sinh nhận thông báo +</text>
+  <text x="1072" y="790" font-size="12" fill="#526886">bài chuyển trạng thái trong lịch sử</text>
+
+  <g stroke="#ffb800" fill="#ffb800" font-family="'JetBrains Mono',monospace" font-size="11">
+    <rect x="752" y="296" width="634" height="108" rx="6" fill="none" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="752" y="290" fill="#ffb800">① nhập tay và thanh trượt luôn khớp nhau</text>
+    <rect x="752" y="540" width="634" height="136" rx="6" fill="none" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="752" y="692" fill="#ffb800">② ô trống khi lưu → tiêu đề đổi màu danger, con trỏ nhảy tới</text>
+    <rect x="304" y="274" width="380" height="356" rx="6" fill="none" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="304" y="646" fill="#ffb800">③ chọn bài = nạp form bên phải, giữ bài đang soạn</text>
+  </g>
+  <text x="1410" y="832" font-size="12" fill="#ff71bc" text-anchor="end">SV1 · 05</text>
+</svg>
