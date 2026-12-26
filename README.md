@@ -5,7 +5,7 @@
 > **Hệ thống hỗ trợ giảng dạy và học tập môn Âm nhạc** mang phong cách thiết kế **Viễn tưởng Tương lai Nhạc Điện tử (Sci-Fi Futuristic Electronic Music / Cyber-Synth Holographic HUD)**.
 
 
-[Danh sách màn hình](docs/screen-list.md) · [Phân công nhóm](docs/team-assignment.md) · [Báo cáo sử dụng AI](docs/ai-usage-report.md)
+[Danh sách màn hình](docs/screen-list.md) · [Phân công nhóm](docs/team-assignment.md) · [Báo cáo sử dụng AI](docs/ai-usage-report.md) · [Thiết kế Canva (UI/UX & Mockups)](https://canva.link/7nj7ifaoifuihva)
 
 ## 1. Điểm nhấn kiến trúc & Giao diện
 - **Phong cách thẩm mỹ Cyber-Synth 2099**: Giao diện HUD không gian lượng tử với tông màu Obsidian Void, Neon Cyan (`#00f5ff`), Magenta (`#ff00aa`), Volt Lime (`#a8ff00`), font chữ tương lai hỗ trợ đầy đủ tiếng Việt (`Chakra Petch`, `Be Vietnam Pro`, `JetBrains Mono`) kèm chuyển đổi **Dark / Light Mode**.

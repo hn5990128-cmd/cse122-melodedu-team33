@@ -1,7 +1,7 @@
 MelodEdu 2099 — Cyber-Synth Design System Reference
 Theme: Futuristic Electronic Music / Holographic HUD
 
-Figma / Canva: (dien link chia se vao day - File -> Share -> Copy link)
+Figma / Canva: https://canva.link/7nj7ifaoifuihva
 
 ----------------------------------------------------------------
 MAU SAC - do truc tiep tu bien CSS trong css/style.css
