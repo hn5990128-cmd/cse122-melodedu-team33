@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="'Be Vietnam Pro','Segoe UI',sans-serif">
+  <defs><linearGradient id="lG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#40ede9"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+  <rect width="1440" height="900" fill="#070a19"/>
+  <rect x="0" y="0" width="252" height="900" fill="#090e22"/><rect x="251" y="0" width="1" height="900" fill="#1b2850"/>
+  <text x="24" y="50" font-family="'Chakra Petch',sans-serif" font-size="20" fill="#eef6ff">Melod<tspan fill="#40ede9">Edu</tspan></text>
+  <text x="24" y="106" font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="2" fill="#526886">HỌC SINH</text>
+  <g font-size="15" fill="#526886"><text x="46" y="142">Bảng theo dõi</text><text x="46" y="184">Phòng đàn</text><text x="46" y="226">Luyện nghe</text><text x="46" y="334">Hồ sơ</text><text x="46" y="376">Thông báo</text><text x="46" y="418">Cài đặt</text></g>
+  <rect x="12" y="244" width="228" height="38" rx="9" fill="#40ede9" fill-opacity="0.12"/><rect x="12" y="244" width="3" height="38" rx="1.5" fill="#40ede9"/>
+  <text x="46" y="268" font-size="15" font-weight="600" fill="#40ede9">Thư viện nhạc</text>
+  <rect x="252" y="0" width="1188" height="64" fill="#0b1226"/><rect x="252" y="63" width="1188" height="1" fill="#1b2850"/>
+  <text x="284" y="39" font-size="14" fill="#93a4c5">Trang chủ / Học sinh / <tspan fill="#eef6ff">Thư viện nhạc</tspan></text>
+  <rect x="1180" y="16" width="180" height="32" rx="8" fill="#0f1734" stroke="#2a3766"/><text x="1270" y="37" font-size="13" fill="#93a4c5" text-anchor="middle">⏹ Tắt âm đang phát</text>
+  <circle cx="1392" cy="32" r="16" fill="#0f1734" stroke="#2a3766"/><text x="1392" y="37" font-size="13" fill="#93a4c5" text-anchor="middle">◐</text>
+
+  <text x="284" y="104" font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="2" fill="#b4f971">HỌC SINH · CHỈ ĐỌC + CHUYỂN SANG PHÒNG ĐÀN</text>
+  <text x="284" y="142" font-family="'Chakra Petch',sans-serif" font-size="30" font-weight="700" fill="#eef6ff">Thư Viện Bài Hát &amp; Bản Nhạc Số Synthesizer</text>
+
+  <!-- filters -->
+  <rect x="284" y="172" width="1126" height="112" rx="14" fill="#090e22" stroke="#1b2850"/>
+  <rect x="312" y="196" width="330" height="40" rx="9" fill="#0f1734" stroke="#2a3766"/>
+  <text x="330" y="221" font-size="13" fill="#526886">Tìm theo tên bài…</text>
+  <rect x="660" y="196" width="200" height="40" rx="9" fill="#0f1734" stroke="#2a3766"/>
+  <text x="678" y="221" font-size="13" fill="#93a4c5">Tất cả thể loại ▾</text>
+  <rect x="878" y="196" width="180" height="40" rx="9" fill="#0f1734" stroke="#2a3766"/>
+  <text x="896" y="221" font-size="13" fill="#93a4c5">Mọi độ khó ▾</text>
+  <g font-size="12" fill="#93a4c5"><rect x="1064" y="196" width="86" height="40" rx="20" fill="none" stroke="#2a3766"/><text x="1107" y="221" text-anchor="middle">Cơ bản</text>
+  <rect x="1158" y="196" width="98" height="40" rx="20" fill="none" stroke="#2a3766"/><text x="1207" y="221" text-anchor="middle">Trung bình</text>
+  <rect x="1264" y="196" width="86" height="40" rx="20" fill="#40ede9" fill-opacity="0.16" stroke="#40ede9"/><text x="1307" y="221" fill="#40ede9" text-anchor="middle">Nâng cao</text></g>
+  <text x="312" y="264" font-family="'JetBrains Mono',monospace" font-size="12" fill="#93a4c5">6 kết quả  ·  <tspan fill="#40ede9">Đặt lại bộ lọc</tspan></text>
+  <text x="1386" y="264" font-family="'JetBrains Mono',monospace" font-size="12" fill="#526886" text-anchor="end">lọc chạy trên client, không gọi lại API</text>
+
+  <!-- grid -->
+  <g>
+    <rect x="284" y="308" width="272" height="196" rx="14" fill="#090e22" stroke="#1b2850"/>
+    <rect x="300" y="324" width="240" height="66" rx="10" fill="url(#lG)" fill-opacity="0.22" stroke="#40ede9" stroke-opacity="0.4"/>
+    <path d="M312 358 Q332 330 352 358 T392 358 T432 358 T472 358 T512 358 T532 358" stroke="#40ede9" stroke-width="1.8" fill="none"/>
+    <text x="316" y="418" font-size="16" font-weight="600" fill="#eef6ff">Grid Runner</text>
+    <text x="316" y="442" font-size="12" fill="#93a4c5">Electro · 128 BPM · D dorian</text>
+    <rect x="316" y="452" width="86" height="24" rx="12" fill="#ff7090" fill-opacity="0.18"/><text x="359" y="469" font-size="11" fill="#ff7090" text-anchor="middle">NÂNG CAO</text>
+    <rect x="412" y="452" width="66" height="24" rx="12" fill="#0f1734" stroke="#2a3766"/><text x="445" y="469" font-size="11" fill="#93a4c5" text-anchor="middle">1:58</text>
+    <rect x="316" y="480" width="112" height="0" fill="none"/>
+    <text x="316" y="494" font-size="13" fill="#40ede9">▶ Nghe thử</text>
+    <text x="556" y="494" font-size="13" fill="#b4f971" text-anchor="end">Đàn theo →</text>
+
+    <rect x="572" y="308" width="272" height="196" rx="14" fill="#090e22" stroke="#40ede9" stroke-opacity="0.55"/>
+    <rect x="588" y="324" width="240" height="66" rx="10" fill="#8b5cf6" fill-opacity="0.2" stroke="#8b5cf6" stroke-opacity="0.5"/>
+    <path d="M600 358 Q624 322 648 358 T696 358 T744 358 T792 358 T816 358" stroke="#c4b5fd" stroke-width="1.8" fill="none"/>
+    <text x="604" y="418" font-size="16" font-weight="600" fill="#eef6ff">Pulse Cathedral</text>
+    <text x="604" y="442" font-size="12" fill="#93a4c5">Ambient · 74 BPM · F lydian</text>
+    <rect x="604" y="452" width="86" height="24" rx="12" fill="#ff7090" fill-opacity="0.18"/><text x="647" y="469" font-size="11" fill="#ff7090" text-anchor="middle">NÂNG CAO</text>
+    <rect x="700" y="452" width="66" height="24" rx="12" fill="#0f1734" stroke="#2a3766"/><text x="733" y="469" font-size="11" fill="#93a4c5" text-anchor="middle">3:12</text>
+    <rect x="604" y="478" width="112" height="30" rx="8" fill="url(#lG)"/><text x="660" y="498" font-size="12" font-weight="600" fill="#04121a" text-anchor="middle">⏸ Đang phát</text>
+    <text x="844" y="498" font-size="13" fill="#b4f971" text-anchor="end">Đàn theo →</text>
+
+    <rect x="860" y="308" width="272" height="196" rx="14" fill="#090e22" stroke="#1b2850"/>
+    <rect x="876" y="324" width="240" height="66" rx="10" fill="#b4f971" fill-opacity="0.16" stroke="#b4f971" stroke-opacity="0.4"/>
+    <path d="M888 358 Q908 338 928 358 T968 358 T1008 358 T1048 358 T1088 358 T1104 358" stroke="#b4f971" stroke-width="1.8" fill="none"/>
+    <text x="892" y="418" font-size="16" font-weight="600" fill="#eef6ff">Neon Drift</text>
+    <text x="892" y="442" font-size="12" fill="#93a4c5">Synthwave · 112 BPM · A minor</text>
+    <rect x="892" y="452" width="86" height="24" rx="12" fill="#ff7090" fill-opacity="0.18"/><text x="935" y="469" font-size="11" fill="#ff7090" text-anchor="middle">NÂNG CAO</text>
+    <rect x="988" y="452" width="66" height="24" rx="12" fill="#0f1734" stroke="#2a3766"/><text x="1021" y="469" font-size="11" fill="#93a4c5" text-anchor="middle">2:40</text>
+    <text x="892" y="498" font-size="13" fill="#40ede9">▶ Nghe thử</text>
+    <text x="1132" y="498" font-size="13" fill="#b4f971" text-anchor="end">Đàn theo →</text>
+
+    <rect x="1148" y="308" width="262" height="196" rx="14" fill="#090e22" stroke="#1b2850"/>
+    <rect x="1164" y="324" width="230" height="66" rx="10" fill="#ffb800" fill-opacity="0.14" stroke="#ffb800" stroke-opacity="0.4"/>
+    <text x="1180" y="366" font-family="'JetBrains Mono',monospace" font-size="12" fill="#ffb800">440 Hz · sine</text>
+    <text x="1180" y="418" font-size="16" font-weight="600" fill="#eef6ff">A4 Drill</text>
+    <text x="1180" y="442" font-size="12" fill="#93a4c5">Tuning · 90 BPM · A</text>
+    <rect x="1180" y="452" width="86" height="24" rx="12" fill="#ff7090" fill-opacity="0.18"/><text x="1223" y="469" font-size="11" fill="#ff7090" text-anchor="middle">NÂNG CAO</text>
+    <text x="1180" y="498" font-size="13" fill="#40ede9">▶ Nghe thử</text>
+
+    <rect x="284" y="520" width="272" height="196" rx="14" fill="#090e22" stroke="#1b2850"/>
+    <rect x="300" y="536" width="240" height="66" rx="10" fill="#40ede9" fill-opacity="0.14" stroke="#40ede9" stroke-opacity="0.35"/>
+    <rect x="572" y="520" width="272" height="196" rx="14" fill="#090e22" stroke="#1b2850"/>
+    <rect x="588" y="536" width="240" height="66" rx="10" fill="#ff71bc" fill-opacity="0.14" stroke="#ff71bc" stroke-opacity="0.35"/>
+    <rect x="860" y="520" width="272" height="196" rx="14" fill="#090e22" stroke="#1b2850"/>
+    <rect x="876" y="536" width="240" height="66" rx="10" fill="#b4f971" fill-opacity="0.14" stroke="#b4f971" stroke-opacity="0.35"/>
+    <text x="316" y="630" font-size="16" font-weight="600" fill="#eef6ff">Skyline Sequence</text>
+    <text x="604" y="630" font-size="16" font-weight="600" fill="#eef6ff">Ion Bloom</text>
+    <text x="892" y="630" font-size="16" font-weight="600" fill="#eef6ff">Vector Waltz</text>
+    <g font-size="12" fill="#93a4c5"><text x="316" y="654">Techno · 140 BPM</text><text x="604" y="654">IDM · 118 BPM</text><text x="892" y="654">Electro · 96 BPM</text></g>
+    <g font-size="13" fill="#40ede9"><text x="316" y="700">▶ Nghe thử</text><text x="604" y="700">▶ Nghe thử</text><text x="892" y="700">▶ Nghe thử</text></g>
+    <g font-size="13" fill="#b4f971"><text x="540" y="700" text-anchor="end">Đàn theo →</text><text x="828" y="700" text-anchor="end">Đàn theo →</text><text x="1116" y="700" text-anchor="end">Đàn theo →</text></g>
+    <g fill="#ff7090" fill-opacity="0.18"><rect x="316" y="664" width="86" height="24" rx="12"/><rect x="604" y="664" width="86" height="24" rx="12"/><rect x="892" y="664" width="86" height="24" rx="12"/></g>
+    <g font-size="11" fill="#ff7090"><text x="359" y="681" text-anchor="middle">NÂNG CAO</text><text x="647" y="681" text-anchor="middle">NÂNG CAO</text><text x="935" y="681" text-anchor="middle">NÂNG CAO</text></g>
+
+    <rect x="1148" y="520" width="262" height="196" rx="14" fill="none" stroke="#2a3766" stroke-dasharray="7 6"/>
+    <text x="1279" y="600" font-size="34" fill="#526886" text-anchor="middle">⊘</text>
+    <text x="1279" y="644" font-size="14" fill="#93a4c5" text-anchor="middle">Không có bài nào</text>
+    <text x="1279" y="670" font-size="12" fill="#526886" text-anchor="middle">khớp bộ lọc hiện tại</text>
+    <rect x="1200" y="682" width="158" height="30" rx="8" fill="none" stroke="#40ede9"/><text x="1279" y="702" font-size="12" fill="#40ede9" text-anchor="middle">Đặt lại bộ lọc</text>
+  </g>
+
+  <!-- skeleton row -->
+  <text x="284" y="756" font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="2" fill="#93a4c5">TRẠNG THÁI ĐANG TẢI (API giả lập chậm)</text>
+  <g>
+    <rect x="284" y="770" width="272" height="86" rx="12" fill="#090e22" stroke="#1b2850"/>
+    <rect x="300" y="786" width="240" height="12" rx="6" fill="#141d3f"/><rect x="300" y="808" width="170" height="10" rx="5" fill="#141d3f"/><rect x="300" y="828" width="210" height="10" rx="5" fill="#141d3f"/>
+    <rect x="572" y="770" width="272" height="86" rx="12" fill="#090e22" stroke="#1b2850"/>
+    <rect x="588" y="786" width="200" height="12" rx="6" fill="#141d3f"/><rect x="588" y="808" width="240" height="10" rx="5" fill="#141d3f"/><rect x="588" y="828" width="150" height="10" rx="5" fill="#141d3f"/>
+    <rect x="860" y="770" width="272" height="86" rx="12" fill="#090e22" stroke="#1b2850"/>
+    <rect x="876" y="786" width="230" height="12" rx="6" fill="#141d3f"/><rect x="876" y="808" width="180" height="10" rx="5" fill="#141d3f"/><rect x="876" y="828" width="220" height="10" rx="5" fill="#141d3f"/>
+    <rect x="1148" y="770" width="262" height="86" rx="12" fill="#090e22" stroke="#ff7090" stroke-opacity="0.5"/>
+    <text x="1279" y="806" font-size="13" fill="#ff7090" text-anchor="middle">Không tải được thư viện</text>
+    <rect x="1210" y="820" width="138" height="28" rx="8" fill="none" stroke="#ff7090"/><text x="1279" y="839" font-size="12" fill="#ff7090" text-anchor="middle">Thử lại</text>
+  </g>
+
+  <g stroke="#ffb800" fill="#ffb800" font-family="'JetBrains Mono',monospace" font-size="11">
+    <rect x="276" y="300" width="1142" height="424" rx="6" fill="none" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="276" y="294" fill="#ffb800">① lưới 4 cột ≥1280px → 3 cột ≥960px → 2 ≥640px → 1 cột trên điện thoại</text>
+    <text x="276" y="880" fill="#ffb800">② “Đàn theo” chuyển sang student-note-piano.html và nạp sẵn chuỗi nốt của bài đó</text>
+  </g>
+  <text x="1410" y="756" font-size="12" fill="#40ede9" text-anchor="end">SV1 · 11 · màn hình 6</text>
+</svg>

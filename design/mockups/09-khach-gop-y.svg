@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="'Be Vietnam Pro','Segoe UI',sans-serif">
+  <defs><linearGradient id="fG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#40ede9"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+  <rect width="1440" height="900" fill="#070a19"/>
+  <rect x="0" y="0" width="252" height="900" fill="#090e22"/><rect x="251" y="0" width="1" height="900" fill="#1b2850"/>
+  <text x="24" y="50" font-family="'Chakra Petch',sans-serif" font-size="20" fill="#eef6ff">Melod<tspan fill="#40ede9">Edu</tspan></text>
+  <rect x="24" y="78" width="100" height="34" rx="8" fill="none" stroke="#2a3766"/><text x="74" y="100" font-size="13" fill="#93a4c5" text-anchor="middle">Đăng nhập</text>
+  <rect x="132" y="78" width="96" height="34" rx="8" fill="url(#fG)"/><text x="180" y="100" font-size="13" font-weight="600" fill="#04121a" text-anchor="middle">Đăng ký</text>
+  <text x="24" y="152" font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="2" fill="#526886">KHÁCH</text>
+  <g font-size="15" fill="#526886"><text x="46" y="184">Tổng quan âm nhạc</text><text x="46" y="226">Nghe thử</text></g>
+  <rect x="12" y="244" width="228" height="38" rx="9" fill="#40ede9" fill-opacity="0.12"/><rect x="12" y="244" width="3" height="38" rx="1.5" fill="#40ede9"/>
+  <text x="46" y="268" font-size="15" font-weight="600" fill="#40ede9">Góp ý</text>
+  <text x="24" y="332" font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="2" fill="#526886">TÀI KHOẢN</text>
+  <text x="46" y="356" font-size="15" fill="#526886">Chọn vai trò</text>
+
+  <rect x="252" y="0" width="1188" height="64" fill="#0b1226"/><rect x="252" y="63" width="1188" height="1" fill="#1b2850"/>
+  <text x="284" y="39" font-size="14" fill="#93a4c5">Trang chủ / Khách / <tspan fill="#eef6ff">Góp ý</tspan></text>
+  <circle cx="1330" cy="32" r="16" fill="#0f1734" stroke="#2a3766"/><text x="1330" y="37" font-size="13" fill="#93a4c5" text-anchor="middle">◐</text>
+
+  <text x="284" y="104" font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="2" fill="#b4f971">KHÁCH · SÁNG (CREATE) DUY NHẤT TRONG LUỒNG KHÁCH</text>
+  <text x="284" y="140" font-family="'Chakra Petch',sans-serif" font-size="30" font-weight="700" fill="#eef6ff">Đề Xuất Bài Hát &amp; Góp Ý Học Liệu</text>
+
+  <!-- FORM -->
+  <rect x="284" y="172" width="560" height="616" rx="16" fill="#090e22" stroke="#1b2850"/>
+  <rect x="284" y="172" width="560" height="4" rx="2" fill="url(#fG)"/>
+  <text x="316" y="216" font-family="'Chakra Petch',sans-serif" font-size="22" font-weight="600" fill="#eef6ff">Gửi Tín Hiệu Đề Xuất Mới</text>
+  <text x="316" y="244" font-size="13" fill="#93a4c5">Lưu vào localStorage.feebacks — quản trị xem ở admin-dashboard.</text>
+
+  <text x="316" y="288" font-size="14" fill="#bbc7e1">Họ và tên  <tspan fill="#ff7090">*</tspan></text>
+  <rect x="316" y="300" width="496" height="48" rx="10" fill="#0f1734" stroke="#2a3766"/>
+  <text x="334" y="330" font-size="14" fill="#eef6ff">Nguyễn Thị Hoa</text>
+  <text x="796" y="330" font-size="13" fill="#b4f971" text-anchor="end">✓</text>
+  <text x="316" y="360" font-family="'JetBrains Mono',monospace" font-size="11" fill="#526886">#senderName · bắt buộc, không chỉ có khoảng trắng</text>
+
+  <text x="316" y="398" font-size="14" fill="#bbc7e1">Email liên hệ  <tspan fill="#ff7090">*</tspan></text>
+  <rect x="316" y="410" width="496" height="48" rx="10" fill="#0f1734" stroke="#2a3766"/>
+  <text x="334" y="440" font-size="14" fill="#eef6ff">hoa.nth2551271152@e.tlu.edu.vn</text>
+
+  <text x="316" y="496" font-size="14" fill="#bbc7e1">Tên bài hát / bản nhạc đề xuất</text>
+  <rect x="316" y="508" width="496" height="48" rx="10" fill="#0f1734" stroke="#ff7090"/>
+  <text x="334" y="538" font-size="14" fill="#eef6ff">Thiên Đường Gọi</text>
+  <text x="316" y="578" font-size="12" fill="#ff7090">Tên lớp con không có trong danh mục — chọn thể loại trước.</text>
+
+  <text x="316" y="618" font-size="14" fill="#bbc7e1">Thể loại</text>
+  <rect x="316" y="630" width="240" height="48" rx="10" fill="#0f1734" stroke="#2a3766"/>
+  <text x="334" y="660" font-size="14" fill="#eef6ff">Synthwave ▾</text>
+  <text x="568" y="660" font-family="'JetBrains Mono',monospace" font-size="11" fill="#526886">#genreSelect · lấy từ db.genres</text>
+
+  <text x="316" y="708" font-size="14" fill="#bbc7e1">Nội dung góp ý  <tspan fill="#ff7090">*</tspan></text>
+  <rect x="316" y="720" width="496" height="44" rx="10" fill="#0f1734" stroke="#2a3766"/>
+  <text x="334" y="750" font-family="'JetBrains Mono',monospace" font-size="12" fill="#526886">feedbackMsg · textarea · tự giãn dòng</text>
+
+  <rect x="316" y="700" width="0" height="0" fill="none"/>
+  <text x="316" y="786" font-family="'JetBrains Mono',monospace" font-size="11" fill="#ffb800">Ranh giới kiểm tra đang đặt ở 15 ký tự — cần thống nhất</text>
+  <text x="316" y="804" font-family="'JetBrains Mono',monospace" font-size="11" fill="#ffb800">giữa code, screen-list và video: chọn 1 số rồi ghi vào docs.</text>
+
+  <!-- LIST -->
+  <text x="884" y="196" font-family="'Chakra Petch',sans-serif" font-size="22" font-weight="600" fill="#eef6ff">Danh Sách Đề Xuất Gần Đây</text>
+  <g>
+    <rect x="884" y="216" width="526" height="126" rx="12" fill="#090e22" stroke="#1b2850"/>
+    <text x="908" y="250" font-size="15" font-weight="600" fill="#eef6ff">Thiên Đường Gọi</text>
+    <rect x="1120" y="232" width="86" height="26" rx="13" fill="#8b5cf6" fill-opacity="0.2"/><text x="1163" y="250" font-size="11" fill="#c4b5fd" text-anchor="middle">REPOP</text>
+    <rect x="1218" y="232" width="80" height="26" rx="13" fill="#ffb800" fill-opacity="0.16"/><text x="1258" y="250" font-size="11" fill="#ffb800" text-anchor="middle">CHỜ DUYỆT</text>
+    <text x="908" y="278" font-size="13" fill="#bbc7e1">Thể hiện bằng sóng hình sin với hệ nốt</text>
+    <text x="908" y="298" font-size="13" fill="#bbc7e1">La thứ, tiết tấu chậm ở phiên điệp khúc.</text>
+    <text x="908" y="326" font-family="'JetBrains Mono',monospace" font-size="11" fill="#526886">Hoa · 18/12 · thể loại Synthwave</text>
+
+    <rect x="884" y="356" width="526" height="112" rx="12" fill="#090e22" stroke="#1b2850"/>
+    <text x="908" y="390" font-size="15" font-weight="600" fill="#eef6ff">Hành Khúc Tiếp Bước</text>
+    <rect x="1186" y="372" width="112" height="26" rx="13" fill="#b4f971" fill-opacity="0.16"/><text x="1242" y="390" font-size="11" fill="#b4f971" text-anchor="middle">ĐÃ BỔ SUNG</text>
+    <text x="908" y="418" font-size="13" fill="#bbc7e1">Thêm phần gõ nhịp 4/4 để học sinh luyện</text>
+    <text x="908" y="446" font-family="'JetBrains Mono',monospace" font-size="11" fill="#526886">Khoa · 15/12 · thể loại March</text>
+
+    <rect x="884" y="482" width="526" height="112" rx="12" fill="#090e22" stroke="#ff7090" stroke-opacity="0.45"/>
+    <text x="908" y="516" font-size="15" font-weight="600" fill="#eef6ff">Lý Ngựa Ô (bản điện tử)</text>
+    <rect x="1196" y="498" width="102" height="26" rx="13" fill="#ff7090" fill-opacity="0.18"/><text x="1247" y="516" font-size="11" fill="#ff7090" text-anchor="middle">TỪ CHỐI</text>
+    <text x="908" y="544" font-size="13" fill="#bbc7e1">Lý do: trùng yêu cầu đã có ở học phần 3.</text>
+    <text x="908" y="572" font-family="'JetBrains Mono',monospace" font-size="11" fill="#526886">Hương · 12/12 · quản trị phản hồi</text>
+
+    <rect x="884" y="608" width="526" height="106" rx="12" fill="none" stroke="#2a3766" stroke-dasharray="6 5"/>
+    <text x="1147" y="652" font-size="14" fill="#526886" text-anchor="middle">Chưa có đề xuất nào</text>
+    <text x="1147" y="678" font-size="12" fill="#526886" text-anchor="middle">xảy ra khi khách vừa xoá lịch sử LocalStorage</text>
+    <text x="1147" y="700" font-size="12" fill="#40ede9" text-anchor="middle">→ Gửi đề xuất đầu tiên</text>
+  </g>
+
+  <rect x="884" y="736" width="526" height="52" rx="10" fill="#0f1734" stroke="#1b2850"/>
+  <text x="908" y="760" font-size="13" fill="#93a4c5">Gửi thành công → card mới ghim đầu danh sách,</text>
+  <text x="908" y="780" font-size="13" fill="#93a4c5">form xoá trắng, toast <tspan fill="#b4f971">“Đã ghi nhận góp ý”</tspan> góc phải.</text>
+
+  <g stroke="#ffb800" fill="#ffb800" font-family="'JetBrains Mono',monospace" font-size="11">
+    <rect x="308" y="500" width="512" height="66" rx="6" fill="none" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="308" y="494" fill="#ffb800">② lỗi chân ở trên ô, không alert()</text>
+    <rect x="876" y="208" width="542" height="588" rx="6" fill="none" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="876" y="806" fill="#ffb800">③ nhãn trạng thái luôn kèm chữ, không chỉ màu · khách chỉ tạo &amp; đọc, không sửa / xoá của người khác</text>
+  </g>
+  <text x="1410" y="874" font-size="12" fill="#40ede9" text-anchor="end">SV1 · 09 · màn hình 3</text>
+</svg>

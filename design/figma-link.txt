@@ -1,11 +1,52 @@
 MelodEdu 2099 — Cyber-Synth Design System Reference
 Theme: Futuristic Electronic Music / Holographic HUD
-Primary Palette:
-- Void Background: #050712 / #090e22
-- Electric Cyan: #00f5ff
-- Neon Magenta: #ff00aa
-- Volt Lime: #a8ff00
-Typography:
-- Display: Chakra Petch (supports full Vietnamese diacritics)
-- Body: Be Vietnam Pro
-- Technical Readout: JetBrains Mono
+
+Figma / Canva: https://canva.link/7nj7ifaoifuihva
+
+----------------------------------------------------------------
+MAU SAC - do truc tiep tu bien CSS trong css/style.css
+----------------------------------------------------------------
+Dark (mac dinh, data-theme="dark"):
+- Background void ....... #070a19   --bg-void
+- Background deep ....... #090e22   --bg-deep
+- Panel / hud-card ...... #0f1734   --bg-panel-solid
+- Electric cyan ......... #40ede9   --neon-cyan
+- Neon magenta .......... #ff71bc   --neon-magenta
+- Volt lime ............. #b4f971   --neon-lime
+- Violet ................ #8b5cf6   --neon-violet
+- Amber (cho xu ly) ..... #ffb800   --neon-amber
+- Danger (loi) .......... #ff7090   --neon-danger
+- Text .................. #eef6ff / #bbc7e1 / #93a4c5
+
+Light (data-theme="light"):
+- Background ............ #eef4ff / #e2ecff / #ffffff  (--bg-input: #f5f9ff)
+- cyan #006e83 · magenta #d6008f · lime #327313
+- violet #6d28d9 · amber #a25705 · danger #e11d48
+- Text .................. #0d1633 / #374b73 / #526888
+
+Luu y: ban truoc day ghi #050712 / #00f5ff / #ff00aa / #a8ff00. Do la gia tri
+cu, khong khop voi ma trang web dang chay. Gia tri o tren la gia tri thuc te.
+
+----------------------------------------------------------------
+TYPOGRAPHY (ho tro day dau tieng Viet)
+----------------------------------------------------------------
+- Display / heading ..... Chakra Petch
+- Body .................. Be Vietnam Pro
+- Technical readout ..... JetBrains Mono   (BPM, Hz, ma tai khoan)
+
+----------------------------------------------------------------
+THANH PHUN DUNG CHUNG
+----------------------------------------------------------------
+- .app-shell = .hud-sidebar + .app-main (.hud-topbar + .page-container)
+- .hud-card  = the noi dung   |   .stat-card = the so lieu
+- .state-box = trang thai rong / loi   |   .skeleton-line = dang tai
+- nut: btn-cyber (hanh dong chinh) · btn-outline (phu) · btn-ghost (huy)
+- QUY TAC: 1 hanh dong chinh moi man · 1 ban phat am thanh luc · mau trang
+  thai luon kem chu, khong dung mau rieng
+
+----------------------------------------------------------------
+BAN THIET KE
+----------------------------------------------------------------
+design/mockups/00-he-thong-mau.svg  - bang mau, chu, nut, trang thai
+design/mockups/01...11-*.svg        - 11 man hinh
+design/mockups/README.md            - bang noi thiet ke voi man hinh va video
