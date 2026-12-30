@@ -32,6 +32,12 @@
           <option value="Trung bình">Trung bình</option>
           <option value="Nâng cao">Nâng cao</option>
         </select>
+        <select id="songSortSelect" class="form-control" style="width:auto;">
+          <option value="default">Sắp xếp</option>
+          <option value="bpm-asc">BPM thấp → cao</option>
+          <option value="bpm-desc">BPM cao → thấp</option>
+          <option value="plays-desc">Lượt nghe nhiều nhất</option>
+        </select>        
       </div>
     </div>
 
@@ -77,6 +83,10 @@
           const matchD = df === 'ALL' || s.difficulty === df;
           return matchKw && matchG && matchD;
         });
+          const sortVal = document.getElementById('songSortSelect').value;
+          if (sortVal === 'bpm-asc') filtered.sort((a, b) => a.bpm - b.bpm);
+          else if (sortVal === 'bpm-desc') filtered.sort((a, b) => b.bpm - a.bpm);
+          else if (sortVal === 'plays-desc') filtered.sort((a, b) => (b.plays || 0) - (a.plays || 0));
 
         if (!filtered.length) {
           MelodUI.renderEmpty(
@@ -132,7 +142,8 @@
         loadLibrary();
         document.getElementById('songSearchInput').addEventListener('input', renderSongs);
         document.getElementById('songGenreFilter').addEventListener('change', renderSongs);
-        document.getElementById('songDiffFilter').addEventListener('change', renderSongs);
+        document.getElementById('songDiffFilter').addEventListener('change', renderSongs);       
+        document.getElementById('songSortSelect').addEventListener('change', renderSongs);
       });
     })();
   </script>
