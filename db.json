@@ -425,6 +425,73 @@
         {"note":"E4","duration":0.5,"lyric":"E4"},
         {"note":"F4","duration":0.5,"lyric":"F4"}
       ]
+    },
+    {
+      "id": "EXM-03",
+      "title": "Cảm Thụ Thang Âm Ngũ Cung & Dân Ca Điện Tử",
+      "level": "Cơ bản",
+      "targetBpm": 116,
+      "timeSignature": "2/4",
+      "questions": [
+        {
+          "qId": "Q1",
+          "prompt": "Nghe chuỗi nốt mở đầu bài Trống Cơm và chọn đúng:",
+          "notes": ["G4","G4","A4","G4"],
+          "options": ["G4 - G4 - A4 - G4","C4 - D4 - E4 - C4","E4 - G4 - A4 - E4","D4 - E4 - G4 - A4"],
+          "correctIndex": 0,
+          "explanation": "Chuỗi Son - Son - La - Son là motif mở đầu đặc trưng của dân ca Trống Cơm."
+        },
+        {
+          "qId": "Q2",
+          "prompt": "Quãng từ E4 lên G4 là quãng gì?",
+          "notes": ["E4","G4"],
+          "options": ["Quãng 2 Trưởng","Quãng 3 Thứ (E4 - G4)","Quãng 4 Đúng","Quãng 5 Đúng"],
+          "correctIndex": 1,
+          "explanation": "Từ Mi (E4) lên Son (G4) cách nhau 1.5 cung, tạo thành Quãng 3 Thứ."
+        }
+      ]
+    },
+    {
+      "id": "EXM-04",
+      "title": "Phân Biệt Quãng 4 Đúng & Quãng 6 Trưởng (Space Pad)",
+      "level": "Trung bình",
+      "targetBpm": 92,
+      "timeSignature": "4/4",
+      "questions": [
+        {
+          "qId": "Q1",
+          "prompt": "Nghe 2 nốt sau và xác định tên quãng:",
+          "notes": ["C4","F4"],
+          "options": ["Quãng 3 Trưởng","Quãng 4 Đúng (C4 - F4)","Quãng 5 Đúng","Quãng 6 Trưởng"],
+          "correctIndex": 1,
+          "explanation": "Từ Đô (C4) lên Pha (F4) cách nhau 2.5 cung, là Quãng 4 Đúng."
+        },
+        {
+          "qId": "Q2",
+          "prompt": "Xác định quãng đi lên từ Đô (C4) đến La (A4):",
+          "notes": ["C4","A4"],
+          "options": ["Quãng 5 Đúng","Quãng 6 Trưởng (C4 - A4)","Quãng 7 Thứ","Quãng 8 Đúng"],
+          "correctIndex": 1,
+          "explanation": "C4 lên A4 cách nhau 4.5 cung, tạo thành Quãng 6 Trưởng êm ái."
+        }
+      ]
+    },
+    {
+      "id": "EXM-05",
+      "title": "Thử Thách Tốc Độ Cao Future Bass 145 BPM",
+      "level": "Nâng cao",
+      "targetBpm": 145,
+      "timeSignature": "4/4",
+      "questions": [
+        {
+          "qId": "Q1",
+          "prompt": "Nghe chuỗi hợp âm rải Pha Trưởng và chọn đáp án đúng:",
+          "notes": ["F4","A4","C5","F5"],
+          "options": ["C4 - E4 - G4 - C5","F4 - A4 - C5 - F5","G4 - B4 - D5 - G5","D4 - F4 - A4 - D5"],
+          "correctIndex": 1,
+          "explanation": "Chuỗi Pha - La - Đô - Pha là hợp âm rải Pha Trưởng (F Major)."
+        }
+      ]
     }
   ],
   "listeningExams": [
@@ -493,6 +560,73 @@
           "explanation": "Chuỗi đi xuống theo hợp âm Đô trưởng: Son (G4) -> Mi (E4) -> Đô (C4)."
         }
       ]
+    },
+    {
+      "id": "EXM-03",
+      "title": "Cảm Thụ Thang Âm Ngũ Cung & Dân Ca Điện Tử",
+      "level": "Cơ bản",
+      "targetBpm": 116,
+      "timeSignature": "2/4",
+      "questions": [
+        {
+          "qId": "Q1",
+          "prompt": "Nghe chuỗi nốt mở đầu bài Trống Cơm và chọn đúng:",
+          "notes": ["G4","G4","A4","G4"],
+          "options": ["G4 - G4 - A4 - G4","C4 - D4 - E4 - C4","E4 - G4 - A4 - E4","D4 - E4 - G4 - A4"],
+          "correctIndex": 0,
+          "explanation": "Chuỗi Son - Son - La - Son là motif mở đầu đặc trưng của dân ca Trống Cơm."
+        },
+        {
+          "qId": "Q2",
+          "prompt": "Quãng từ E4 lên G4 là quãng gì?",
+          "notes": ["E4","G4"],
+          "options": ["Quãng 2 Trưởng","Quãng 3 Thứ (E4 - G4)","Quãng 4 Đúng","Quãng 5 Đúng"],
+          "correctIndex": 1,
+          "explanation": "Từ Mi (E4) lên Son (G4) cách nhau 1.5 cung, tạo thành Quãng 3 Thứ."
+        }
+      ]
+    },
+    {
+      "id": "EXM-04",
+      "title": "Phân Biệt Quãng 4 Đúng & Quãng 6 Trưởng (Space Pad)",
+      "level": "Trung bình",
+      "targetBpm": 92,
+      "timeSignature": "4/4",
+      "questions": [
+        {
+          "qId": "Q1",
+          "prompt": "Nghe 2 nốt sau và xác định tên quãng:",
+          "notes": ["C4","F4"],
+          "options": ["Quãng 3 Trưởng","Quãng 4 Đúng (C4 - F4)","Quãng 5 Đúng","Quãng 6 Trưởng"],
+          "correctIndex": 1,
+          "explanation": "Từ Đô (C4) lên Pha (F4) cách nhau 2.5 cung, là Quãng 4 Đúng."
+        },
+        {
+          "qId": "Q2",
+          "prompt": "Xác định quãng đi lên từ Đô (C4) đến La (A4):",
+          "notes": ["C4","A4"],
+          "options": ["Quãng 5 Đúng","Quãng 6 Trưởng (C4 - A4)","Quãng 7 Thứ","Quãng 8 Đúng"],
+          "correctIndex": 1,
+          "explanation": "C4 lên A4 cách nhau 4.5 cung, tạo thành Quãng 6 Trưởng êm ái."
+        }
+      ]
+    },
+    {
+      "id": "EXM-05",
+      "title": "Thử Thách Tốc Độ Cao Future Bass 145 BPM",
+      "level": "Nâng cao",
+      "targetBpm": 145,
+      "timeSignature": "4/4",
+      "questions": [
+        {
+          "qId": "Q1",
+          "prompt": "Nghe chuỗi hợp âm rải Pha Trưởng và chọn đáp án đúng:",
+          "notes": ["F4","A4","C5","F5"],
+          "options": ["C4 - E4 - G4 - C5","F4 - A4 - C5 - F5","G4 - B4 - D5 - G5","D4 - F4 - A4 - D5"],
+          "correctIndex": 1,
+          "explanation": "Chuỗi Pha - La - Đô - Pha là hợp âm rải Pha Trưởng (F Major)."
+        }
+      ]
     }
   ],
   "submissions": [
@@ -546,6 +680,40 @@
       "teacherFeedback": "",
       "status": "pending",
       "submittedAt": "2026-12-16 09:10"
+    },
+    {
+      "id": "SUB-904",
+      "examId": "EXM-03",
+      "examTitle": "Cảm Thụ Thang Âm Ngũ Cung & Dân Ca Điện Tử",
+      "studentId": "USR-001",
+      "studentName": "Phạm Huy Hoàng",
+      "classCode": "CSE122-SYNTH01",
+      "pitchScore": 9.6,
+      "rhythmScore": 9.1,
+      "totalScore": 9.4,
+      "tappedBpm": 115,
+      "targetBpm": 116,
+      "studentNotes": "Em nhận ra ngay motif Trống Cơm ở câu 1 và giữ nhịp 2/4 khá đều.",
+      "teacherFeedback": "Rất tốt! Độ chính xác cao độ đạt 9.6, nhịp 2/4 chắc chắn.",
+      "status": "completed",
+      "submittedAt": "2026-12-18 14:20"
+    },
+    {
+      "id": "SUB-905",
+      "examId": "EXM-04",
+      "examTitle": "Phân Biệt Quãng 4 Đúng & Quãng 6 Trưởng (Space Pad)",
+      "studentId": "USR-002",
+      "studentName": "Nguyễn Minh Ánh",
+      "classCode": "CSE122-SYNTH01",
+      "pitchScore": 6.5,
+      "rhythmScore": 7.0,
+      "totalScore": 6.8,
+      "tappedBpm": 86,
+      "targetBpm": 92,
+      "studentNotes": "Em bị nhầm giữa Quãng 4 Đúng và Quãng 5 Đúng khi nghe trên Space Pad.",
+      "teacherFeedback": "Em cần nghe lại sự khác biệt giữa C4-F4 và C4-G4 trên Phòng đàn rồi làm lại bài này nhé.",
+      "status": "rejected",
+      "submittedAt": "2026-12-19 19:05"
     }
   ],
   "feedbacks": [
@@ -568,6 +736,36 @@
       "message": "Rất thích bàn phím Canvas của web! Đề xuất thêm bài Canon in D tốc độ 90 BPM cho người mới.",
       "status": "approved",
       "createdAt": "2026-12-12"
+    },
+    {
+      "id": "FDB-03",
+      "senderName": "Minh Tuấn (Khách)",
+      "email": "tuan.audio@gmail.com",
+      "songSuggestion": "Faded - Alan Walker (Ambient Pad)",
+      "genre": "Ambient Space Pad",
+      "message": "Đề xuất thêm bản phối chậm 90 BPM của bài Faded để người mới tập làm quen với quãng 8.",
+      "status": "pending",
+      "createdAt": "2026-12-18"
+    },
+    {
+      "id": "FDB-04",
+      "senderName": "Lan Anh (SV Sư phạm Nhạc)",
+      "email": "lananh.music@edu.vn",
+      "songSuggestion": "Lý Cây Bông (Viettronica)",
+      "genre": "Dân Ca Điện Tử (Viettronica)",
+      "message": "Thêm bài dân ca Nam Bộ vào thư viện sẽ giúp học sinh tiểu học hứng thú hơn khi học thang âm ngũ cung.",
+      "status": "approved",
+      "createdAt": "2026-12-20"
+    },
+    {
+      "id": "FDB-05",
+      "senderName": "Quốc Việt (Khách)",
+      "email": "viet.synth@gmail.com",
+      "songSuggestion": "Midnight City (Retrowave Lead)",
+      "genre": "Synthwave & Retrowave",
+      "message": "Mong có thêm đoạn riff mở đầu của Midnight City để luyện ngón trên bàn phím Canvas.",
+      "status": "pending",
+      "createdAt": "2026-12-22"
     }
   ],
   "notifications": [
@@ -598,7 +796,58 @@
       "role": "all",
       "read": true,
       "time": "Hôm qua"
+    },
+    {
+      "id": "NTF-04",
+      "title": "Đề xuất bài hát Lý Cây Bông đã được duyệt",
+      "content": "Quản trị viên đã phê duyệt đề xuất FDB-04 và chuyển giáo viên biên soạn bản nhạc số.",
+      "type": "info",
+      "role": "teacher",
+      "read": false,
+      "time": "2 giờ trước"
+    },
+    {
+      "id": "NTF-05",
+      "title": "Đã cập nhật mẫu âm Grand Piano Yamaha C5",
+      "content": "Phòng đàn hỗ trợ giữ hợp âm nhiều phím cùng lúc bằng bàn phím máy tính.",
+      "type": "success",
+      "role": "all",
+      "read": false,
+      "time": "Hôm nay"
     }
   ],
-  "practiceLogs": []
+  "practiceLogs": [
+    {
+      "id": "LOG-001",
+      "studentId": "USR-001",
+      "title": "Luyện gam Đô Trưởng (C4 → C5)",
+      "notes": ["C4","D4","E4","F4","G4","A4","B4","C5"],
+      "preset": "grand-piano",
+      "createdAt": "2026-12-20 19:30"
+    },
+    {
+      "id": "LOG-002",
+      "studentId": "USR-001",
+      "title": "Tập hợp âm rải Neon Horizon",
+      "notes": ["C4","E4","G4","B4","C5","G4","E4"],
+      "preset": "cyber-lead",
+      "createdAt": "2026-12-21 20:15"
+    },
+    {
+      "id": "LOG-003",
+      "studentId": "USR-002",
+      "title": "Làm quen 5 nốt Ngũ Cung",
+      "notes": ["C4","D4","E4","G4","A4"],
+      "preset": "space-pad",
+      "createdAt": "2026-12-22 15:40"
+    },
+    {
+      "id": "LOG-004",
+      "studentId": "USR-003",
+      "title": "Chạy ngón La Thứ Cyberpunk",
+      "notes": ["A4","C5","E5","C5","A4","E4"],
+      "preset": "electro-pluck",
+      "createdAt": "2026-12-23 21:00"
+    }
+  ]
 }

@@ -94,8 +94,12 @@
     ['settings','sliders','Cài đặt']
   ];
   const page = location.pathname.split('/').pop().split('.')[0];
-  const session = MelodAPI.sessionUser();
+  let session = MelodAPI.sessionUser();
   const pageRole = Object.keys(spaces).find(key => page.startsWith(key + '-'));
+  if (!session && pageRole === 'visitor') {
+    MelodAPI.enterGuest();
+    session = MelodAPI.sessionUser();
+  }
   const protectedPage = inPages && !['login','register','forgot-password','403','404'].includes(page);
   if (protectedPage && (!session || (pageRole && pageRole !== 'visitor' && session.role !== pageRole))) {
     document.documentElement.hidden = true;
