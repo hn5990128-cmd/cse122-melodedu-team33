@@ -20,4 +20,4 @@
 |---|---|---|---|
 | SV1 | `hn5990128-cmd` | Khách, Học sinh, Responsive, Design Mockups | `feature/sv1-song-library-sort` (PR #3, #4) |
 | SV2 | `Hoang3042611` | Giáo viên, Web Audio (`js/audio.js`), Mock API (`js/api.js`, `db.json`) | Các commit nền tảng `feat(audio)`, `feat(teacher)`, `feat(piano)` |
-| SV3 | `thuuhienn905-glitch` | Quản trị viên, Trang dùng chung, Nhất quán & Tài liệu | PR #1, #2 (`feature/design-mockups`), `feature/sv3-docs-and-ux-polish` |
+| SV3 | `thuuhienn905-glitch` | Quản trị viên, Trang dùng chung, Nhất quán & Tài liệu | PR #1, #2 (`feature/design-mockups`), PR #5 (`feature/sv3-docs-and-ux-polish`) |

@@ -57,3 +57,16 @@ Lý do: thuộc SV2 / SV3. Ai phụ trách màn nào thì vẽ theo đúng khung
 - **Sửa:** Figma kéo thả trực tiếp tệp SVG, hoặc mở bằng Inkscape (miễn phí).
   Font dùng trong tệp: Chakra Petch, Be Vietnam Pro, JetBrains Mono — thiếu thì trình
   duyệt tự đổi sang chữ hệ thống, bố cục không vỡ.
+
+## Bộ slide Canva (Mục 19)
+
+- Link xem Canva: https://canva.link/7nj7ifaoifuihva
+- Ảnh PNG xuất từ Canva lưu tại `design/mockups/canva/`:
+  - `canva-slide-01.png`: Trang bìa MelodEdu 2099
+  - `canva-slide-02.png`: Sơ đồ trang (Sitemap) & Luồng người dùng (User Flow)
+  - `canva-slide-03.png`: Bảng kiểm kê màn hình (15 nghiệp vụ + 10 dùng chung)
+  - `canva-slide-04.png`: Design System & Hướng dẫn thành phần tối thiểu
+  - `canva-slide-05.png`: Wireframe & Trạng thái Tải / Rỗng / Lỗi
+  - `canva-slide-06.png`: Mockup Desktop — Học sinh & Khách
+  - `canva-slide-07.png`: Mockup Desktop — Giáo viên & Quản trị viên
+  - `canva-slide-08.png`: Bản Responsive Mobile (390px) & Khả năng tiếp cận
