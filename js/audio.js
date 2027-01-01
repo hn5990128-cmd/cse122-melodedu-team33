@@ -69,7 +69,7 @@
     }));
     return loading;
   }
-  if (document.querySelector('#heroPadGrid, #pianoCanvas, #presetSelect, #quizQuestionsContainer') ||
+  if (document.querySelector('#heroPadGrid, #demoPianoGrid, #pianoCanvas, #presetSelect, #quizQuestionsContainer') ||
       (currentPreset === 'grand-piano' && document.getElementById('app-shell'))) loadPiano();
 
   const held = new Map();

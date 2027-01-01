@@ -2,6 +2,7 @@
   const DB_KEY = 'MELODEDU_CYBER_DB_V1';
   const SIM_STATE_KEY = 'MELODEDU_SIM_STATE';
   const SESSION_KEY = 'MELODEDU_ACCESS_V2';
+  const CLOUD_URL = 'https://melodedu-demo.pages.dev/api/db';
   const BASE_PATH = location.pathname.includes('/pages/') ? '..' : '.';
   const guest = { id: 'VIS-000', fullName: 'Khách', email: '', role: 'visitor', classCode: 'PUBLIC', avatar: 'KH' };
   const FALLBACK_DB = {
@@ -109,9 +110,97 @@
     return db;
   }
 
+  let inFlightSync = null;
+  let lastSyncAt = 0;
+
+  function refreshLiveSessionUI() {
+    if (localStorage.getItem(SESSION_KEY) && !sessionUser()) {
+      logout();
+      if (location.pathname.includes('/pages/')) location.reload();
+      return;
+    }
+    window.MelodUI?.refreshBadge();
+    const u = sessionUser();
+    if (!u || u.role === 'visitor') return;
+    const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    document.querySelectorAll('.user-name-text').forEach((el) => { el.textContent = u.fullName; });
+    document.querySelectorAll('.hud-topbar .avatar-circle').forEach((el) => { el.textContent = u.avatar || 'ME'; });
+    setTxt('welcomeTitle', `Chào ${u.fullName}!`);
+    setTxt('stXp', (u.xp ?? 0).toLocaleString('vi-VN'));
+    setTxt('stPitch', (u.pitchAccuracy ?? 0) + '%');
+    setTxt('stRhythm', (u.rhythmAccuracy ?? 0) + '%');
+    setTxt('pfPitch', (u.pitchAccuracy ?? 0) + '%');
+    setTxt('pfRhythm', (u.rhythmAccuracy ?? 0) + '%');
+    const pBar = document.getElementById('pfPitchBar');
+    if (pBar) pBar.style.width = (u.pitchAccuracy ?? 0) + '%';
+    const rBar = document.getElementById('pfRhythmBar');
+    if (rBar) rBar.style.width = (u.rhythmAccuracy ?? 0) + '%';
+  }
+
+  function applyCloudDB(db) {
+    const prepared = prepare(db);
+    localStorage.setItem(DB_KEY, JSON.stringify(prepared));
+    refreshLiveSessionUI();
+    return prepared;
+  }
+
+  function syncCloud(force = false) {
+    const now = Date.now();
+    if (!force && lastSyncAt && now - lastSyncAt < 400 && readSaved()) {
+      return Promise.resolve(readSaved());
+    }
+    if (inFlightSync) return inFlightSync;
+    inFlightSync = (async () => {
+      try {
+        const res = await fetch(CLOUD_URL, { cache: 'no-store' });
+        if (!res.ok) return null;
+        const body = await res.json();
+        if (body && body.ok && body.db) {
+          lastSyncAt = Date.now();
+          return applyCloudDB(body.db);
+        }
+      } catch {
+        return null;
+      } finally {
+        inFlightSync = null;
+      }
+      return null;
+    })();
+    return inFlightSync;
+  }
+
+  async function cloudPost(payload) {
+    let res;
+    try {
+      res = await fetch(CLOUD_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+    } catch {
+      return { offline: true };
+    }
+    let body = null;
+    try {
+      body = await res.json();
+    } catch {
+      return { offline: true };
+    }
+    if (!res.ok || !body?.ok) {
+      throw new Error(body?.error || 'Không thể đồng bộ dữ liệu lên máy chủ.');
+    }
+    if (body.db) {
+      lastSyncAt = Date.now();
+      applyCloudDB(body.db);
+    }
+    return body;
+  }
+
   function initDB() {
     if (initialLoad) return initialLoad;
     initialLoad = (async () => {
+      const cloud = await syncCloud(true);
+      if (cloud) return;
       let db = readSaved();
       if (!db && location.protocol !== 'file:') {
         try {
@@ -184,11 +273,12 @@
 
   async function getAll(entity) {
     const mode = getSimState();
-    await delay(mode === 'loading' ? 2200 : 140);
+    await delay(mode === 'loading' ? 2200 : 80);
     if (mode === 'error') throw new Error('Lỗi API mô phỏng. Tắt giả lập để tải lại dữ liệu.');
     if (mode === 'empty') return [];
-    await initDB();
-    const db = readSaved();
+    const synced = await syncCloud();
+    if (!synced) await initDB();
+    const db = readSaved() || clone(FALLBACK_DB);
     const user = getCurrentUser();
     if (['users','submissions','practiceLogs','listeningExams','sheetNotes','notifications'].includes(entity) &&
         (!sessionUser() || (user.role === 'visitor' && entity !== 'notifications'))) return [];
@@ -248,6 +338,19 @@
   async function save(entity, payload, id, prefix, registration = false) {
     if (getSimState() !== 'normal' && getSimState() !== 'loading') {
       throw new Error('Chuyển về trạng thái Chuẩn trước khi lưu dữ liệu.');
+    }
+    if (!registration) {
+      const currentSession = sessionUser();
+      const remote = await cloudPost({
+        action: 'save',
+        entity,
+        payload,
+        id: id || null,
+        prefix: prefix || 'ID',
+        actorId: currentSession?.id || null,
+        actorRole: currentSession?.role || null
+      });
+      if (!remote.offline) return remote.record;
     }
     await initDB();
     const db = readSaved();
@@ -325,6 +428,14 @@
       return audience(readSaved() || FALLBACK_DB, getCurrentUser()).some((note) => !note.read);
     },
     async register(payload, password) {
+      if (getSimState() !== 'normal' && getSimState() !== 'loading') {
+        throw new Error('Chuyển về trạng thái Chuẩn trước khi lưu dữ liệu.');
+      }
+      const remote = await cloudPost({ action: 'register', payload, password });
+      if (!remote.offline) {
+        setCurrentUser(remote.user);
+        return remote.user;
+      }
       if (!crypto.subtle) throw new Error('Mở bằng localhost hoặc HTTPS để tạo tài khoản thử.');
       const salt = crypto.randomUUID();
       const credential = { salt, hash: await passwordKey(password, salt) };
@@ -333,6 +444,11 @@
       return created;
     },
     async login(email, password) {
+      const remote = await cloudPost({ action: 'login', email, password });
+      if (!remote.offline) {
+        setCurrentUser(remote.user);
+        return getCurrentUser();
+      }
       await initDB();
       const account = readSaved().users.find((entry) => entry.email.toLowerCase() === email.toLowerCase());
       if (!account) throw new Error('Không có tài khoản này. Hãy đăng ký trước.');
@@ -345,12 +461,17 @@
     },
     async resetDB() {
       if (getCurrentUser().role !== 'admin') throw new Error('Chỉ quản trị viên được đặt lại dữ liệu.');
+      const currentSession = sessionUser();
+      const remote = await cloudPost({ action: 'reset', actorId: currentSession?.id, actorRole: currentSession?.role });
       logout();
-      localStorage.removeItem(DB_KEY);
       setSimState('normal');
-      initialLoad = null;
-      await initDB();
+      if (remote.offline) {
+        localStorage.removeItem(DB_KEY);
+        initialLoad = null;
+        await initDB();
+      }
     }
   };
+  window.addEventListener('focus', () => { syncCloud(true); });
   initDB();
 })();

@@ -107,10 +107,29 @@
       ctx.stroke();
     }
 
-    // Vẽ biểu tượng Khóa Sol cách điệu
+    // Vẽ biểu tượng Khóa Sol bằng đường cong vector để không lỗi ký tự trên Android / iOS
+    ctx.save();
+    ctx.strokeStyle = '#00f5ff';
     ctx.fillStyle = '#00f5ff';
-    ctx.font = '48px serif';
-    ctx.fillText('𝄞', 46, bottomLineY - 12);
+    ctx.lineWidth = 2.4;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.shadowBlur = 8;
+    ctx.shadowColor = 'rgba(0, 245, 255, 0.45)';
+    ctx.beginPath();
+    ctx.arc(53, bottomLineY + 13, 3.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(53, bottomLineY + 13);
+    ctx.bezierCurveTo(60, bottomLineY + 15, 62, bottomLineY + 8, 61, bottomLineY - 2);
+    ctx.lineTo(60, bottomLineY - 82);
+    ctx.bezierCurveTo(60, bottomLineY - 92, 70, bottomLineY - 86, 68, bottomLineY - 72);
+    ctx.bezierCurveTo(66, bottomLineY - 58, 47, bottomLineY - 46, 47, bottomLineY - 20);
+    ctx.bezierCurveTo(47, bottomLineY - 1, 67, bottomLineY + 3, 72, bottomLineY - 14);
+    ctx.bezierCurveTo(75, bottomLineY - 27, 58, bottomLineY - 35, 54, bottomLineY - 21);
+    ctx.bezierCurveTo(51, bottomLineY - 13, 58, bottomLineY - 8, 63, bottomLineY - 13);
+    ctx.stroke();
+    ctx.restore();
 
     // Vẽ chuỗi nốt của bài mẫu (Cách truyền đạt 3: Khuông nhạc hiện nốt theo từng bước)
     const seq = currentSequence || [];
@@ -186,13 +205,13 @@
       // Dấu thăng #
       if (info.sharp) {
         ctx.fillStyle = '#a8ff00';
-        ctx.font = 'bold 13px JetBrains Mono';
+        ctx.font = '700 13px "JetBrains Mono", "Be Vietnam Pro", monospace';
         ctx.fillText('#', nx - 20, ny + 5);
       }
 
       // Nhãn tên nốt / xướng âm bên dưới
       ctx.fillStyle = isCurrent ? '#ffffff' : '#9fb7de';
-      ctx.font = isCurrent ? 'bold 12px Be Vietnam Pro' : '11px JetBrains Mono';
+      ctx.font = isCurrent ? '700 12px "Be Vietnam Pro", sans-serif' : '500 11px "Be Vietnam Pro", sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(lyric, nx, H - 14);
       ctx.textAlign = 'left';
@@ -222,7 +241,7 @@
         ctx.restore();
 
         ctx.fillStyle = '#a8ff00';
-        ctx.font = 'bold 12px JetBrains Mono';
+        ctx.font = '700 12px "JetBrains Mono", "Be Vietnam Pro", monospace';
         ctx.fillText('LIVE: ' + activeNote, W - 110, 26);
         if (info.sharp) ctx.fillText('#', rx - 23, ry + 4);
       }
@@ -267,17 +286,17 @@
 
       const info = CyberAudio.NOTE_TABLE[note];
       ctx.fillStyle = isPressed ? '#050712' : '#00f5ff';
-      ctx.font = 'bold 14px Chakra Petch';
+      ctx.font = '700 14px "Be Vietnam Pro", sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(note, x + keyW / 2, H - 36);
 
       ctx.fillStyle = isPressed ? '#050712' : '#9fb7de';
-      ctx.font = '11px Be Vietnam Pro';
+      ctx.font = '500 11px "Be Vietnam Pro", sans-serif';
       ctx.fillText(info ? info.vn.split(' ')[0] : '', x + keyW / 2, H - 20);
 
       if (info && info.keyHint) {
         ctx.fillStyle = isPressed ? '#050712' : 'rgba(168, 255, 0, 0.75)';
-        ctx.font = '10px JetBrains Mono';
+        ctx.font = '500 10px "JetBrains Mono", monospace';
         ctx.fillText('[' + info.keyHint + ']', x + keyW / 2, 22);
       }
     });
@@ -309,7 +328,7 @@
 
       const info = CyberAudio.NOTE_TABLE[bk.note];
       ctx.fillStyle = '#ff99dd';
-      ctx.font = '10px JetBrains Mono';
+      ctx.font = '500 10px "JetBrains Mono", monospace';
       ctx.textAlign = 'center';
       ctx.fillText(bk.note, x + blackW / 2, blackH - 12);
       if (info && info.keyHint) {
@@ -479,6 +498,10 @@
   async function initPage() {
     drawPianoCanvas();
     drawStaffCanvas();
+    document.fonts?.ready.then(() => {
+      drawPianoCanvas();
+      drawStaffCanvas();
+    });
     bindPianoEvents();
     renderFlashcard();
     loadPracticeLogs();

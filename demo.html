@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Trang trải nghiệm nhanh MelodEdu trên điện thoại và máy tính: thử đàn Grand Piano Yamaha C5, đăng nhập 1 chạm cho 4 vai trò và mở nhanh toàn bộ 25 màn hình.">
+  <title>MelodEdu — Trang Demo Trực Tuyến (Điện thoại & Máy tính)</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .demo-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 clamp(14px, 4vw, 36px) calc(64px + env(safe-area-inset-bottom, 0px));
+    }
+    .demo-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: var(--bg-panel);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .demo-topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px clamp(14px, 4vw, 36px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .demo-hero {
+      margin-top: 22px;
+      padding: clamp(20px, 4vw, 38px);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-hud);
+      background:
+        radial-gradient(ellipse at 100% 0%, rgba(64, 237, 233, 0.16), transparent 58%),
+        radial-gradient(ellipse at 0% 100%, rgba(255, 113, 188, 0.14), transparent 55%),
+        var(--bg-panel);
+      box-shadow: var(--shadow-panel);
+    }
+    .demo-hero h1 {
+      font-size: clamp(1.65rem, 4.4vw, 2.75rem);
+      line-height: 1.22;
+      font-weight: 800;
+      margin: 10px 0 12px;
+      letter-spacing: -0.03em;
+    }
+    .demo-hero h1 span {
+      background: linear-gradient(95deg, var(--neon-cyan), #8ec5ff, var(--neon-magenta));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .demo-lead {
+      color: var(--text-secondary);
+      font-size: clamp(0.92rem, 2.2vw, 1.04rem);
+      max-width: 720px;
+      line-height: 1.7;
+    }
+    .demo-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .demo-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .demo-piano-grid {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .demo-key {
+      --key-hue: 182;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 86px;
+      padding: 10px 6px;
+      border-radius: 12px;
+      border: 1px solid hsl(var(--key-hue) 85% 62% / 0.48);
+      background: linear-gradient(180deg, hsl(var(--key-hue) 88% 60% / 0.1), hsl(var(--key-hue) 88% 52% / 0.22));
+      color: var(--text-primary);
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+    }
+    .demo-key strong {
+      font-size: 1.05rem;
+      color: hsl(var(--key-hue) 95% 72%);
+    }
+    [data-theme="light"] .demo-key strong {
+      color: hsl(var(--key-hue) 78% 32%);
+    }
+    .demo-key span {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+    .demo-key.is-playing {
+      transform: translateY(2px) scale(0.98);
+      background: hsl(var(--key-hue) 92% 55% / 0.4);
+      box-shadow: 0 0 20px hsl(var(--key-hue) 95% 60% / 0.36);
+    }
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .role-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .screen-links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .screen-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    .screen-btn:hover {
+      border-color: var(--neon-cyan);
+      background: var(--neon-cyan-dim);
+    }
+    .cred-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+    }
+    .cred-box code {
+      font-family: var(--font-mono);
+      color: var(--neon-cyan);
+      word-break: break-all;
+    }
+    .section-block {
+      margin-top: 26px;
+    }
+    .feature-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 860px) {
+      .role-grid, .feature-list {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 680px) {
+      .demo-piano-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .demo-key {
+        min-height: 74px;
+      }
+      .demo-cta-row .btn {
+        flex: 1 1 calc(50% - 6px);
+      }
+    }
+    @media (max-width: 520px) {
+      #currentSessionBadge {
+        display: none;
+      }
+    }
+    @media (max-width: 460px) {
+      .screen-links {
+        grid-template-columns: 1fr;
+      }
+      .demo-cta-row .btn {
+        flex: 1 1 100%;
+      }
+      .demo-topbar-inner .wordmark {
+        font-size: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="demo-topbar">
+    <div class="demo-topbar-inner">
+      <a href="index.html" class="wordmark" aria-label="MelodEdu — Trang chủ">
+        <img src="assets/mark.svg" alt="" width="34" height="34">
+        <span>Melod<b>Edu</b></span>
+      </a>
+      <div class="flex-gap">
+        <span class="badge badge-lime" id="currentSessionBadge">Chưa đăng nhập</span>
+        <button type="button" class="icon-btn theme-switch" aria-label="Đổi giao diện Sáng / Tối"></button>
+        <a href="index.html" class="btn btn-sm btn-cyber">Trang chủ</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="demo-shell">
+    <!-- HERO -->
+    <section class="demo-hero" aria-labelledby="demoTitle">
+      <div class="eyebrow">TRẠM TRẢI NGHIỆM NHANH · MOBILE & DESKTOP</div>
+      <h1 id="demoTitle">Bản Demo <span>MelodEdu</span> học nhạc tương tác</h1>
+      <p class="demo-lead">
+        Thiết kế tối ưu cho cả màn hình cảm ứng điện thoại và máy tính, nhúng sẵn bộ phông chữ tiếng Việt cục bộ
+        (<strong>Be Vietnam Pro</strong> &amp; <strong>JetBrains Mono</strong>) cùng tiếng đàn <strong>Grand Piano Yamaha C5</strong> chuẩn 440 Hz.
+      </p>
+
+      <div class="demo-cta-row">
+        <a href="index.html" class="btn btn-cyber">Mở Trang chủ chính thức</a>
+        <button type="button" class="btn btn-magenta" data-quick-role="student" data-target="pages/student-note-piano.html">Vào thẳng Phòng đàn Piano</button>
+        <button type="button" class="btn btn-outline" data-quick-role="student" data-target="pages/student-listening-test.html">Thử Luyện nghe &amp; Gõ nhịp</button>
+      </div>
+
+      <div class="demo-pills">
+        <span class="badge badge-cyan">25 màn hình · 4 vai trò</span>
+        <span class="badge badge-magenta">Grand Piano Yamaha C5 thật</span>
+        <span class="badge badge-lime">Không lỗi font tiếng Việt</span>
+      </div>
+    </section>
+
+    <!-- MINI PIANO LIVE DEMO -->
+    <section class="hud-card section-block" aria-labelledby="livePianoHeading">
+      <div class="flex-between">
+        <div>
+          <div class="eyebrow" style="margin-bottom:2px;">THỬ ÂM THANH NGAY TẠI ĐÂY</div>
+          <h2 id="livePianoHeading" style="font-size:1.25rem;">Chạm nốt nhạc để nghe thử Grand Piano</h2>
+        </div>
+        <div class="flex-gap">
+          <select id="demoPreset" class="form-control" aria-label="Chọn âm sắc" style="width:auto;">
+            <option value="grand-piano">Grand Piano (Yamaha C5)</option>
+            <option value="cyber-lead">Cyber Lead</option>
+            <option value="space-pad">Space Pad</option>
+            <option value="electro-pluck">Electro Pluck</option>
+            <option value="pure-sine">Pure Sine (440 Hz)</option>
+          </select>
+          <button type="button" class="btn btn-sm btn-outline" id="demoSampleBtn">▶ Nghe giai điệu mẫu</button>
+        </div>
+      </div>
+
+      <div class="demo-piano-grid" id="demoPianoGrid" role="group" aria-label="8 phím đàn thử nhanh"></div>
+
+      <div class="flex-between mt-3" style="font-size:0.83rem;color:var(--text-secondary);">
+        <span>Đang phát: <strong id="demoNoteReadout" style="color:var(--neon-cyan);">Chạm phím đàn bất kỳ (hoặc nhấn A S D F G H J K)</strong></span>
+        <span class="font-mono" id="demoFreqReadout">A4 = 440.00 Hz</span>
+      </div>
+    </section>
+
+    <!-- 1-TAP ROLE LAUNCHER -->
+    <section class="section-block" aria-labelledby="rolesDemoHeading">
+      <div class="flex-between mb-3">
+        <div>
+          <div class="eyebrow" style="margin-bottom:2px;">ĐĂNG NHẬP 1 CHẠM · KHÔNG CẦN GÕ MẬT KHẨU</div>
+          <h2 id="rolesDemoHeading" style="font-size:1.35rem;">Trải nghiệm nhanh theo từng vai trò</h2>
+        </div>
+        <a href="pages/login.html" class="btn btn-sm btn-ghost">Trang đăng nhập thủ công →</a>
+      </div>
+
+      <div class="role-grid">
+        <!-- HỌC SINH -->
+        <article class="hud-card">
+          <div class="role-card-head">
+            <div>
+              <span class="badge badge-cyan">VAI TRÒ 1 · HỌC SINH</span>
+              <h3 class="mt-2">Phạm Huy Hoàng</h3>
+              <p style="font-size:0.84rem;color:var(--text-secondary);">Đàn piano trên khuông nhạc, lật thẻ nhạc lý 3D, làm bài nghe quãng và gõ nhịp BPM.</p>
+            </div>
+          </div>
+          <div class="cred-box">
+            <div>Email: <code>hoang.sv@melodedu.vn</code> · MK: <code>melodedu2099</code></div>
+            <button type="button" class="btn btn-sm btn-ghost" data-copy="hoang.sv@melodedu.vn">Sao chép Email</button>
+          </div>
+          <div class="screen-links">
+            <button type="button" class="screen-btn" data-quick-role="student" data-target="pages/student-note-piano.html"><span>🎹 Phòng đàn &amp; Khuông nhạc</span><span>→</span></button>
+            <button type="button" class="screen-btn" data-quick-role="student" data-target="pages/student-listening-test.html"><span>🎧 Luyện nghe &amp; Gõ nhịp</span><span>→</span></button>
+            <button type="button" class="screen-btn" data-quick-role="student" data-target="pages/student-dashboard.html"><span>📊 Góc học tập cá nhân</span><span>→</span></button>
+            <button type="button" class="screen-btn" data-quick-role="student" data-target="pages/student-song-library.html"><span>🎵 Thư viện bản nhạc</span><span>→</span></button>
+          </div>
+        </article>
+
+        <!-- GIÁO VIÊN -->
+        <article class="hud-card">
+          <div class="role-card-head">
+            <div>
+              <span class="badge badge-magenta">VAI TRÒ 2 · GIÁO VIÊN</span>
+              <h3 class="mt-2">ThS. Lê Thanh Tùng</h3>
+              <p style="font-size:0.84rem;color:var(--text-secondary);">Soạn bài giảng nhạc lý, quản lý bài hát, chấm bài luyện nghe và xem biểu đồ lớp.</p>
+            </div>
+          </div>
+          <div class="cred-box">
+            <div>Email: <code>tung.gv@melodedu.vn</code> · MK: <code>melodedu2099</code></div>
+            <button type="button" class="btn btn-sm btn-ghost" data-copy="tung.gv@melodedu.vn">Sao chép Email</button>
+          </div>
+          <div class="screen-links">
+            <button type="button" class="screen-btn" data-quick-role="teacher" data-target="pages/teacher-dashboard.html"><span>🏫 Tổng quan lớp học</span><span>→</span></button>
+            <button type="button" class="screen-btn" data-quick-role="teacher" data-target="pages/teacher-listening-grading.html"><span>✅ Chấm bài &amp; Phản hồi</span><span>→</span></button>
+            <button type="button" class="screen-btn" data-quick-role="teacher" data-target="pages/teacher-theory-manage.html"><span>📘 Bài giảng nhạc lý</span><span>→</span></button>
+            <button type="button" class="screen-btn" data-quick-role="teacher" data-target="pages/teacher-song-manage.html"><span>🎼 Quản lý bài hát</span><span>→</span></button>
+            <button type="button" class="screen-btn" data-quick-role="teacher" data-target="pages/teacher-class-analysis.html" style="grid-column: 1 / -1;"><span>📈 Biểu đồ phân tích lớp học</span><span>→</span></button>
+          </div>
+        </article>
+
+        <!-- QUẢN TRỊ VIÊN -->
+        <article class="hud-card">
+          <div class="role-card-head">
+            <div>
+              <span class="badge badge-lime">VAI TRÒ 3 · QUẢN TRỊ VIÊN</span>
+              <h3 class="mt-2">Đỗ Hải Yến</h3>
+              <p style="font-size:0.84rem;color:var(--text-secondary);">Quản trị người dùng, danh mục thể loại nhạc, duyệt đề xuất và công cụ giả lập trạng thái API.</p>
+            </div>
+          </div>
+          <div class="cred-box">
+            <div>Email: <code>yen.admin@melodedu.vn</code> · MK: <code>melodedu2099</code></div>
+            <button type="button" class="btn btn-sm btn-ghost" data-copy="yen.admin@melodedu.vn">Sao chép Email</button>
+          </div>
+          <div class="screen-links">
+            <button type="button" class="screen-btn" data-quick-role="admin" data-target="pages/admin-dashboard.html"><span>🛡️ Tổng quan hệ thống</span><span>→</span></button>
+            <button type="button" class="screen-btn" data-quick-role="admin" data-target="pages/admin-user-management.html"><span>👥 Quản lý tài khoản</span><span>→</span></button>
+            <button type="button" class="screen-btn" data-quick-role="admin" data-target="pages/admin-catalog-config.html" style="grid-column: 1 / -1;"><span>🎚️ Danh mục thể loại âm nhạc</span><span>→</span></button>
+          </div>
+        </article>
+
+        <!-- KHÁCH & TIỆN ÍCH CHUNG -->
+        <article class="hud-card">
+          <div class="role-card-head">
+            <div>
+              <span class="badge badge-amber">VAI TRÒ 4 · KHÁCH &amp; TIỆN ÍCH</span>
+              <h3 class="mt-2">Khám phá tự do</h3>
+              <p style="font-size:0.84rem;color:var(--text-secondary);">Xem lộ trình khóa học, nghe thử kho nhạc số với sóng âm trực quan và gửi đề xuất bài mới.</p>
+            </div>
+          </div>
+          <div class="cred-box">
+            <div>Mật khẩu chung cho các tài khoản mẫu: <code>melodedu2099</code></div>
+            <button type="button" class="btn btn-sm btn-ghost" data-copy="melodedu2099">Sao chép MK</button>
+          </div>
+          <div class="screen-links">
+            <button type="button" class="screen-btn" data-quick-role="visitor" data-target="pages/visitor-music-overview.html"><span>🧭 Khám phá khóa học</span><span>→</span></button>
+            <button type="button" class="screen-btn" data-quick-role="visitor" data-target="pages/visitor-song-preview.html"><span>📻 Trạm nghe thử nhạc</span><span>→</span></button>
+            <button type="button" class="screen-btn" data-quick-role="visitor" data-target="pages/visitor-music-feedback.html"><span>💬 Đề xuất &amp; Góp ý</span><span>→</span></button>
+            <button type="button" class="screen-btn" data-quick-role="student" data-target="pages/settings.html"><span>⚙️ Cài đặt âm thanh &amp; Giao diện</span><span>→</span></button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- HIGHLIGHTS -->
+    <section class="section-block" aria-labelledby="highlightsHeading">
+      <div class="eyebrow">ĐIỂM NỔI BẬT CỦA WEBSITE</div>
+      <h2 id="highlightsHeading" class="mb-3" style="font-size:1.35rem;">5 công cụ học nhạc trực quan trong MelodEdu</h2>
+      <div class="feature-list">
+        <div class="hud-card">
+          <span class="badge badge-cyan mb-2">01 · GRAND PIANO &amp; CANVAS</span>
+          <h3 style="font-size:1.05rem;" class="mb-2">Đàn đa âm &amp; Khuông nhạc từng bước</h3>
+          <p style="font-size:0.85rem;color:var(--text-secondary);">Hỗ trợ đánh hợp âm nhiều nốt cùng lúc, ngân tự nhiên từ mẫu thu Yamaha C5 thật và tô sáng từng nốt trên khuông khóa Sol.</p>
+        </div>
+        <div class="hud-card">
+          <span class="badge badge-magenta mb-2">02 · LUYỆN TAI NGHE &amp; NHỊP</span>
+          <h3 style="font-size:1.05rem;" class="mb-2">Trắc nghiệm quãng &amp; Đo tốc độ gõ BPM</h3>
+          <p style="font-size:0.85rem;color:var(--text-secondary);">Phản hồi giải thích nhạc lý tức thì sau mỗi câu nghe, kết hợp đồng hồ nhịp trực quan đo độ chính xác từng cú chạm phách.</p>
+        </div>
+        <div class="hud-card">
+          <span class="badge badge-lime mb-2">03 · ĐA THIẾT BỊ &amp; PHÔNG CHỮ</span>
+          <h3 style="font-size:1.05rem;" class="mb-2">Tương thích điện thoại &amp; Không lỗi font</h3>
+          <p style="font-size:0.85rem;color:var(--text-secondary);">Phông chữ tiếng Việt <code>.woff2</code> đóng gói trực tiếp trong website, bố cục tự co giãn mượt từ màn hình điện thoại 360px đến máy tính lớn.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/api.js?v=sync1"></script>
+  <script src="js/audio.js?v=piano2"></script>
+  <script src="js/main.js?v=access3"></script>
+  <script>
+    (function () {
+      const DEMO_ACCOUNTS = {
+        student: 'hoang.sv@melodedu.vn',
+        teacher: 'tung.gv@melodedu.vn',
+        admin: 'yen.admin@melodedu.vn'
+      };
+
+      const roleNames = {
+        visitor: 'Chế độ Khách',
+        student: 'HS: Phạm Huy Hoàng',
+        teacher: 'GV: ThS. Lê Thanh Tùng',
+        admin: 'Admin: Đỗ Hải Yến'
+      };
+
+      function updateSessionBadge() {
+        const u = MelodAPI.sessionUser();
+        const badge = document.getElementById('currentSessionBadge');
+        if (!u) {
+          badge.textContent = 'Chưa đăng nhập';
+          badge.className = 'badge badge-muted';
+        } else {
+          badge.textContent = roleNames[u.role] || u.fullName;
+          badge.className = 'badge badge-lime';
+        }
+      }
+      updateSessionBadge();
+
+      // Đăng nhập 1 chạm theo vai trò rồi chuyển trang
+      document.querySelectorAll('[data-quick-role]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const role = btn.getAttribute('data-quick-role');
+          const target = btn.getAttribute('data-target');
+          btn.disabled = true;
+          try {
+            if (role === 'visitor') {
+              MelodAPI.logout();
+              MelodAPI.enterGuest();
+            } else {
+              const current = MelodAPI.sessionUser();
+              if (!current || current.role !== role) {
+                await MelodAPI.login(DEMO_ACCOUNTS[role], 'melodedu2099');
+              }
+            }
+            updateSessionBadge();
+            location.href = target;
+          } catch (err) {
+            MelodUI.toast(err.message || 'Không thể chuyển vai trò', 'error');
+            btn.disabled = false;
+          }
+        });
+      });
+
+      // Nút sao chép nhanh tài khoản / mật khẩu trên điện thoại
+      document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const text = btn.getAttribute('data-copy');
+          try {
+            await navigator.clipboard.writeText(text);
+            MelodUI.toast('Đã sao chép: ' + text, 'success');
+          } catch {
+            const input = document.createElement('input');
+            input.value = text;
+            document.body.append(input);
+            input.select();
+            document.execCommand('copy');
+            input.remove();
+            MelodUI.toast('Đã sao chép: ' + text, 'success');
+          }
+        });
+      });
+
+      // Bàn phím 8 nốt thử nhanh trên trang Demo
+      const NOTES = [
+        { note: 'C4', vn: 'Đô', key: 'A', hue: 176 },
+        { note: 'D4', vn: 'Rê', key: 'S', hue: 194 },
+        { note: 'E4', vn: 'Mi', key: 'D', hue: 214 },
+        { note: 'F4', vn: 'Fa', key: 'F', hue: 238 },
+        { note: 'G4', vn: 'Sol', key: 'G', hue: 262 },
+        { note: 'A4', vn: 'La', key: 'H', hue: 288 },
+        { note: 'B4', vn: 'Si', key: 'J', hue: 314 },
+        { note: 'C5', vn: 'Đô+', key: 'K', hue: 338 }
+      ];
+      const grid = document.getElementById('demoPianoGrid');
+      const presetSel = document.getElementById('demoPreset');
+      const sampleBtn = document.getElementById('demoSampleBtn');
+      const activePointers = new Map();
+      let samplePlaying = false;
+
+      presetSel.value = CyberAudio.getPreset();
+      presetSel.addEventListener('change', () => {
+        CyberAudio.setPreset(presetSel.value);
+        MelodUI.toast('Đã chọn âm sắc: ' + presetSel.selectedOptions[0].textContent, 'info');
+      });
+
+      function stopSample() {
+        samplePlaying = false;
+        CyberAudio.stopSequence();
+        sampleBtn.textContent = '▶ Nghe giai điệu mẫu';
+        grid.querySelectorAll('.demo-key').forEach((el) => el.classList.remove('is-playing'));
+      }
+
+      function highlightNote(noteName, on) {
+        const btn = document.getElementById('demo-key-' + noteName);
+        if (btn) btn.classList.toggle('is-playing', on);
+        if (on && CyberAudio.NOTE_TABLE[noteName]) {
+          const info = CyberAudio.NOTE_TABLE[noteName];
+          document.getElementById('demoNoteReadout').textContent = info.vn;
+          document.getElementById('demoFreqReadout').textContent = noteName + ' = ' + info.freq.toFixed(2) + ' Hz';
+        }
+      }
+
+      function pressDemoNote(noteName, id) {
+        if (samplePlaying) stopSample();
+        if (activePointers.has(id)) return;
+        activePointers.set(id, noteName);
+        CyberAudio.pressKey(noteName, id);
+        highlightNote(noteName, true);
+      }
+
+      function releaseDemoNote(id) {
+        const noteName = activePointers.get(id);
+        if (!noteName) return;
+        activePointers.delete(id);
+        CyberAudio.releaseKey(id);
+        if (![...activePointers.values()].includes(noteName)) {
+          highlightNote(noteName, false);
+        }
+      }
+
+      NOTES.forEach((item) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'demo-key';
+        btn.id = 'demo-key-' + item.note;
+        btn.style.setProperty('--key-hue', item.hue);
+        btn.innerHTML = `<strong>${item.vn}</strong><span>${item.note} · [${item.key}]</span>`;
+        btn.addEventListener('pointerdown', (e) => {
+          if (e.button !== 0) return;
+          btn.setPointerCapture(e.pointerId);
+          pressDemoNote(item.note, 'p' + e.pointerId);
+        });
+        ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((ev) => {
+          btn.addEventListener(ev, (e) => releaseDemoNote('p' + e.pointerId));
+        });
+        grid.append(btn);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.repeat || e.ctrlKey || e.altKey || e.metaKey) return;
+        if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+        const found = NOTES.find((n) => n.key === e.key.toUpperCase());
+        if (found) pressDemoNote(found.note, e.code || found.key);
+      });
+      document.addEventListener('keyup', (e) => {
+        const found = NOTES.find((n) => n.key === e.key.toUpperCase());
+        releaseDemoNote(e.code || (found ? found.key : ''));
+      });
+      window.addEventListener('blur', () => {
+        for (const id of [...activePointers.keys()]) releaseDemoNote(id);
+      });
+
+      // Nghe giai điệu Trống Cơm Cyber-Remix mẫu
+      const SAMPLE_MELODY = ['G4', 'G4', 'A4', 'G4', 'E4', 'C4', 'D4', 'E4', 'G4'];
+      sampleBtn.addEventListener('click', () => {
+        if (samplePlaying) {
+          stopSample();
+          return;
+        }
+        samplePlaying = true;
+        sampleBtn.textContent = '⏹ Dừng phát mẫu';
+        CyberAudio.playSequence(
+          SAMPLE_MELODY,
+          116,
+          (noteName) => {
+            grid.querySelectorAll('.demo-key').forEach((el) => el.classList.remove('is-playing'));
+            highlightNote(noteName, true);
+          },
+          () => stopSample()
+        );
+      });
+      window.addEventListener('pagehide', stopSample);
+    })();
+  </script>
+</body>
+</html>

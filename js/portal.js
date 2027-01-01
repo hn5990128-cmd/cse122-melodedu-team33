@@ -2,7 +2,7 @@
   const byId = (id) => document.getElementById(id);
   const keys = 'ASDFGHJK';
   const notes = ['C4', 'D4', 'E4', 'F4', 'G4', 'A4', 'B4', 'C5'];
-  const labels = ['Đô', 'Rê', 'Mi', 'Fa', 'Sol', 'La', 'Si', 'Đô⁺'];
+  const labels = ['Đô', 'Rê', 'Mi', 'Fa', 'Sol', 'La', 'Si', 'Đô+'];
   const colors = [175, 192, 211, 240, 263, 286, 310, 337];
   const volume = byId('masterLevel');
   const preset = byId('presetSelect');

@@ -33,7 +33,7 @@
     </div>
   </div>
 
-  <script src="../js/api.js?v=access2"></script>
+  <script src="../js/api.js?v=sync1"></script>
   <script src="../js/audio.js?v=piano2"></script>
   <script src="../js/main.js?v=access3"></script>
   <script>
@@ -80,7 +80,7 @@
         ctx.stroke();
         ctx.setLineDash([]);
         ctx.fillStyle = '#a8ff00';
-        ctx.font = '11px JetBrains Mono';
+        ctx.font = '500 11px "JetBrains Mono", "Be Vietnam Pro", monospace';
         ctx.fillText('CHUẨN 80%', 4, thresholdY + 4);
 
         list.forEach((st, idx) => {
@@ -99,11 +99,11 @@
           ctx.fillRect(xCenter + 3, 24 + chartH - rH, barW, rH);
 
           ctx.fillStyle = '#eef6ff';
-          ctx.font = '12px Be Vietnam Pro';
+          ctx.font = '500 12px "Be Vietnam Pro", sans-serif';
           ctx.textAlign = 'center';
           ctx.fillText(st.fullName, xCenter, canvas.height - 14, slotW - 8);
 
-          ctx.font = '10px JetBrains Mono';
+          ctx.font = '500 10px "JetBrains Mono", monospace';
           ctx.fillStyle = '#00f5ff';
           ctx.fillText((st.pitchAccuracy || 0) + '%', xCenter - barW / 2 - 3, 18 + chartH - pH);
           ctx.fillStyle = '#ff00aa';
@@ -165,6 +165,7 @@
 
       document.addEventListener('DOMContentLoaded', () => {
         loadAnalysis();
+        document.fonts?.ready.then(() => { if (studentsAll.length) renderView(); });
         document.getElementById('classFilterSelect').addEventListener('change', renderView);
       });
     })();

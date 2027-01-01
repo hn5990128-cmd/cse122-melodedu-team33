@@ -93,8 +93,21 @@
   .modal-panel { max-width: 100%; padding: 18px; }
   .sim-dock .sim-dock-header { padding: 10px; }
   .form-control, .toolbar-bar { width: 100%; min-width: 0; }
-  .form-control { font-size: 1rem; }
+  .form-control, select, input, textarea, .preset select { font-size: 16px; }
+  .role-switcher-select { width: auto; max-width: none; font-size: 0.76rem; padding: 6px 10px; white-space: nowrap; }
   .auth-wrapper { padding: 18px 12px 86px; }
+  .toast-stack { left: 12px; right: 12px; top: 74px; max-width: none; }
+  .page-container { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+}
+button, .btn, .nav-link, .pads button, .role-space {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (max-width: 560px) {
+  #saveSessionForm .mt-2.flex-gap { flex-direction: column; align-items: stretch; }
+  #saveSessionForm #sessionTitleInput { max-width: none !important; width: 100%; }
+  #tapBeatBtn, #toggleMetroBtn { min-height: 44px; flex: 1 1 auto; }
+  .ear-lab #timeSigSelect { width: 100% !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
