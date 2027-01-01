@@ -32,7 +32,7 @@
           <option value="Trung bình">Trung bình</option>
           <option value="Nâng cao">Nâng cao</option>
         </select>
-        <select id="songSortSelect" class="form-control" style="width:auto;">
+        <select id="songSortSelect" aria-label="Sắp xếp bài hát" class="form-control" style="width:auto;">
           <option value="default">Sắp xếp</option>
           <option value="bpm-asc">BPM thấp → cao</option>
           <option value="bpm-desc">BPM cao → thấp</option>
@@ -101,6 +101,7 @@
               document.getElementById('songSearchInput').value = '';
               document.getElementById('songGenreFilter').value = 'ALL';
               document.getElementById('songDiffFilter').value = 'ALL';
+              document.getElementById('songSortSelect').value = 'default';
               renderSongs();
             });
           }
@@ -115,7 +116,7 @@
             </div>
             <h3 class="mb-2">${MelodUI.escapeHTML(s.title)}</h3>
             <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:10px;">
-              👤 ${MelodUI.escapeHTML(s.artist)} · 🎼 Nhịp ${MelodUI.escapeHTML(s.timeSignature)} · ${s.bpm} BPM · ${MelodUI.escapeHTML(s.keySignature)}
+              👤 ${MelodUI.escapeHTML(s.artist)} · 🎼 Nhịp ${MelodUI.escapeHTML(s.timeSignature)} · ${s.bpm} BPM · ${MelodUI.escapeHTML(s.keySignature)} · 🎧 ${s.plays || 0} lượt nghe
             </div>
             <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:12px;">${MelodUI.escapeHTML(s.description)}</p>
             <div class="font-mono mb-3" style="font-size:0.75rem;padding:8px;background:var(--bg-input);border-radius:6px;color:var(--neon-cyan);">
