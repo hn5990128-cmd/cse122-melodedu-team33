@@ -16,8 +16,8 @@
   - **Mô phỏng (Mock)**: Cơ sở dữ liệu `db.json`, gợi ý AI theo quy tắc nhạc lý định sẵn (có đầy đủ bước Giải thích, Chấp nhận / Chỉnh sửa / Bỏ qua và trạng thái AI thiếu dữ liệu).
 
 
-## 4. Phần tiếp tục với Codex trong Orca
-
-- Tiếp tục từ phiên bị gián đoạn, đối chiếu bảng phân công và bảng màn hình, viết tài liệu PHUCLOCTHCHOJACK.
+## 4. Phần tiếp tục hoàn thiện & kiểm thử
+- Đối chiếu bảng phân công, bảng kiểm kê màn hình và bổ sung bộ thiết kế Canva UI/UX (`design/figma-link.txt`, `design/mockups/canva/`).
 - Điều chỉnh hiển thị khuông nhạc, thao tác đàn trên thiết bị nhỏ, trạng thái gõ lại, bảo vệ dữ liệu văn bản khi hiển thị và kiểm tra biểu mẫu.
-- Thử bằng trình duyệt tích hợp với dữ liệu mẫu. Đã kiểm tra lưu phiên đàn, nộp và sửa ghi chú, chấm và xem phản hồi, gửi và duyệt đề xuất. Kiểm tra tải 24 màn hình ở chiều rộng 390 px.
+- Bổ sung sắp xếp thư viện bài hát (`student-song-library.html`), hiển thị lượt nghe, đặt lại bộ lọc, và thêm khung tài khoản dùng thử trên `pages/login.html`.
+- Thử bằng trình duyệt tích hợp với dữ liệu mẫu: kiểm tra lưu phiên đàn, nộp và sửa ghi chú, chấm và xem phản hồi, gửi và duyệt đề xuất ở chiều rộng 390 px và desktop.

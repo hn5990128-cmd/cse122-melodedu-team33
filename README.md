@@ -59,3 +59,10 @@ python -m http.server 5574 --bind 127.0.0.1
 Trang chủ cho phép đăng nhập, đăng ký học sinh hoặc dùng tài khoản khách. Trang Chọn vai trò chỉ xuất hiện sau bước này. Giáo viên và quản trị viên cần đăng nhập bằng tài khoản đã được cấp quyền. Đổi vai trò không tự đăng nhập tài khoản khác. Dùng cùng trình duyệt, tên máy chủ và cổng khi chuyển vai trò để xem cùng bộ dữ liệu. Dữ liệu ban đầu lấy từ `db.json`. Thay đổi được lưu vào `localStorage`, tách riêng theo địa chỉ máy chủ. Khi mở bằng `file://`, dữ liệu dự phòng có thể bị tách riêng theo tệp.
 
 Đây là bài thực hành giao diện. Kiểm tra quyền diễn ra trên trình duyệt. Khi triển khai thực tế cần máy chủ xác thực và kiểm tra quyền từng yêu cầu. Khôi phục mật khẩu và gợi ý AI phục vụ trình diễn. Không dùng tài khoản hay mật khẩu thật. Chỉ đặt lại dữ liệu khi muốn bỏ thay đổi đã lưu trên trình duyệt.
+
+## 4. Tài khoản dùng thử (Demo Accounts)
+Mật khẩu mặc định cho các tài khoản mẫu trong `db.json` là `melodedu2099`:
+- **Học sinh**: `hoang.sv@melodedu.vn` (hoặc `anh.sv@melodedu.vn`, `bao.sv@melodedu.vn`)
+- **Giáo viên**: `tung.gv@melodedu.vn`
+- **Quản trị viên**: `yen.admin@melodedu.vn`
+- **Khách**: Nhấn **Dùng tài khoản khách** trên trang chủ hoặc **Tiếp tục với tư cách khách** tại `pages/login.html`.
