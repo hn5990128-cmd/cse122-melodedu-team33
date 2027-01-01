@@ -342,6 +342,12 @@
       const field = label.parentElement.querySelector('input,select,textarea');
       if (field?.id) label.htmlFor = field.id;
     });
+    if (!document.getElementById('melodChatScript')) {
+      const chatScript = document.createElement('script');
+      chatScript.id = 'melodChatScript';
+      chatScript.src = root + 'js/chatbot.js?v=ai1';
+      document.body.append(chatScript);
+    }
   });
   window.MelodUI = {
     toast, toggleTheme, renderLoading, renderEmpty, renderError, escapeHTML,
