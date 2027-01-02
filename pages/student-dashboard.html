@@ -78,10 +78,11 @@
         MelodUI.renderLoading(sBox, 2);
 
         try {
-          const [lessons, subs] = await Promise.all([
+          const [lessons, allSubs] = await Promise.all([
             MelodAPI.getAll('lessons'),
             MelodAPI.getAll('submissions')
           ]);
+          const subs = allSubs.filter((s) => s.studentId === u.id);
 
           document.getElementById('stSubCount').textContent = String(subs.length).padStart(2, '0');
 
