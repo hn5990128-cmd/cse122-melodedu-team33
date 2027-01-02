@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Quản Lý Thư Viện Bài Hát & Bản Nhạc Số — MelodEdu</title>
-  <link rel="stylesheet" href="../css/style.css" />
-  <link rel="stylesheet" href="../css/responsive.css" />
+  <link rel="stylesheet" href="../css/style.css?v=m2" />
+  <link rel="stylesheet" href="../css/responsive.css?v=m2" />
 </head>
 <body hidden>
   <div id="app-shell">
@@ -117,9 +117,9 @@
     </div>
   </div>
 
-  <script src="../js/api.js?v=sync1"></script>
-  <script src="../js/audio.js?v=piano2"></script>
-  <script src="../js/main.js?v=access3"></script>
+  <script src="../js/api.js?v=sync2"></script>
+  <script src="../js/audio.js?v=piano6"></script>
+  <script src="../js/main.js?v=ai5"></script>
   <script>
     (function () {
       let songsList = [];
@@ -212,7 +212,7 @@
         box.querySelectorAll('.play-sng-row').forEach((btn) => {
           btn.addEventListener('click', () => {
             const s = songsList.find((x) => x.id === btn.getAttribute('data-id'));
-            if (s) CyberAudio.playSong(s);
+            if (s) CyberAudio.playSong(s, null, null, 'synth');
           });
         });
 
@@ -284,7 +284,7 @@
           }
           const bpm = Number(document.getElementById('sngBpm').value);
           if (bpm < 50 || bpm > 200) return MelodUI.toast('BPM từ 50 đến 200.', 'error');
-          CyberAudio.playSong({ notes:list, bpm, waveType:document.getElementById('sngWave').value });
+          CyberAudio.playSong({ notes:list, bpm, waveType:document.getElementById('sngWave').value }, null, null, 'synth');
         });
 
         document.getElementById('songForm').addEventListener('submit', async (e) => {

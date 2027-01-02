@@ -4,8 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nghe Thử Thư Viện Nhạc Điện Tử — MelodEdu</title>
-  <link rel="stylesheet" href="../css/style.css" />
-  <link rel="stylesheet" href="../css/responsive.css" />
+  <link rel="stylesheet" href="../css/style.css?v=m2" />
+  <link rel="stylesheet" href="../css/responsive.css?v=m2" />
+  <style>
+    .preview-options { display:flex; flex-wrap:wrap; gap:12px; }
+    .preview-options label { flex:1 1 132px; font-size:.84rem; }
+    .preview-options select { margin-top:6px; min-height:44px; width:100%; }
+    .play-track-btn, #stopPreviewBtn { min-height:44px; }
+    .track-state { color:var(--text-secondary); font-size:.82rem; }
+    .playing .track-state { color:var(--neon-cyan); }
+    .playing { border-color:var(--neon-cyan); }
+  </style>
 </head>
 <body hidden>
   <div id="app-shell">
@@ -13,7 +22,7 @@
       <div>
         <div class="eyebrow">🎧 VISITOR PORTAL // SONG PREVIEW DECK</div>
         <h1 class="page-title">Trạm Nghe Thử Bản Nhạc Số Công Khai</h1>
-        <p class="page-subtitle">Nghe thử giai điệu Synthesizer thời gian thực kèm màn hình sóng âm Oscilloscope trước khi đăng ký khóa học.</p>
+        <p class="page-subtitle">Đây là các đoạn luyện giai điệu ngắn. Chọn Lặp đoạn để nghe lại hoặc Lần lượt để nghe tiếp bài sau.</p>
       </div>
       <a href="visitor-music-feedback.html" class="btn btn-magenta">📡 Đề xuất bài hát mới</a>
     </div>
@@ -22,12 +31,33 @@
       <div class="flex-between mb-3">
         <div>
           <div class="eyebrow" style="margin-bottom:2px;">OSCILLOSCOPE // TÍN HIỆU ĐANG PHÁT</div>
-          <h3 id="nowPlayingTitle">Chọn một bản nhạc bên dưới để kích hoạt Synth Deck</h3>
+          <h3 id="nowPlayingTitle">Chọn bài bên dưới để nghe thử</h3>
         </div>
         <div class="flex-gap">
           <span class="badge badge-cyan" id="nowPlayingNote">NOTE: --</span>
           <button class="btn btn-sm btn-danger" id="stopPreviewBtn">⏹ Dừng phát</button>
         </div>
+      </div>
+      <div class="preview-options mb-3">
+      <label>Âm sắc
+        <select class="form-control" id="previewInstrument">
+          <option value="grand-piano">Piano</option>
+          <option value="synth">Bản phối điện tử</option>
+        </select>
+      </label>
+      <label>Tốc độ
+        <select class="form-control" id="previewSpeed">
+          <option value="1">Bình thường</option>
+          <option value="0.8">Chậm 80%</option>
+        </select>
+      </label>
+      <label>Chế độ nghe
+        <select class="form-control" id="previewMode">
+          <option value="once">Một đoạn</option>
+          <option value="repeat">Lặp đoạn</option>
+          <option value="next">Lần lượt</option>
+        </select>
+      </label>
       </div>
       <div class="canvas-stage">
         <canvas id="previewWaveCanvas" width="900" height="120"></canvas>
@@ -37,9 +67,9 @@
     <div id="songsPreviewList" class="grid-3"></div>
   </div>
 
-  <script src="../js/api.js?v=sync1"></script>
-  <script src="../js/audio.js?v=piano2"></script>
-  <script src="../js/main.js?v=access3"></script>
+  <script src="../js/api.js?v=sync2"></script>
+  <script src="../js/audio.js?v=piano6"></script>
+  <script src="../js/main.js?v=ai5"></script>
   <script>
     (function () {
       const canvas = document.getElementById('previewWaveCanvas');
@@ -83,6 +113,8 @@
             MelodUI.renderEmpty(box, 'Thư viện nghe thử đang trống', 'Chưa có bài hát công khai nào được kích hoạt.');
             return;
           }
+          const duration = s => MelodAPI.songSequence(s).reduce((sum, note) =>
+            sum + (note.duration || 0.5) * 120 / s.bpm, 0);
           box.innerHTML = songs.map((s) => `
             <article class="hud-card hud-card-hover">
               <div class="flex-between mb-2">
@@ -96,27 +128,64 @@
                 Chuỗi nốt: ${(s.notes || []).join(' · ')}
               </div>
               <div class="flex-between">
-                <span style="font-size:0.78rem;color:var(--text-muted);">${s.notes.length} nốt · ${MelodUI.escapeHTML(s.timeSignature)}</span>
+                <span class="track-state">${s.notes.length} nốt · ${duration(s).toFixed(1)} giây</span>
                 <button class="btn btn-sm btn-cyber play-track-btn" data-id="${s.id}">▶ Nghe thử</button>
               </div>
             </article>
           `).join('');
 
-          box.querySelectorAll('.play-track-btn').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              const song = songs.find((x) => x.id === btn.getAttribute('data-id'));
-              if (!song) return;
-              document.getElementById('nowPlayingTitle').textContent = `Đang phát: ${song.title} (${song.bpm} BPM)`;
-              CyberAudio.playSong(song,
-                (note, idx, _, info) => {
-                  document.getElementById('nowPlayingNote').textContent = `NỐT #${idx + 1}: ${note} (${info ? Math.round(info.freq) + 'Hz' : ''})`;
-                },
-                () => {
-                  document.getElementById('nowPlayingTitle').textContent = song.title;
-                  document.getElementById('nowPlayingNote').textContent = 'HOÀN TẤT';
-                }
-              );
-            });
+          const buttons = Array.from(box.querySelectorAll('.play-track-btn'));
+          const title = document.getElementById('nowPlayingTitle');
+          const noteLabel = document.getElementById('nowPlayingNote');
+          const mode = document.getElementById('previewMode');
+          const speed = document.getElementById('previewSpeed');
+          const instrument = document.getElementById('previewInstrument');
+          let active = -1;
+
+          function finish(message) {
+            if (active < 0) return;
+            const button = buttons[active];
+            const card = button.closest('article');
+            card.classList.remove('playing');
+            card.querySelector('.track-state').textContent = message;
+            button.textContent = '▶ Nghe lại';
+            title.textContent = songs[active].title;
+            noteLabel.textContent = message;
+            active = -1;
+          }
+
+          function start(i) {
+            finish('Đã dừng');
+            active = i;
+            const song = songs[i];
+            const card = buttons[i].closest('article');
+            const state = card.querySelector('.track-state');
+            const bpm = song.bpm * Number(speed.value);
+            card.classList.add('playing');
+            buttons[i].textContent = '⏹ Dừng';
+            state.textContent = 'Đang mở âm thanh…';
+            title.textContent = song.title + ' · ' + Math.round(bpm) + ' BPM';
+            CyberAudio.playSong({ ...song, bpm }, (note, idx) => {
+              state.textContent = 'Nốt ' + (idx+1) + '/' + song.notes.length + ' · ' + note;
+              noteLabel.textContent = state.textContent;
+            }, (completed = true) => {
+              finish(completed ? 'Hết đoạn mẫu' : 'Đã gián đoạn');
+              if (!completed) return;
+              if (mode.value === 'repeat') start(i);
+              if (mode.value === 'next' && i + 1 < songs.length) start(i+1);
+            }, instrument.value);
+          }
+
+          function stop() {
+            CyberAudio.stopSequence();
+            finish('Đã dừng');
+          }
+          for (const control of [speed, instrument]) {
+            control.onchange = () => { if (active >= 0) start(active); };
+          }
+          document.getElementById('stopPreviewBtn').onclick = stop;
+          buttons.forEach((button, i) => {
+            button.onclick = () => active === i ? stop() : start(i);
           });
         } catch (err) {
           MelodUI.renderError(box, err.message, loadSongs);
@@ -126,10 +195,6 @@
       document.addEventListener('DOMContentLoaded', () => {
         animateScope();
         loadSongs();
-        document.getElementById('stopPreviewBtn').addEventListener('click', () => {
-          CyberAudio.stopSequence();
-          document.getElementById('nowPlayingNote').textContent = 'ĐÃ DỪNG';
-        });
       });
     })();
   </script>

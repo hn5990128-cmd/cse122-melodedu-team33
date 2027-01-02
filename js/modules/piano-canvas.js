@@ -403,18 +403,30 @@
     const touches = new Map();
     canvas.addEventListener('pointerdown', e => {
       if (e.button !== 0) return;
+      CyberAudio.unlock?.();
       const note = hitTest(e);
       if (!note) return;
-      canvas.setPointerCapture(e.pointerId);
       const key = 'p' + e.pointerId;
       if (e.pointerType === 'touch') {
-        // Allow a swipe to cancel before sounding a held touch.
+        // Allow a horizontal swipe to scroll cleanly before sounding a held touch.
         const timer = setTimeout(() => {
           touches.delete(key);
+          try { canvas.setPointerCapture(e.pointerId); } catch {}
           triggerPianoNote(note, key);
-        }, 75);
-        touches.set(key, {timer, note});
-      } else triggerPianoNote(note, key);
+        }, 45);
+        touches.set(key, { timer, note, startX: e.clientX, startY: e.clientY });
+      } else {
+        canvas.setPointerCapture(e.pointerId);
+        triggerPianoNote(note, key);
+      }
+    });
+    canvas.addEventListener('pointermove', e => {
+      const key = 'p' + e.pointerId;
+      const touch = touches.get(key);
+      if (touch && Math.hypot(e.clientX - touch.startX, e.clientY - touch.startY) > 10) {
+        clearTimeout(touch.timer);
+        touches.delete(key);
+      }
     });
     for (const event of ['pointerup','pointercancel','lostpointercapture']) {
       canvas.addEventListener(event, e => {

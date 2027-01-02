@@ -334,6 +334,10 @@ h1, h2, h3, h4, .font-display {
   cursor: pointer;
   position: relative;
   transition: all 0.2s;
+  flex-shrink: 0;
+}
+.icon-btn > *, .mobile-menu-btn > * {
+  pointer-events: none;
 }
 
 .icon-btn:hover {

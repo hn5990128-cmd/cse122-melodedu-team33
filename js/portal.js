@@ -21,9 +21,17 @@
     menu.innerHTML = MelodUI.icon(open ? 'close' : 'menu');
   }
 
-  menu.addEventListener('click', () => showMenu(menu.getAttribute('aria-expanded') !== 'true'));
+  menu.addEventListener('click', (event) => {
+    event.stopPropagation();
+    showMenu(menu.getAttribute('aria-expanded') !== 'true');
+  });
+  byId('siteLinks').addEventListener('click', (event) => {
+    if (event.target.closest('a')) showMenu(false);
+  });
   document.addEventListener('click', (event) => {
-    if (menu.getAttribute('aria-expanded') === 'true' && !menu.contains(event.target)) showMenu(false);
+    if (menu.getAttribute('aria-expanded') === 'true' && !event.target.closest('.nav-toggle, #siteLinks')) {
+      showMenu(false);
+    }
   });
 
   function showNote(note) {
@@ -77,6 +85,7 @@
     pad.innerHTML = `<strong>${labels[position]}</strong><kbd>${keys[position]}</kbd>`;
     pad.addEventListener('pointerdown', e => {
       if (e.button !== 0) return;
+      CyberAudio.unlock?.();
       pad.setPointerCapture(e.pointerId);
       playPad(note, 'p' + e.pointerId);
     });
@@ -121,12 +130,15 @@
     if (!song) return;
     playing = true;
     MelodUI.setIconButton(byId('playSong'), 'stop', 'Dừng nhạc mẫu');
-    CyberAudio.playSequence(song.notes, song.bpm, (note, position) => {
+    CyberAudio.playSong(song, (note, position) => {
       showNote(note);
       byId('playProgress').style.width = (position + 1) / song.notes.length * 100 + '%';
-    }, stopSong);
+    }, stopSong, CyberAudio.getPreset());
   }
-  byId('playSong').addEventListener('click', () => playing ? stopSong() : startSong());
+  byId('playSong').addEventListener('click', () => {
+    CyberAudio.unlock?.();
+    if (playing) stopSong(); else startSong();
+  });
   function stepTrack(direction) {
     index = (index + tracks.length + direction) % tracks.length;
     displayTrack();

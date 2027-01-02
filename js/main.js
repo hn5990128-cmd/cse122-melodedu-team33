@@ -203,6 +203,7 @@
     item.textContent = message;
     stack.append(item);
     setTimeout(() => item.remove(), 3500);
+    return item;
   }
 
   function mountStateSimulator() {
@@ -345,7 +346,7 @@
     if (!document.getElementById('melodChatScript')) {
       const chatScript = document.createElement('script');
       chatScript.id = 'melodChatScript';
-      chatScript.src = root + 'js/chatbot.js?v=ai1';
+      chatScript.src = root + 'js/chatbot.js?v=ai5';
       document.body.append(chatScript);
     }
   });

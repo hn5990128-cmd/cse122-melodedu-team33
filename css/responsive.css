@@ -27,6 +27,11 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    min-height: 42px;
+    flex-shrink: 0;
   }
 
   .grid-3 {
@@ -90,11 +95,19 @@
   .page-title { font-size: 1.46rem; line-height: 1.35; }
   .page-subtitle { font-size: .85rem; }
   .page-header { gap: 12px; }
-  .modal-panel { max-width: 100%; padding: 18px; }
+  .modal-backdrop { padding: 12px; align-items: flex-end; }
+  .modal-panel { max-width: 100%; max-height: 86dvh; padding: 18px 16px calc(18px + env(safe-area-inset-bottom, 0px)); border-radius: 18px 18px 14px 14px; }
   .sim-dock .sim-dock-header { padding: 10px; }
   .form-control, .toolbar-bar { width: 100%; min-width: 0; }
-  .form-control, select, input, textarea, .preset select { font-size: 16px; }
-  .role-switcher-select { width: auto; max-width: none; font-size: 0.76rem; padding: 6px 10px; white-space: nowrap; }
+  .form-control, select, input, textarea, .preset select { font-size: 16px; min-height: 42px; }
+  input[type="range"] { min-height: 28px; }
+  .toolbar-bar .flex-gap { width: 100%; }
+  .toolbar-bar .flex-gap > select { flex: 1 1 140px; }
+  .page-header > .btn, .page-header > a.btn { width: 100%; min-height: 44px; }
+  .sidebar-nav .nav-link { padding: 12px 13px; min-height: 44px; font-size: 0.92rem; }
+  .table-wrap, .canvas-stage { -webkit-overflow-scrolling: touch; }
+  .cyber-table td .btn { white-space: nowrap; }
+  .role-switcher-select { width: auto; max-width: none; font-size: 0.76rem; padding: 7px 10px; white-space: nowrap; }
   .auth-wrapper { padding: 18px 12px 86px; }
   .toast-stack { left: 12px; right: 12px; top: 74px; max-width: none; }
   .page-container { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }

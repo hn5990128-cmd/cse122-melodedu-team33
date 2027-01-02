@@ -427,6 +427,16 @@
   }
 
   window.MelodAPI = {
+    // Only use the score if it still matches the entire preview.
+    songSequence(song) {
+      if (!song.id) return song.notes;
+      const sheet = (readSaved() || FALLBACK_DB).sheetNotes?.find(row => row.songId === song.id);
+      const seq = sheet?.sequence;
+      if (!Array.isArray(seq) || seq.length !== song.notes.length ||
+          !seq.every((item, i) => item?.note === song.notes[i] &&
+            Number.isFinite(item.duration) && item.duration > 0)) return song.notes;
+      return seq.map(({ note, duration }) => ({ note, duration }));
+    },
     BASE_PATH, getSimState, setSimState, getCurrentUser, sessionUser, logout, enterGuest, getAll,
     async getById(entity, id) {
       return (await getAll(entity)).find((item) => item.id === id) || null;

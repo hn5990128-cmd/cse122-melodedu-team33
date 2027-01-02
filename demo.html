@@ -6,8 +6,8 @@
   <meta name="description" content="Trang trải nghiệm nhanh MelodEdu trên điện thoại và máy tính: thử đàn Grand Piano Yamaha C5, đăng nhập 1 chạm cho 4 vai trò và mở nhanh toàn bộ 25 màn hình.">
   <title>MelodEdu — Trang Demo Trực Tuyến (Điện thoại & Máy tính)</title>
   <link rel="icon" href="assets/mark.svg">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/style.css?v=m2">
+  <link rel="stylesheet" href="css/responsive.css?v=m2">
   <style>
     .demo-shell {
       max-width: 1180px;
@@ -400,9 +400,9 @@
     </section>
   </main>
 
-  <script src="js/api.js?v=sync1"></script>
-  <script src="js/audio.js?v=piano2"></script>
-  <script src="js/main.js?v=access3"></script>
+  <script src="js/api.js?v=sync2"></script>
+  <script src="js/audio.js?v=piano6"></script>
+  <script src="js/main.js?v=ai5"></script>
   <script>
     (function () {
       const DEMO_ACCOUNTS = {
@@ -542,6 +542,7 @@
         btn.innerHTML = `<strong>${item.vn}</strong><span>${item.note} · [${item.key}]</span>`;
         btn.addEventListener('pointerdown', (e) => {
           if (e.button !== 0) return;
+          CyberAudio.unlock?.();
           btn.setPointerCapture(e.pointerId);
           pressDemoNote(item.note, 'p' + e.pointerId);
         });
@@ -568,6 +569,7 @@
       // Nghe giai điệu Trống Cơm Cyber-Remix mẫu
       const SAMPLE_MELODY = ['G4', 'G4', 'A4', 'G4', 'E4', 'C4', 'D4', 'E4', 'G4'];
       sampleBtn.addEventListener('click', () => {
+        CyberAudio.unlock?.();
         if (samplePlaying) {
           stopSample();
           return;
@@ -575,7 +577,7 @@
         samplePlaying = true;
         sampleBtn.textContent = '⏹ Dừng phát mẫu';
         CyberAudio.playSequence(
-          SAMPLE_MELODY,
+          MelodAPI.songSequence({ id: 'SNG-02', notes: SAMPLE_MELODY }),
           116,
           (noteName) => {
             grid.querySelectorAll('.demo-key').forEach((el) => el.classList.remove('is-playing'));

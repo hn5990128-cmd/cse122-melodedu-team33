@@ -273,23 +273,38 @@
       color: var(--text-muted);
       font-style: italic;
     }
-    @media (max-width: 600px) {
+    .melod-chat-fab > * {
+      pointer-events: none;
+    }
+    @media (max-width: 640px) {
       .melod-chat-panel {
         left: 10px;
         right: 10px;
         width: auto;
         max-width: none;
-        bottom: calc(68px + env(safe-area-inset-bottom, 0px));
-        height: min(73vh, 520px);
+        bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+        height: min(72dvh, 520px);
       }
       .melod-chat-panel.above-sim {
-        bottom: calc(114px + env(safe-area-inset-bottom, 0px));
-        height: min(67vh, 480px);
+        bottom: calc(116px + env(safe-area-inset-bottom, 0px));
+        height: min(66dvh, 470px);
       }
       .melod-chat-fab {
-        right: 12px;
-        padding: 9px 13px;
-        font-size: 0.81rem;
+        right: 14px;
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+        width: 48px;
+        height: 48px;
+        padding: 0;
+        justify-content: center;
+        border-radius: 50%;
+      }
+      .melod-chat-fab > span:last-child {
+        display: none;
+      }
+      .melod-chat-fab-orb {
+        width: 30px;
+        height: 30px;
+        font-size: 0.95rem;
       }
     }
   `;
@@ -353,7 +368,7 @@
     if (window.CyberAudio) return window.CyberAudio;
     await new Promise((resolve) => {
       const s = document.createElement('script');
-      s.src = rootPath + 'js/audio.js?v=piano2';
+      s.src = rootPath + 'js/audio.js?v=piano6';
       s.onload = resolve;
       s.onerror = resolve;
       document.body.append(s);
@@ -537,6 +552,7 @@
   bodyEl.addEventListener('click', (e) => {
     const playBtn = e.target.closest('[data-chat-notes]');
     if (!playBtn) return;
+    window.CyberAudio?.unlock?.();
     const notes = playBtn.getAttribute('data-chat-notes').split(',').filter(Boolean);
     const isChord = playBtn.getAttribute('data-chat-chord') === '1';
     playNotesFromChat(notes, isChord);
@@ -553,7 +569,10 @@
     }
   }
 
-  fab.addEventListener('click', () => toggleChat());
+  fab.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleChat();
+  });
   document.getElementById('melodChatClose').addEventListener('click', () => toggleChat(false));
   document.getElementById('melodChatClear').addEventListener('click', () => {
     history = [];
