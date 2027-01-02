@@ -39,15 +39,6 @@
         <button type="submit" class="btn btn-cyber" style="width:100%;">Đăng nhập</button>
       </form>
       <button type="button" class="btn btn-outline mt-3" id="enterGuest" style="width:100%">Tiếp tục với tư cách khách</button>
-
-      <div class="mt-4" style="padding:12px;border-radius:var(--radius-sm);background:var(--bg-input);border:1px solid var(--border-subtle);font-size:0.8rem;">
-        <div class="eyebrow" style="margin-bottom:6px;">Tài khoản dùng thử (mật khẩu: <code class="font-mono">melodedu2099</code>)</div>
-        <div class="flex-gap" style="flex-wrap:wrap;">
-          <button type="button" class="btn btn-sm btn-ghost demo-fill" data-email="hoang.sv@melodedu.vn">Học sinh</button>
-          <button type="button" class="btn btn-sm btn-ghost demo-fill" data-email="tung.gv@melodedu.vn">Giáo viên</button>
-          <button type="button" class="btn btn-sm btn-ghost demo-fill" data-email="yen.admin@melodedu.vn">Quản trị viên</button>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -63,14 +54,6 @@
       MelodAPI.enterGuest();
       location.href = /^visitor-[a-z-]+[.]html$/.test(next) ? next : 'roles.html';
     };
-    document.querySelectorAll('.demo-fill').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.getElementById('loginEmail').value = btn.dataset.email;
-        document.getElementById('loginPass').value = 'melodedu2099';
-        document.getElementById('errLoginEmail').textContent = '';
-        document.getElementById('errLoginPass').textContent = '';
-      });
-    });
 
     document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
